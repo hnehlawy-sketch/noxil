@@ -85,3 +85,5 @@ noxil-workspace-page {
 .ws-port__input { flex: 1; min-width: 0; height: 30px; padding: 0 12px; border: 1px solid var(--border, #e3e7f2); border-radius: 8px; font: inherit; font-size: 12.5px; background: #fff; }
 .ws-port__input:focus { outline: 2px solid #b9cdf7; outline-offset: 0; }
 .ws-save--ghost { background: #eef2fd; color: #1f56d6; }
+.ws-search { margin: 8px; flex: none; }
+.ws-hits { flex: none; max-height: 30%; border-block-end: 1px solid var(--border, #e3e7f2); }

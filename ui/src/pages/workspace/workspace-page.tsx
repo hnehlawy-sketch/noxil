@@ -213,6 +213,53 @@ export function WorkspacePage() {
     }
   };
 
+  const createFolder = async () => {
+    const name = window.prompt(t("workspace.newFolderPrompt"));
+    if (!name?.trim()) return;
+    try {
+      await request("noxil.workspace.mkdir", { path: name.trim() });
+      await loadTree();
+    } catch (error) {
+      setStatus("error");
+      setMessage(t("workspace.error", { error: formatUiError(error) }));
+    }
+  };
+
+  const renameActive = async () => {
+    const from = active();
+    if (!from) return;
+    const to = window.prompt(t("workspace.renamePrompt"), from);
+    if (!to?.trim() || to.trim() === from) return;
+    try {
+      await request("noxil.workspace.rename", { from, to: to.trim() });
+      setActive(to.trim());
+      await loadTree();
+    } catch (error) {
+      setStatus("error");
+      setMessage(t("workspace.error", { error: formatUiError(error) }));
+    }
+  };
+
+  const [query, setQuery] = createSignal("");
+  const [hits, setHits] = createSignal<{ path: string; line?: number; text?: string }[] | null>(null);
+  const runSearch = async () => {
+    const q = query().trim();
+    if (!q) {
+      setHits(null);
+      return;
+    }
+    try {
+      const res = await request<{ hits?: { path: string; line?: number; text?: string }[] } | null>(
+        "noxil.workspace.search",
+        { query: q, limit: 50 },
+      );
+      setHits(res?.hits ?? []);
+    } catch (error) {
+      setStatus("error");
+      setMessage(t("workspace.error", { error: formatUiError(error) }));
+    }
+  };
+
   const removeActive = async () => {
     const path = active();
     if (!path || !window.confirm(t("workspace.deleteConfirm", { path }))) return;
@@ -318,6 +365,9 @@ export function WorkspacePage() {
               <button class="ws-icon-btn" onClick={() => void createFile()} title={t("workspace.newFile")}>
                 <Icon name="plus" />
               </button>
+              <button class="ws-icon-btn ws-icon-btn--plain" onClick={() => void createFolder()} title={t("workspace.newFolder")}>
+                <Icon name="folder" />
+              </button>
               <button class="ws-icon-btn ws-icon-btn--plain" onClick={() => void loadTree()} title={t("workspace.refresh")}>
                 <Icon name="refresh" />
               </button>
@@ -330,6 +380,26 @@ export function WorkspacePage() {
             </Show>
             <Show when={connected() && !loadingFiles() && entries().length === 0}>
               <p class="ws-note">{t("workspace.noFiles")}</p>
+            </Show>
+            <input
+              class="ws-port__input ws-search"
+              placeholder={t("workspace.searchPlaceholder")}
+              value={query()}
+              onInput={(e) => setQuery(e.currentTarget.value)}
+              onKeyDown={(e) => e.key === "Enter" && void runSearch()}
+            />
+            <Show when={hits()}>
+              <ul class="ws-tree__list ws-hits">
+                <For each={hits()!} fallback={<li class="ws-note">{t("workspace.noMatches")}</li>}>
+                  {(h) => (
+                    <li>
+                      <button class="ws-file" onClick={() => void open(h.path)}>
+                        <span>{h.path}{h.line ? `:${h.line}` : ""}</span>
+                      </button>
+                    </li>
+                  )}
+                </For>
+              </ul>
             </Show>
             <ul class="ws-tree__list">
               <For each={rows()}>
@@ -370,6 +440,9 @@ export function WorkspacePage() {
                       ? t("workspace.saved")
                       : ""}
               </span>
+              <button class="ws-icon-btn ws-icon-btn--plain" disabled={!active()} onClick={() => void renameActive()} title={t("workspace.rename")}>
+                <Icon name="edit" />
+              </button>
               <button class="ws-icon-btn ws-icon-btn--plain" disabled={!active()} onClick={() => void removeActive()} title={t("workspace.delete")}>
                 <Icon name="trash" />
               </button>
