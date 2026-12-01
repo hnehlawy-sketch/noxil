@@ -211,7 +211,8 @@ Every key optional; omit = engine default. Unknown keys rejected with `INVALID_R
 | contBatching | boolean | | --cont-batching |
 Note: cacheTypeK/cacheTypeV/ropeScaling are validated as short strings only (the accepted value list is llama.cpp's, and llama-server rejects bad values at startup); all numeric keys are range-validated by Noxil before spawn.
 
- `noxil.engines.status` -> `{llamacpp:{running,pid?,modelPath?,settings?,startedAt?,healthy,baseUrl}}` (read).
+ `noxil.engines.status` -> `{llamacpp:{running,pid?,modelPath?,settings?,startedAt?,healthy,baseUrl,defaults}}` (read).
+- Settings defaults (for the settings screen's changed-detection): `defaults` is exactly `{ctxShift:true, contBatching:false, gpuLayers:0}` — the only keys where Noxil itself defines a behavior. EVERY other key omitted = llama.cpp's own compiled default, which varies by build and model and is not knowable server-side. UI rule: compare against `defaults` for those three keys; for everything else, "changed" = dirty tracking of fields the user touched, not value-comparison against a guessed llama.cpp default. Never hardcode llama.cpp defaults (temp 0.8, topK 40...) into the UI — they drift between llama.cpp releases.
 
 ## 16. QR pairing for first-party clients (IMPLEMENTED: src/noxil/pairing/; part of the stable contract, 46654343)
 The desktop UI issues a short-lived setup code; the Android app scans a QR and redeems it for a long-lived device credential.
@@ -221,7 +222,8 @@ The desktop UI issues a short-lived setup code; the Android app scans a QR and r
 - Errors: `INVALID_REQUEST` details.code `invalid_params|not_found|expired`.
 
 ## 17. Chat channel: Telegram (IMPLEMENTED wiring: src/noxil/channels/; bot runtime is the upstream channel plugin)
-Telegram is the only chat channel (46636170; WhatsApp removed). The upstream plugin runs the bot; it takes the token from `TELEGRAM_BOT_TOKEN` or `channels.telegram.botToken`. Noxil's wiring layer owns which key-manager id supplies it:
+Telegram is the only chat channel (46636170; WhatsApp removed). The upstream plugin runs the bot; it takes the token from `TELEGRAM_BOT_TOKEN` or `channels.telegram.botToken`. Noxil's wiring layer owns which key-manager id supplies it.
+Intended pairing with section 12 connectors (for the Telegram card): the connector and the channel are two layers of the same thing. `noxil.connectors.connect {id:"telegram", ...}` saves/verifies the bot token in the key manager (the credential). `noxil.channels.enable` activates the bot by wiring that saved key into the launcher env handoff (the on/off switch). `noxil.channels.status` is the toggle's state source; `noxil.channels.disable` turns it off. UI flow: connect (save key) once via the connector, then the toggle calls channels.enable/disable. A Telegram card that only calls connectors.connect saves the key but never starts the bot.
 - `noxil.channels.status` -> `{telegram:{enabled, keyProvider, enabledAt?, keySaved}}` (read).
 - `noxil.channels.enable {channel?:"telegram", keyProvider?}` -> verifies the saved bot token live (getMe), then records the wiring -> `{telegram, bot, restartRequired:true}` (admin). `restartRequired` is literal: the desktop launcher resolves the key id and passes `TELEGRAM_BOT_TOKEN` when it spawns the gateway, so the channel goes live on next gateway start. Errors: `INVALID_REQUEST` details.code `auth` (no token saved / token rejected).
 - `noxil.channels.disable` -> `{ok, restartRequired:true}` (admin). The token stays in the key manager.
