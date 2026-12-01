@@ -1,25 +1,47 @@
 noxil-connectors-page { display: block; height: 100%; overflow: auto; }
-.cn-wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 48px; display: grid; gap: 16px; }
+.cn-wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 56px; display: grid; gap: 26px; }
 .cn-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .cn-head h1 { margin: 0 0 4px; font-size: 24px; color: var(--text-strong, #0f1b3d); }
 .cn-head p, .cn-note { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
-.cn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.cn-section { display: grid; gap: 12px; }
+.cn-section h2 { margin: 0; font-size: 17px; color: var(--text-strong, #0f1b3d); }
+.cn-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cn-tile { position: relative; display: grid; justify-items: start; gap: 6px; padding: 14px; background: var(--card, #fff); border: 1px solid var(--border, #e3e7f2); border-radius: 14px; font: inherit; text-align: start; cursor: pointer; color: var(--text-strong, #0f1b3d); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; animation: nx-item-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.cn-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(31 86 214 / 10%); }
+.cn-tile:active { transform: scale(.98); }
+.cn-tile--open { border-color: #1f56d6; box-shadow: 0 0 0 3px rgb(31 86 214 / 12%); }
+.cn-tile b { font-size: 14px; }
+.cn-sub { font-size: 12px; color: var(--muted, #6b7799); }
+.cn-dot { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; width: 8px; height: 8px; border-radius: 50%; background: #12b886; }
+.cn-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #f3f5fc; }
+.cn-logo .provider-brand-icon { width: 22px; height: 22px; }
+.cn-logo--brand { background: var(--cn-color); position: relative; flex: none; }
+.cn-logo--brand::after { content: ""; width: 20px; height: 20px; background: #fff; -webkit-mask: var(--cn-mask) center / contain no-repeat; mask: var(--cn-mask) center / contain no-repeat; }
+.cn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
 .cn-card { background: var(--card, #fff); border: 1px solid var(--border, #e3e7f2); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; box-shadow: 0 1px 2px rgb(15 27 61 / 4%); transition: transform .18s ease, box-shadow .18s ease; animation: nx-item-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.cn-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(31 86 214 / 10%); }
-.cn-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cn-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted, #6b7799); }
+.cn-card:hover { box-shadow: 0 8px 22px rgb(31 86 214 / 10%); }
+.cn-card__top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cn-card__top .cn-chip { margin-inline-start: auto; }
+.cn-card__title { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cn-exp { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #fff3e0; color: #b26a00; }
+.cn-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted, #6b7799); white-space: nowrap; }
 .cn-chip i { width: 8px; height: 8px; border-radius: 50%; background: #c6cde2; }
 .cn-chip--ok { color: #0a7a4b; } .cn-chip--ok i { background: #12b886; }
 .cn-chip--warn { color: #b26a00; } .cn-chip--warn i { background: #f5a524; }
-.cn-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.cn-tags span { font-size: 11.5px; padding: 3px 9px; border-radius: 99px; background: #eef2fd; color: #1f56d6; }
-.cn-setup { margin: 0; font-size: 12.5px; color: var(--text, #26345c); line-height: 1.5; }
-.cn-keys { background: var(--card, #fff); border: 1px solid var(--border, #e3e7f2); border-radius: 14px; padding: 18px; display: grid; gap: 12px; }
-.cn-keys h2 { margin: 0; font-size: 17px; color: var(--text-strong, #0f1b3d); }
-.cn-form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; }
-.cn-input { height: 34px; padding: 0 12px; border: 1px solid var(--border, #e3e7f2); border-radius: 9px; font: inherit; font-size: 13px; background: #fff; min-width: 0; }
+.cn-setup { margin: 0; font-size: 13px; color: var(--text, #26345c); line-height: 1.5; }
+.cn-flow { display: grid; gap: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--border, #e3e7f2); animation: nx-item-in 240ms ease both; }
+.cn-steps { margin: 0; padding-inline-start: 20px; font-size: 13px; color: var(--text, #26345c); line-height: 1.6; }
+.cn-needs { margin: 0; padding: 8px 12px; border-radius: 9px; background: #fff5e0; color: #8a5a00; font-size: 12.5px; }
+.cn-panel { display: grid; gap: 10px; padding: 14px; border-radius: 12px; background: #f8f9fe; border: 1px solid var(--border, #e3e7f2); animation: nx-item-in 240ms ease both; }
+.cn-saved { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.cn-saved svg { width: 16px; height: 16px; color: #0a7a4b; }
+.cn-saved code { font-size: 12px; color: var(--muted, #6b7799); }
+.cn-result { margin-inline-start: auto; font-size: 12px; color: var(--muted, #6b7799); }
+.cn-form { display: flex; gap: 8px; }
+.cn-input { flex: 1; height: 34px; padding: 0 12px; border: 1px solid var(--border, #e3e7f2); border-radius: 9px; font: inherit; font-size: 13px; background: #fff; min-width: 0; }
 .cn-input:focus { outline: 2px solid #b9cdf7; }
-.cn-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid var(--border, #e3e7f2); border-radius: 9px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; transition: transform .12s ease, background .15s ease; }
+.cn-link { font-size: 12.5px; color: #1f56d6; }
+.cn-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid var(--border, #e3e7f2); border-radius: 9px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; justify-self: start; transition: transform .12s ease, background .15s ease; }
 .cn-btn:hover:not(:disabled) { background: #f3f6fd; }
 .cn-btn:active:not(:disabled) { transform: scale(.97); }
 .cn-btn:disabled { opacity: .45; cursor: default; }
@@ -27,12 +49,6 @@ noxil-connectors-page { display: block; height: 100%; overflow: auto; }
 .cn-btn--primary { background: #1f56d6; color: #fff; border-color: #1f56d6; }
 .cn-btn--primary:hover:not(:disabled) { background: #1a49b8; }
 .cn-btn--danger { color: #c0352b; }
-.cn-keylist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.cn-key { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #f8f9fe; }
-.cn-key svg { width: 16px; height: 16px; color: #1f56d6; }
-.cn-key code { font-size: 12px; color: var(--muted, #6b7799); }
-.cn-result { margin-inline-start: auto; font-size: 12px; color: var(--muted, #6b7799); }
 .cn-error { margin: 0; padding: 8px 12px; border-radius: 9px; background: #fdecec; color: #a42a22; font-size: 13px; }
 .cn-ok { margin: 0; font-size: 12.5px; color: #0a7a4b; }
-@media (max-width: 760px) { .cn-form { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .cn-card { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cn-card, .cn-tile, .cn-panel, .cn-flow { animation: none; transition: none; } }

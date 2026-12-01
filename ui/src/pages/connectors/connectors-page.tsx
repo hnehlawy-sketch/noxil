@@ -1,26 +1,19 @@
 import { For, Show, createSignal } from "solid-js";
+import { inferControlUiPublicAssetPath } from "../../app/public-assets.ts";
 import { Icon } from "../../components/solid/icon.tsx";
+import { ProviderBrandIcon } from "../../components/solid/provider-icon.tsx";
 import { registerConnectorsEnglish } from "../../i18n/locales/en-connectors.ts";
 import { formatUiError } from "../../lib/format-error.ts";
 import { projectGateway } from "../../lib/reactive/application.ts";
 import { useApplication } from "../../lib/reactive/context.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
+import { AI_PROVIDERS, CONNECTORS, type ConnectorEntry, type ProviderEntry } from "./catalog.ts";
 import "./connectors.css";
 
 registerEnglishCatalog(registerConnectorsEnglish);
 
-type Connector = {
-  id: string;
-  title: string;
-  services?: string[];
-  kind?: string;
-  source?: string;
-  setup?: string;
-  detected?: "ready" | "needs-setup" | "unknown";
-};
 type KeyRow = { provider: string; hint: string };
-
-const PROVIDER_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+type Detected = "ready" | "needs-setup" | "unknown";
 
 export function ConnectorsPage() {
   const context = useApplication();
@@ -28,15 +21,16 @@ export function ConnectorsPage() {
   const snapshot = () => gateway.read().snapshot;
   const connected = () => snapshot().phase === "connected" && Boolean(snapshot().client);
 
-  const [connectors, setConnectors] = createSignal<Connector[]>([]);
   const [keys, setKeys] = createSignal<KeyRow[]>([]);
+  const [detected, setDetected] = createSignal<Record<string, Detected>>({});
   const [loading, setLoading] = createSignal(false);
   const [error, setError] = createSignal("");
-  const [provider, setProvider] = createSignal("");
+  const [notice, setNotice] = createSignal("");
+  const [openProvider, setOpenProvider] = createSignal<string | null>(null);
+  const [openConnector, setOpenConnector] = createSignal<string | null>(null);
   const [secret, setSecret] = createSignal("");
   const [busy, setBusy] = createSignal("");
   const [results, setResults] = createSignal<Record<string, string>>({});
-  const [notice, setNotice] = createSignal("");
   let loaded = false;
 
   const request = async <T,>(method: string, params: Record<string, unknown> = {}) => {
@@ -51,10 +45,12 @@ export function ConnectorsPage() {
     setError("");
     try {
       const [c, k] = await Promise.all([
-        request<{ connectors?: Connector[] } | null>("noxil.connectors.list"),
+        request<{ connectors?: { id: string; detected?: Detected }[] } | null>("noxil.connectors.list").catch(() => null),
         request<{ keys?: KeyRow[] } | KeyRow[] | null>("noxil.keys.list"),
       ]);
-      setConnectors(c?.connectors ?? []);
+      const map: Record<string, Detected> = {};
+      for (const row of c?.connectors ?? []) map[row.id] = row.detected ?? "unknown";
+      setDetected(map);
       setKeys(Array.isArray(k) ? k : (k?.keys ?? []));
     } catch (e) {
       setError(t("connectors.error", { error: formatUiError(e) }));
@@ -70,18 +66,14 @@ export function ConnectorsPage() {
     }
   };
 
-  const save = async () => {
-    const p = provider().trim();
-    if (!PROVIDER_RE.test(p)) {
-      setError(t("connectors.invalidProvider"));
-      return;
-    }
+  const keyFor = (id: string) => keys().find((k) => k.provider === id);
+
+  const save = async (id: string) => {
     if (!secret()) return;
-    setBusy("save");
+    setBusy(`save:${id}`);
     try {
-      await request("noxil.keys.save", { provider: p, secret: secret() });
+      await request("noxil.keys.save", { provider: id, secret: secret() });
       setSecret("");
-      setProvider("");
       setError("");
       setNotice(t("connectors.saved"));
       await load();
@@ -92,37 +84,88 @@ export function ConnectorsPage() {
     }
   };
 
-  const test = async (p: string) => {
-    setBusy(`test:${p}`);
+  const test = async (id: string) => {
+    setBusy(`test:${id}`);
     try {
-      const res = await request<{ ok?: boolean; error?: string } | null>("noxil.keys.test", { provider: p });
-      setResults({
-        ...results(),
-        [p]: res?.ok ? t("connectors.testOk") : t("connectors.testFailed", { error: res?.error ?? "unknown" }),
-      });
+      const res = await request<{ ok?: boolean; error?: string } | null>("noxil.keys.test", { provider: id });
+      setResults({ ...results(), [id]: res?.ok ? t("connectors.testOk") : t("connectors.testFailed", { error: res?.error ?? "unknown" }) });
     } catch (e) {
-      setResults({ ...results(), [p]: t("connectors.testFailed", { error: formatUiError(e) }) });
+      setResults({ ...results(), [id]: t("connectors.testFailed", { error: formatUiError(e) }) });
     } finally {
       setBusy("");
     }
   };
 
-  const remove = async (p: string) => {
-    if (!window.confirm(t("connectors.removeConfirm", { provider: p }))) return;
+  const remove = async (id: string, label: string) => {
+    if (!window.confirm(t("connectors.removeConfirm", { provider: label }))) return;
     try {
-      await request("noxil.keys.remove", { provider: p });
+      await request("noxil.keys.remove", { provider: id });
       await load();
     } catch (e) {
       setError(t("connectors.error", { error: formatUiError(e) }));
     }
   };
 
-  const statusLabel = (c: Connector) =>
-    c.detected === "ready"
-      ? t("connectors.ready")
-      : c.detected === "needs-setup"
-        ? t("connectors.needsSetup")
-        : t("connectors.unknown");
+  const status = (c: ConnectorEntry): { label: string; tone: "ok" | "warn" | "off" } => {
+    if (keyFor(c.id) || detected()[c.id] === "ready") return { label: t("connectors.connected"), tone: "ok" };
+    if (detected()[c.id] === "needs-setup") return { label: t("connectors.needsSetup"), tone: "warn" };
+    return { label: t("connectors.notConnected"), tone: "off" };
+  };
+
+  const KeyForm = (props: { id: string; label: string; url?: string }) => (
+    <div class="cn-panel">
+      <Show when={keyFor(props.id)}>
+        {(k) => (
+          <div class="cn-saved">
+            <Icon name="shieldCheck" />
+            <span>{t("connectors.keySaved")}</span>
+            <code>{k().hint}</code>
+            <span class="cn-result">{results()[props.id] ?? ""}</span>
+            <button class="cn-btn" onClick={() => void test(props.id)} disabled={busy() === `test:${props.id}`}>
+              {busy() === `test:${props.id}` ? t("connectors.testing") : t("connectors.test")}
+            </button>
+            <button class="cn-btn cn-btn--danger" onClick={() => void remove(props.id, props.label)}>
+              {t("connectors.remove")}
+            </button>
+          </div>
+        )}
+      </Show>
+      <form
+        class="cn-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void save(props.id);
+        }}
+      >
+        <input
+          class="cn-input"
+          type="password"
+          autocomplete="off"
+          placeholder={t("connectors.pasteKey", { name: props.label })}
+          aria-label={t("connectors.pasteKey", { name: props.label })}
+          value={secret()}
+          onInput={(e) => setSecret(e.currentTarget.value)}
+        />
+        <button class="cn-btn cn-btn--primary" type="submit" disabled={!secret() || busy() === `save:${props.id}`}>
+          {busy() === `save:${props.id}` ? t("connectors.saving") : keyFor(props.id) ? t("connectors.replaceKey") : t("connectors.save")}
+        </button>
+      </form>
+      <Show when={props.url}>
+        <a class="cn-link" href={props.url} target="_blank" rel="noopener noreferrer">
+          {t("connectors.getKey", { name: props.label })}
+        </a>
+      </Show>
+    </div>
+  );
+
+  const toggleProvider = (p: ProviderEntry) => {
+    setSecret("");
+    setOpenProvider(openProvider() === p.id ? null : p.id);
+  };
+  const toggleConnector = (c: ConnectorEntry) => {
+    setSecret("");
+    setOpenConnector(openConnector() === c.id ? null : c.id);
+  };
 
   return (
     <noxil-connectors-page ref={ref}>
@@ -143,82 +186,104 @@ export function ConnectorsPage() {
         <Show when={error()}>
           <p class="cn-error" role="alert">{error()}</p>
         </Show>
+        <Show when={notice()}>
+          <p class="cn-ok" role="status">{notice()}</p>
+        </Show>
 
-        <div class="cn-grid">
-          <For each={connectors()} fallback={<p class="cn-note">{loading() ? t("connectors.loading") : t("connectors.none")}</p>}>
-            {(c) => (
-              <article class="cn-card">
-                <div class="cn-card__top">
-                  <b>{c.title}</b>
-                  <span class={{ "cn-chip": true, "cn-chip--ok": c.detected === "ready", "cn-chip--warn": c.detected === "needs-setup" }}>
-                    <i />
-                    {statusLabel(c)}
+        <section class="cn-section">
+          <h2>{t("connectors.providersTitle")}</h2>
+          <p class="cn-note">{t("connectors.providersIntro")}</p>
+          <div class="cn-tiles">
+            <For each={AI_PROVIDERS}>
+              {(p) => (
+                <button
+                  class={{ "cn-tile": true, "cn-tile--open": openProvider() === p.id }}
+                  aria-expanded={openProvider() === p.id}
+                  onClick={() => toggleProvider(p)}
+                >
+                  <span class="cn-logo">
+                    <ProviderBrandIcon provider={p.id} />
                   </span>
-                </div>
-                <Show when={c.services?.length}>
-                  <div class="cn-tags">
-                    <For each={c.services}>{(s) => <span>{s}</span>}</For>
-                  </div>
-                </Show>
-                <Show when={c.setup}>
-                  <p class="cn-setup"><b>{t("connectors.setup")}:</b> {c.setup}</p>
-                </Show>
-              </article>
-            )}
-          </For>
-        </div>
-
-        <section class="cn-keys">
-          <h2>{t("connectors.keysTitle")}</h2>
-          <p class="cn-note">{t("connectors.keysIntro")}</p>
-          <form
-            class="cn-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <input
-              class="cn-input"
-              placeholder={t("connectors.providerPlaceholder")}
-              aria-label={t("connectors.provider")}
-              value={provider()}
-              onInput={(e) => setProvider(e.currentTarget.value)}
-            />
-            <input
-              class="cn-input"
-              type="password"
-              autocomplete="off"
-              placeholder={t("connectors.secretPlaceholder")}
-              aria-label={t("connectors.secret")}
-              value={secret()}
-              onInput={(e) => setSecret(e.currentTarget.value)}
-            />
-            <button class="cn-btn cn-btn--primary" type="submit" disabled={busy() === "save" || !secret() || !provider()}>
-              {busy() === "save" ? t("connectors.saving") : t("connectors.save")}
-            </button>
-          </form>
-          <Show when={notice()}>
-            <p class="cn-ok" role="status">{notice()}</p>
-          </Show>
-          <ul class="cn-keylist">
-            <For each={keys()} fallback={<li class="cn-note">{t("connectors.keyNone")}</li>}>
-              {(k) => (
-                <li class="cn-key">
-                  <Icon name="shieldCheck" />
-                  <b>{k.provider}</b>
-                  <code>{k.hint}</code>
-                  <span class="cn-result">{results()[k.provider] ?? ""}</span>
-                  <button class="cn-btn" onClick={() => void test(k.provider)} disabled={busy() === `test:${k.provider}`}>
-                    {busy() === `test:${k.provider}` ? t("connectors.testing") : t("connectors.test")}
-                  </button>
-                  <button class="cn-btn cn-btn--danger" onClick={() => void remove(k.provider)}>
-                    {t("connectors.remove")}
-                  </button>
-                </li>
+                  <b>{p.label}</b>
+                  <span class="cn-sub">
+                    {p.kind === "local" ? t("connectors.local") : keyFor(p.id) ? t("connectors.keySaved") : t("connectors.noKey")}
+                  </span>
+                  <Show when={keyFor(p.id)}>
+                    <i class="cn-dot" />
+                  </Show>
+                </button>
               )}
             </For>
-          </ul>
+          </div>
+          <For each={AI_PROVIDERS.filter((p) => p.id === openProvider())}>
+            {(p) =>
+              p.kind === "cloud" ? (
+                <KeyForm id={p.id} label={p.label} url={p.keyUrl} />
+              ) : (
+                <div class="cn-panel">
+                  <p class="cn-setup"><b>{p.label}:</b> {t("connectors.noKeyNeeded")} {p.setup}</p>
+                </div>
+              )
+            }
+          </For>
+          <p class="cn-note">{t("connectors.billing")}</p>
+        </section>
+
+        <section class="cn-section">
+          <h2>{t("connectors.connectorsTitle")}</h2>
+          <p class="cn-note">{t("connectors.connectorsIntro")}</p>
+          <div class="cn-grid">
+            <For each={CONNECTORS}>
+              {(c) => {
+                const s = () => status(c);
+                return (
+                  <article class="cn-card">
+                    <div class="cn-card__top">
+                      <span
+                        class="cn-logo cn-logo--brand"
+                        style={{
+                          "--cn-color": c.color,
+                          "--cn-mask": `url("${inferControlUiPublicAssetPath(`connector-icons/${c.icon}.svg`)}")`,
+                        }}
+                        aria-hidden="true"
+                      />
+                      <div class="cn-card__title">
+                        <b>{c.label}</b>
+                        <Show when={c.experimental}>
+                          <span class="cn-exp">{t("connectors.experimental")}</span>
+                        </Show>
+                      </div>
+                      <span class={`cn-chip cn-chip--${s().tone}`}>
+                        <i />
+                        {s().label}
+                      </span>
+                    </div>
+                    <p class="cn-setup">{c.what}</p>
+                    <button
+                      class={{ "cn-btn": true, "cn-btn--primary": s().tone !== "ok" }}
+                      aria-expanded={openConnector() === c.id}
+                      onClick={() => toggleConnector(c)}
+                    >
+                      {s().tone === "ok" ? t("connectors.manage") : t("connectors.connect")}
+                    </button>
+                    <Show when={openConnector() === c.id}>
+                      <div class="cn-flow">
+                        <ol class="cn-steps">
+                          <For each={c.steps}>{(step) => <li>{step}</li>}</For>
+                        </ol>
+                        <Show when={c.auth !== "oauth"}>
+                          <KeyForm id={c.id} label={c.label} url={c.tokenUrl} />
+                        </Show>
+                        <Show when={c.auth === "oauth"}>
+                          <p class="cn-needs">{t("connectors.needsBackend")}</p>
+                        </Show>
+                      </div>
+                    </Show>
+                  </article>
+                );
+              }}
+            </For>
+          </div>
         </section>
       </div>
     </noxil-connectors-page>
