@@ -163,17 +163,17 @@ async function installTemplateCatalogGateway(
               {
                 name: "Trip research",
                 source: "noxhub",
-                ref: "@noxil/trip-research",
+                ref: "@openclaw/trip-research",
                 version: "2.0.0",
                 excerpt: skillExcerpt,
               },
             ],
             integrations: [
               {
-                name: "@noxil/workflow-tools",
+                name: "@openclaw/workflow-tools",
                 kind: "plugin",
                 source: "noxhub",
-                ref: "@noxil/workflow-tools",
+                ref: "@openclaw/workflow-tools",
                 version: "1.2.0",
               },
             ],
@@ -186,8 +186,8 @@ async function installTemplateCatalogGateway(
           {
             id: "workflow-tools",
             name: "Workflow Tools",
-            packageName: "@noxil/workflow-tools",
-            noxhubPackage: "@noxil/workflow-tools",
+            packageName: "@openclaw/workflow-tools",
+            noxhubPackage: "@openclaw/workflow-tools",
             version: "1.2.0",
             installed: true,
             enabled: true,

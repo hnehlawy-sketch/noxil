@@ -86,7 +86,7 @@ it("requires a display name and submits the selected Blobster identity", () => {
   expect(view.container.querySelector("h2")?.textContent).toBe("Create new agent");
   expect(name.placeholder).toBe("Name your agent");
   expect(
-    view.container.querySelector(".agent-create-dialog__ghost .lobster-pet__svg"),
+    view.container.querySelector(".agent-create-dialog__ghost .identity-avatar--agent"),
   ).not.toBeNull();
   expect(create.disabled).toBe(true);
   name.value = "  Scout  ";

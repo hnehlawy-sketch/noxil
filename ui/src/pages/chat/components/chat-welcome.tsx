@@ -2,20 +2,30 @@ import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import type { AgentsListResult } from "../../../api/types.ts";
 import { createBackgroundLayoutRef } from "../../../components/session-background-layout-context.tsx";
-import { AgentIdentityAvatar } from "../../../components/solid/identity-avatar.tsx";
+import { Icon, type IconName } from "../../../components/solid/icon.tsx";
 import "../../../components/noxil-mascot.tsx";
+import "../../../styles/noxil-welcome.css";
 import { registerChatWelcomeEnglish } from "../../../i18n/locales/en-chat-welcome.ts";
 import { formatRelativeTimestamp } from "../../../lib/format.ts";
 import { t } from "../../../lib/reactive/i18n.ts";
 import type { UiSessionDefaultsHost } from "../../../lib/sessions/session-key.ts";
 import {
-  resolveAssistantDisplayAvatar,
   resolveWelcomeSuggestionKeys,
   type WelcomeRecentSession,
   type WelcomeSuggestionAuth,
 } from "./chat-welcome.ts";
 
 registerChatWelcomeEnglish();
+
+/** Designer chip icon cycle: spark, list, chat, shield, zap, clock. */
+const SUGGESTION_ICONS = [
+  "wandSparkles",
+  "list",
+  "messageCircle",
+  "shield",
+  "zap",
+  "clock",
+] as const satisfies readonly IconName[];
 
 export type ChatWelcomeIdentityProps = {
   currentAgentId?: string;
@@ -59,7 +69,7 @@ export function ChatWelcome(
       when={!props.modelSetupRequired}
       fallback={
         <div ref={welcomeRef} class="agent-chat__welcome agent-chat__welcome--setup" role="alert">
-          <div class="agent-chat__welcome-clawd" aria-hidden="true">
+          <div class="agent-chat__welcome-mascot" aria-hidden="true">
             <noxil-mascot mood="idle" prop:size={112} />
           </div>
           <h2>{t("modelSetup.required.title")}</h2>
@@ -73,14 +83,19 @@ export function ChatWelcome(
       }
     >
       <div ref={welcomeRef} class="agent-chat__welcome" style="--agent-color: var(--accent)">
+        <div class="agent-chat__welcome-hero" data-s style="--i:0">
+          <div class="agent-chat__welcome-mark" aria-hidden="true">
+            <noxil-mascot mood="idle" prop:size={132} />
+          </div>
+          <h2 class="agent-chat__welcome-greeting">
+            {t("chat.welcome.heroTitleLead")}{" "}
+            <span class="agent-chat__welcome-greeting-accent">
+              {t("chat.welcome.heroTitleAccent")}
+            </span>
+          </h2>
+          <p class="agent-chat__welcome-lede">{t("chat.welcome.heroLede")}</p>
+        </div>
         <div class="agent-chat__welcome-identity">
-          <span
-            class="agent-chat__welcome-avatar"
-            role="img"
-            aria-label={props.assistantName || t("chat.messages.agentName")}
-          >
-            <AgentIdentityAvatar agent={resolveAssistantDisplayAvatar(props)} />
-          </span>
           <div class="agent-chat__welcome-identity-copy">
             <h2 class={props.assistantNameControl ? "sr-only" : undefined}>
               {props.assistantName || t("chat.messages.agentName")}
@@ -120,16 +135,21 @@ export function ChatWelcome(
                           : resolveWelcomeSuggestionKeys(props.operatorAuth).map((key) => t(key))
                       }
                     >
-                      {(prompt) => (
+                      {(prompt, index) => (
                         <button
                           type="button"
                           class="agent-chat__suggestion"
+                          data-s
+                          style={`--i:${index() + 1}`}
                           onClick={() => {
                             props.onDraftChange(prompt);
                             props.onSend();
                           }}
                         >
-                          {prompt}
+                          <span class="agent-chat__suggestion-icon" aria-hidden="true">
+                            <Icon name={SUGGESTION_ICONS[index() % SUGGESTION_ICONS.length]!} />
+                          </span>
+                          <span>{prompt}</span>
                         </button>
                       )}
                     </For>

@@ -8,6 +8,7 @@ import {
   onSettled,
   Show,
 } from "solid-js";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { BUILTIN_THEMES } from "../../../../packages/gateway-protocol/src/theme.ts";
 import { controlUiAccentInk } from "../../app/accent-contrast.ts";
 import { UI_APPEARANCE_DEFAULTS } from "../../app/settings.ts";
@@ -590,7 +591,9 @@ export function AppearanceSection(props: ConfigProps) {
       <MediaDevicesSection {...props} />
       <SidebarPreferencesSection {...props} sectionRef={(element) => (sidebar = element)} />
       <SessionSources {...props} sectionRef={(element) => (sessionSources = element)} />
-      <LobsterPetSection {...props} />
+      <Show when={NOXIL_LOBSTERDEX_ENABLED}>
+        <LobsterPetSection {...props} />
+      </Show>
     </SettingsPage>
   );
 }

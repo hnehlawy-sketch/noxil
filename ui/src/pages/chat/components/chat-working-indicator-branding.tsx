@@ -7,7 +7,7 @@ import { t } from "../../../lib/reactive/i18n.ts";
 
 export function WorkingBrandGlyph(props: {
   branding: ThemeBranding;
-  claw: "workingClaw" | "lobster";
+  claw: "workingClaw";
 }) {
   return (
     <Show

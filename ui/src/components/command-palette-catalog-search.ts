@@ -128,7 +128,7 @@ function getCommandPaletteBaseItems(
     ...(
       [
         [desktopAvailable, "desktop", "palette.items.desktop", "monitor"],
-        [custodianAvailable, "custodian", "nav.askNoxil", "lobster"],
+        [custodianAvailable, "custodian", "nav.askNoxil", "shieldCheck"],
       ] as const
     ).flatMap(([available, panel, labelKey, icon]) =>
       available

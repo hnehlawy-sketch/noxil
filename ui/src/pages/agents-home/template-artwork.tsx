@@ -93,7 +93,7 @@ export function templateArtworkAvatar(src: string | undefined): string | undefin
 function TemplateArtworkFallback(props: { packageName?: string }) {
   return (
     <Icon
-      name="blobster"
+      name="blob"
       style={
         props.packageName
           ? {

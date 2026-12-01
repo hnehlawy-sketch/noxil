@@ -3467,23 +3467,7 @@ html[dir="rtl"] .chat-attachments-preview .chat-attachment-loading__line > span 
   line-height: 1.5;
 }
 
-.agent-chat__welcome-avatar {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-}
-
-.agent-chat__welcome-avatar,
-.agent-chat__welcome-avatar .identity-avatar--agent {
-  border-radius: 50%;
-}
-
-.agent-chat__welcome-avatar .identity-avatar__text {
-  font-size: 56px;
-  line-height: 1;
-}
-
-.agent-chat__welcome-clawd {
+.agent-chat__welcome-mascot {
   width: 128px;
   height: 112px;
   margin-bottom: 2px;
@@ -3504,16 +3488,7 @@ html[dir="rtl"] .chat-attachments-preview .chat-attachment-loading__line > span 
     font-size: 20px;
   }
 
-  .agent-chat__welcome-avatar {
-    width: 64px;
-    height: 64px;
-  }
-
-  .agent-chat__welcome-avatar .identity-avatar__text {
-    font-size: 40px;
-  }
-
-  .agent-chat__welcome-clawd {
+  .agent-chat__welcome-mascot {
     width: 88px;
     height: 77px;
   }
@@ -3526,7 +3501,7 @@ html[dir="rtl"] .chat-attachments-preview .chat-attachment-loading__line > span 
     gap: 6px;
   }
 
-  .agent-chat__welcome-clawd noxil-mascot {
+  .agent-chat__welcome-mascot noxil-mascot {
     width: 77px;
     height: 77px;
   }

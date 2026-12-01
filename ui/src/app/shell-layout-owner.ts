@@ -12,6 +12,7 @@ const TRAITS = [
   ["logsPage", "content--logs-page"],
   ["activityPage", "content--activity-page"],
   ["terminalPage", "content--terminal-page"],
+  ["workspacePage", "content--workspace-page"],
   ["portalsPage", "content--portals-page"],
 ] as const;
 

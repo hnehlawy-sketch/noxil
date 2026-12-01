@@ -1,5 +1,6 @@
 import { createMemo, For, onSettled, Show } from "solid-js";
 import "../../styles/settings.css";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { pathForRoute } from "../../app-route-paths.ts";
 import type { getLobsterdexEntries } from "../../components/lobster-dex.ts";
 import { LobsterSvg } from "../../components/lobster-pet-artwork.tsx";
@@ -153,9 +154,13 @@ export function LobsterdexPage() {
     <noxil-lobsterdex-page ref={(element) => (host = element)}>
       <SettingsPageHeader
         title={t("tabs.lobsterdex")}
-        subtitle={branding().read().lobsterdex ? t("subtitles.lobsterdex") : undefined}
+        subtitle={
+          NOXIL_LOBSTERDEX_ENABLED && branding().read().lobsterdex
+            ? t("subtitles.lobsterdex")
+            : undefined
+        }
         actions={
-          <Show when={branding().read().lobsterdex}>
+          <Show when={NOXIL_LOBSTERDEX_ENABLED && branding().read().lobsterdex}>
             <span
               class={[
                 "lobsterdex-page__count",
@@ -169,7 +174,7 @@ export function LobsterdexPage() {
       />
       <SettingsWorkspace>
         <SettingsPage wide>
-          {branding().read().lobsterdex ? (
+          {NOXIL_LOBSTERDEX_ENABLED && branding().read().lobsterdex ? (
             <LobsterdexView entries={entries.read()} />
           ) : (
             <section class="settings-section" role="status">

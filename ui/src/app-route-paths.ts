@@ -7,8 +7,8 @@ import {
 import {
   normalizeRouteBasePath as normalizeBasePath,
   normalizeRoutePath as normalizePath,
-} from "@noxil/uirouter";
-import type { RouteLocation } from "@noxil/uirouter";
+} from "@openclaw/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { isValidWorkboardBoardId } from "@noxil/workboard-contract";
 import {
   pluginCatalogIdFromRouteSuffix,
@@ -47,6 +47,7 @@ const APP_ROUTE_DEFINITIONS = {
   settings: { path: "/settings" },
   chat: { path: "/chat" },
   terminal: { path: "/terminal" },
+  workspace: { path: "/workspace" },
   dashboard: { path: "/dashboard" },
   dashboards: { path: "/dashboards" },
   custodian: { path: "/custodian" },

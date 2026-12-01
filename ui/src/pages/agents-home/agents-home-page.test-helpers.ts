@@ -1,4 +1,4 @@
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { createComponent } from "solid-js";
 import { vi } from "vitest";
 import { retainGatewayResponsePayload } from "../../../../packages/gateway-client/src/protocol-request.js";
@@ -151,18 +151,18 @@ export function createPage(options: PageOptions = {}) {
             instructions,
             skills: [
               {
-                name: "@noxil/research",
+                name: "@openclaw/research",
                 source: "noxhub",
-                ref: "@noxil/research",
+                ref: "@openclaw/research",
                 version: "1.2.0",
               },
             ],
             integrations: [
               {
-                name: "@noxil/workflow-tools",
+                name: "@openclaw/workflow-tools",
                 kind: "plugin",
                 source: "noxhub",
-                ref: "@noxil/workflow-tools",
+                ref: "@openclaw/workflow-tools",
                 version: "1.2.0",
               },
             ],

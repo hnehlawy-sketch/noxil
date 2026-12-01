@@ -306,8 +306,7 @@ export const iconData = {
     ["path", { d: "M12 7v4" }],
     ["path", { d: "M16 7v9" }],
   ]),
-  // Canonical Blobster outline normalized to the shared 24-unit stroke grid.
-  blobster: strokeIconData([
+  blob: strokeIconData([
     [
       "path",
       {

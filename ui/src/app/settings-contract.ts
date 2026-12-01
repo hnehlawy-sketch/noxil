@@ -166,7 +166,9 @@ export function normalizeTextScale(value: unknown): TextScaleStop {
 
 export const UI_APPEARANCE_DEFAULTS = {
   theme: UI_PREFERENCE_DEFAULTS.theme,
-  themeMode: UI_PREFERENCE_DEFAULTS.themeMode,
+  // Light by default (Hani: white always, dark is an optional toggle), so a
+  // dark-OS device never gets a dark first run through "system".
+  themeMode: "light",
   textScale: 100,
   sidebarLiveActivity: true,
   chatMessageMaxWidth: "48rem",

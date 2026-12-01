@@ -30,8 +30,8 @@ function render(
       ...buildInfo,
     },
     gateway: { version: "2026.7.9", commit: "abcdef0", builtAt: "2026-07-09T08:07:00.000Z" },
-    clawdWaving: false,
-    onPokeClawd: vi.fn(),
+    petWaving: false,
+    onPokePet: vi.fn(),
     ...overrides,
   };
   let setProps!: (props: AboutProps) => void;
@@ -52,19 +52,19 @@ function render(
 beforeEach(() => i18n.setLocale("en"));
 
 it("renders the identity, links, license, and Clawd's active wave", () => {
-  const { container, query, props, update } = render({ clawdWaving: true });
+  const { container, query, props, update } = render({ petWaving: true });
   const identity = query(".about-identity");
   expect(identity?.querySelector(".about-identity__name")?.textContent).toBe("Noxil");
-  expect(identity?.querySelector(".about-identity__clawd svg")).not.toBeNull();
+  expect(identity?.querySelector(".about-identity__pet svg")).not.toBeNull();
 
-  const clawd = identity?.querySelector<HTMLButtonElement>(".about-identity__clawd");
-  expect(clawd?.getAttribute("aria-label")).toBe("Wave hello to Noxil");
-  clawd?.click();
-  expect(props.onPokeClawd).toHaveBeenCalledOnce();
-  expect(query(".about-identity__clawd--wave")).not.toBeNull();
-  update({ ...props, clawdWaving: false });
+  const pet = identity?.querySelector<HTMLButtonElement>(".about-identity__pet");
+  expect(pet?.getAttribute("aria-label")).toBe("Wave hello to Noxil");
+  pet?.click();
+  expect(props.onPokePet).toHaveBeenCalledOnce();
+  expect(query(".about-identity__pet--wave")).not.toBeNull();
+  update({ ...props, petWaving: false });
   flush();
-  expect(query(".about-identity__clawd--wave")).toBeNull();
+  expect(query(".about-identity__pet--wave")).toBeNull();
 
   const links = Array.from(
     container.querySelectorAll<HTMLAnchorElement>("nav a.settings-row--nav"),

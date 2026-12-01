@@ -13,7 +13,7 @@ const NOTE = ".new-session-page__incognito-note";
 const layout = (page: Page) =>
   page.evaluate(() =>
     [
-      ".agent-chat__welcome-avatar",
+      ".agent-chat__welcome-identity-copy",
       ".agent-chat__welcome-name",
       ".agent-chat__welcome-identity h2",
       ".agent-chat__description",

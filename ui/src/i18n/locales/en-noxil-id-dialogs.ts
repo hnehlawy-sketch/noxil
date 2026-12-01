@@ -92,7 +92,7 @@ const enNoxilIdDialogs = {
     kitPasswordManagerHint: "Your password manager can save this kit.",
     kitOtherPasswordManagers: "Other ways to save your kit are below.",
     kitOnePasswordNotes:
-      "Workspace address: {url}\nRecovery kit ID: {id}\nTo restore access, choose Set up this browser on the Workspaces site, then use your recovery kit. Paste the saved password as the recovery code.",
+      "Workspace address: {url}\nRecovery kit ID: {id}\nTo restore access, choose Set up this browser in the Noxil web app, then use your recovery kit. Paste the saved password as the recovery code.",
     kitActionUnavailable: "Your browser didn't open that. Use another option or copy the kit.",
     kitSaved: "I've saved my recovery kit somewhere safe",
     thisBrowser: "This browser",

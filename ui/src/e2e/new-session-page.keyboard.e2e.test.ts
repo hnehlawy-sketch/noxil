@@ -39,7 +39,7 @@ suite.define(() => {
     const composer = page.locator(".new-session-page__composer");
     const send = page.locator(".new-session-page__start-submit");
     await editor.fill("Please check the mobile layout.");
-    const initialAvatar = await page.locator(".agent-chat__welcome-avatar").boundingBox();
+    const initialIdentity = await page.locator(".agent-chat__welcome-identity-copy").boundingBox();
 
     // Safari resizes VisualViewport, not the layout viewport/media queries.
     // It may also pan the whole layout to the caret, which keeps the shell tall.
@@ -110,9 +110,9 @@ suite.define(() => {
       window.visualViewport!.dispatchEvent(new Event("resize"));
     });
     await editor.fill("Please check the mobile layout.");
-    await waitForLayoutSettled(page, ".agent-chat__welcome-avatar");
-    expect((await page.locator(".agent-chat__welcome-avatar").boundingBox())!.height).toBe(
-      initialAvatar!.height,
+    await waitForLayoutSettled(page, ".agent-chat__welcome-identity-copy");
+    expect((await page.locator(".agent-chat__welcome-identity-copy").boundingBox())!.height).toBe(
+      initialIdentity!.height,
     );
     expect(await editor.inputValue()).toBe("Please check the mobile layout.");
   });

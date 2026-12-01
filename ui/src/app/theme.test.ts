@@ -25,9 +25,10 @@ describe("resolveTheme", () => {
 
 describe("parseThemeSelection", () => {
   it("falls back to defaults for unknown stored values", () => {
+    // Noxil is light-first: an unknown stored mode resolves to light, not system.
     expect(parseThemeSelection("fieldmanual", "invalid-mode")).toEqual({
       theme: "claw",
-      mode: "system",
+      mode: "light",
     });
     expect(parseThemeSelection("dash", "light")).toEqual({
       theme: "dash",

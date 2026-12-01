@@ -29,7 +29,7 @@ export function ThemeBrandingIcon(props: { branding?: ThemeBranding; claw?: Soli
   const publishedBranding = themeBrandingProjection;
   const branding = () => props.branding ?? publishedBranding.read();
   return (
-    <Show when={branding().brandIcon !== "claw"} fallback={props.claw ?? <Icon name="lobster" />}>
+    <Show when={branding().brandIcon !== "claw"} fallback={props.claw ?? <Icon name="mark" />}>
       <Show when={branding().brandIcon !== "mark"} fallback={<Icon name="mark" />}>
         <ThemeBrandIcon branding={branding()} />
       </Show>

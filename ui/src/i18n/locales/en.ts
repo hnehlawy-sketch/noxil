@@ -34,6 +34,7 @@ type EnglishCatalog = TranslationMap & {
     >;
   pluginsPage: TranslationMap & Record<"installed" | "official" | "install", string>;
   mcpApp: TranslationMap;
+  workspace: TranslationMap;
   linkReader: TranslationMap;
   noxilId: TranslationMap;
   agentTools: TranslationMap;
@@ -503,6 +504,7 @@ const startupEnglish = {
     label: "Support files",
   },
   mcpApp: {},
+  workspace: {},
   sessionHovercard: {
     ariaLabel: "Session information",
     linkedChannel: "Linked to {channel}",
@@ -1033,6 +1035,7 @@ const startupEnglish = {
     devices: "Devices",
     templates: "Templates",
     cloudWorkers: "Cloud environments",
+    workspace: "Workspace",
     chat: "Chat",
     dashboards: "Dashboards",
     custodian: "Noxil",

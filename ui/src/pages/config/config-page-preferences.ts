@@ -12,6 +12,7 @@ import {
 import type { ThemeMode, ThemeName } from "../../app/theme.ts";
 import type { TypefaceId } from "../../app/typography.ts";
 import { getLobsterdex } from "../../components/lobster-dex.ts";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { LOBSTER_PET_PALETTES } from "../../components/lobster-pet-palettes.ts";
 import { i18n, isSupportedLocale, type Locale } from "../../i18n/index.ts";
 import { currentDisplayConfig } from "../../lib/config/config-state-model.ts";
@@ -84,7 +85,8 @@ export function createConfigPagePreferences(context: ApplicationContext, invalid
         setTabIconMode: (preference: NonNullable<UiSettings["tabIcon"]>) => {
           if (
             preference.startsWith("lobster:") &&
-            (!context.theme.branding.lobsterdex ||
+            (!NOXIL_LOBSTERDEX_ENABLED ||
+              !context.theme.branding.lobsterdex ||
               !LOBSTER_PET_PALETTES.some((palette) => palette.id === preference.slice(8)) ||
               !getLobsterdex().has(preference.slice(8)))
           ) {

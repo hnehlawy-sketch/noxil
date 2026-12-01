@@ -128,11 +128,9 @@ suite.define(() => {
       const sidebar = page.locator("noxil-app-sidebar");
       await pollLocatorText(sidebar.locator(".sidebar-agent-card__name")).toContain("Pacino");
       await hero.waitFor();
-      const welcomeEmoji = page.locator(".agent-chat__welcome-avatar .identity-avatar__text");
-      await pollAttribute(welcomeEmoji, "data-avatar").toBe("🎬");
-      await expect
-        .poll(() => welcomeEmoji.evaluate((element) => getComputedStyle(element).fontSize))
-        .toBe("56px");
+      // The welcome shows the N mark once (hero) plus the name as a wordmark;
+      // no second avatar slot renders in the identity block.
+      await expect(page.locator(".agent-chat__welcome-avatar")).toHaveCount(0);
       await picker.locator(".agent-select__label").waitFor();
       await page.waitForLoadState("networkidle");
       expect(await gateway.getRequests("agent.identity.get")).toMatchObject([

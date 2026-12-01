@@ -49,26 +49,20 @@ describe("Solid icons", () => {
     );
   });
 
-  it("renders gradient, brand, and keyboard shapes in the SVG namespace", () => {
+  it("renders brand and keyboard shapes in the SVG namespace", () => {
     const view = render(() => (
       <>
-        <Icon name="lobster" />
         <BrandIcon name="github" class="brand-icon" />
         <KeyboardIcon symbol="⌘" style={{ "stroke-width": "2.3" }} />
       </>
     ));
     const svgs = [...view.container.querySelectorAll("svg")];
-    expect(svgs).toHaveLength(3);
-    expect(svgs[0]?.getAttribute("viewBox")).toBe("0 0 120 120");
-    const gradientId = svgs[0]?.querySelector("linearGradient")?.getAttribute("id");
-    expect(gradientId).toMatch(/^lob-g-/u);
-    expect(svgs[0]?.querySelectorAll("stop")).toHaveLength(2);
-    expect(svgs[0]?.querySelector("path")?.getAttribute("fill")).toBe(`url(#${gradientId})`);
-    expect(svgs[1]?.getAttribute("width")).toBe("16");
-    expect(svgs[1]?.classList.contains("icon--filled")).toBe(true);
-    expect(svgs[1]?.classList.contains("brand-icon")).toBe(true);
-    expect(svgs[1]?.getAttribute("stroke")).toBe("none");
-    expect(svgs[2]?.style.strokeWidth).toBe("2.3");
+    expect(svgs).toHaveLength(2);
+    expect(svgs[0]?.getAttribute("width")).toBe("16");
+    expect(svgs[0]?.classList.contains("icon--filled")).toBe(true);
+    expect(svgs[0]?.classList.contains("brand-icon")).toBe(true);
+    expect(svgs[0]?.getAttribute("stroke")).toBe("none");
+    expect(svgs[1]?.style.strokeWidth).toBe("2.3");
     expect(
       [...view.container.querySelectorAll("*")].every((node) => node.namespaceURI === svgNamespace),
     ).toBe(true);

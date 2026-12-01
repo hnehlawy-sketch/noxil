@@ -35,7 +35,7 @@ function openCertifiedShelf() {
   const fixture = createPage({ templatesEnabled: false });
   const cards = Array.from({ length: 6 }, (_, index) => ({
     ...workflowOperator,
-    packageName: `@noxil/card-${index + 1}`,
+    packageName: `@openclaw/card-${index + 1}`,
     displayName: `Card ${index + 1}`,
     iconUrl: `https://noxhub.invalid/api/v1/skill-icons/${String(index + 1).repeat(64)}`,
   }));
@@ -386,7 +386,7 @@ describe("Templates discovery", () => {
         packageName: workflowOperator.packageName,
       }),
     );
-    setPackageName("@noxil/missing");
+    setPackageName("@openclaw/missing");
     await waitForSolid(() => expect(find("[role=alert]")).not.toBeNull());
     const error = find("[role=alert]")?.textContent;
     retired.resolve(await original("templates.catalog.detail", {}));
@@ -697,7 +697,7 @@ describe("Templates discovery", () => {
 });
 
 it.each(["card", "detail"])(
-  "shows Template artwork and falls back to the Blobster in the %s",
+  "shows Template artwork and falls back to the blob in the %s",
   async (surface) => {
     const templateIconUrl = `https://noxhub.invalid/api/v1/skill-icons/${"a".repeat(64)}`;
     stubImageDecode(() => Promise.resolve());
@@ -707,14 +707,14 @@ it.each(["card", "detail"])(
     };
     const selector =
       surface === "card" ? ".agents-home__template-art" : ".plugin-catalog-detail__icon";
-    const blobster = `${selector} svg[stroke="currentColor"]`;
-    const blobsterEyes = `${blobster} circle[fill="currentColor"]`;
+    const blob = `${selector} svg[stroke="currentColor"]`;
+    const blobEyes = `${blob} circle[fill="currentColor"]`;
     const withoutArtwork = create();
-    await waitForSolid(() => expect(withoutArtwork.querySelectorAll(blobsterEyes)).toHaveLength(2));
+    await waitForSolid(() => expect(withoutArtwork.querySelectorAll(blobEyes)).toHaveLength(2));
     expect(withoutArtwork.querySelector(`${selector} img`)).toBeNull();
-    const fallback = withoutArtwork.querySelector<SVGSVGElement>(blobster)!;
+    const fallback = withoutArtwork.querySelector<SVGSVGElement>(blob)!;
     expect(fallback.style.strokeWidth).toBe("1.55px");
-    expect(fallback.style.color).toBe("rgb(156, 111, 62)");
+    expect(fallback.style.color).toBe("rgb(99, 128, 92)");
 
     const container = create(templateIconUrl);
     await waitForSolid(() =>
@@ -723,11 +723,11 @@ it.each(["card", "detail"])(
     const image = container.querySelector(`${selector} img`)!;
     expect(image.getAttribute("referrerpolicy")).toBe("no-referrer");
     expect(image.getAttribute("crossorigin")).toBe("anonymous");
-    expect(container.querySelector(blobster)).toBeNull();
+    expect(container.querySelector(blob)).toBeNull();
     image.dispatchEvent(new Event("error"));
     await waitForSolid(() => expect(container.querySelector(`${selector} img`)).toBeNull());
-    expect(container.querySelectorAll(blobsterEyes)).toHaveLength(2);
-    const failedFallback = container.querySelector<SVGSVGElement>(blobster)!;
+    expect(container.querySelectorAll(blobEyes)).toHaveLength(2);
+    const failedFallback = container.querySelector<SVGSVGElement>(blob)!;
     expect(failedFallback.style.strokeWidth).toBe(fallback.style.strokeWidth);
     expect(failedFallback.style.color).toBe(fallback.style.color);
   },

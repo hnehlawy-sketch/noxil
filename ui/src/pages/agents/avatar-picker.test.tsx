@@ -72,7 +72,7 @@ it("offers bundled character presets without a Lobsterdex collection", () => {
 
 it("previews generation and requires acceptance before replacing identity", async () => {
   const view = mount("  A patient gardener with a watering can  ");
-  expect(view.query(".avatar-picker__ghost .lobster-pet__svg")).not.toBeNull();
+  expect(view.query(".avatar-picker__ghost .identity-avatar--agent")).not.toBeNull();
   expect(view.text()).toContain("Generating…");
   await view.finish();
   await waitForFast(() => expect(view.text()).toContain("Garden keeper"));

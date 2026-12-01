@@ -1,0 +1,315 @@
+/* Noxil login identity (design handoff v7, login.html): light stage with the
+   animated N streak canvas, glass auth card, gradient connect button with the
+   morphing state machine (morphing-micro-interactions). Logical properties
+   only, so Arabic RTL works with the app-level dir="rtl". */
+
+.login-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  align-items: center;
+  gap: 24px;
+  height: 100dvh;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  background:
+    radial-gradient(900px 600px at 18% 30%, #e2f4ff, transparent 70%),
+    radial-gradient(700px 500px at 95% 95%, #eaf0ff, transparent),
+    #fbfdff;
+  color: #0a1d52;
+}
+
+.login-gate__stage {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+}
+
+.login-gate__stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.login-gate__stage-word {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 11%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.login-gate__stage-word.on {
+  opacity: 1;
+}
+
+.login-gate__stage-word b {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding-inline-start: 0.14em;
+  background: linear-gradient(180deg, #0a1d52, #3b63c9 55%, #0a1d52);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-gate__stage-word b::before,
+.login-gate__stage-word b::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+.login-gate__stage-word b::before {
+  color: #19c2f0;
+  transform: translateX(-4px);
+}
+
+.login-gate__stage-word b::after {
+  color: #ff4d6d;
+  transform: translateX(4px);
+}
+
+.login-gate__stage-word.glitch b::before,
+.login-gate__stage-word.glitch b::after {
+  animation: login-gate-glitch 0.5s steps(2) 1;
+}
+
+@keyframes login-gate-glitch {
+  0% {
+    opacity: 0.9;
+    transform: translate(-6px, 1px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(5px, -1px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+.login-gate__stage-word i {
+  display: block;
+  font-style: normal;
+  font-size: clamp(11px, 1.2vw, 14px);
+  letter-spacing: 0.7em;
+  padding-inline-start: 0.7em;
+  color: #2f4fa6;
+  margin-top: 6px;
+}
+
+/* Glass auth card (glass-login-card), entrance handled by the stage timing. */
+.login-gate__card {
+  width: min(400px, 100%);
+  margin-inline: auto;
+  padding: 30px 28px 24px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(31, 86, 214, 0.1),
+    0 40px 90px -40px rgba(31, 86, 214, 0.45),
+    inset 0 1px 0 #fff;
+  animation: login-gate-card-in 0.7s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: box-shadow 0.5s;
+}
+
+@keyframes login-gate-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.login-gate__card[data-glow="work"] {
+  box-shadow:
+    0 0 0 2px rgba(25, 194, 240, 0.55),
+    0 0 70px -10px rgba(25, 194, 240, 0.5),
+    0 40px 90px -40px rgba(31, 86, 214, 0.45);
+}
+
+.login-gate__card[data-glow="err"] {
+  box-shadow:
+    0 0 0 2px rgba(225, 29, 72, 0.5),
+    0 40px 90px -40px rgba(31, 86, 214, 0.4);
+}
+
+.login-gate__brand {
+  margin-bottom: 16px;
+}
+
+.login-gate__heading,
+.login-gate__failure-title {
+  font-size: 22px;
+  margin: 0 0 4px;
+  color: #0a1d52;
+}
+
+.login-gate__lede,
+.login-gate__failure-summary {
+  font-size: 13px;
+  color: #5a6b99;
+  margin: 0;
+}
+
+/* Fields: pill inputs with the cyan focus glow. */
+.login-gate__form .field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b4f86;
+}
+
+.login-gate__form .field input {
+  height: 46px;
+  border-radius: 13px;
+  border: 1px solid #d3e1fb;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  color: #0a1d52;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.25s;
+}
+
+.login-gate__form .field input:focus {
+  border-color: #19c2f0;
+  box-shadow:
+    0 0 0 4px rgba(25, 194, 240, 0.18),
+    0 0 22px -4px rgba(25, 194, 240, 0.6);
+  outline: 0;
+}
+
+/* Gradient connect button with the morph state machine:
+   idle = full-width pill, work = circle spinner, ok = circle check. */
+.login-gate__connect.btn.primary {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, #1f56d6, #19c2f0);
+  box-shadow: 0 14px 30px -14px rgba(31, 86, 214, 0.8);
+  overflow: hidden;
+  transition:
+    width 0.45s cubic-bezier(0.6, 0, 0.2, 1),
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.15s;
+}
+
+.login-gate__connect.btn.primary:active {
+  transform: scale(0.97);
+}
+
+.login-gate__connect .login-gate__connect-label {
+  transition: opacity 0.2s;
+}
+
+.login-gate__connect .login-gate__connect-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.login-gate__connect[data-s="work"] {
+  width: 50px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.login-gate__connect[data-s="work"] .login-gate__connect-label {
+  opacity: 0;
+}
+
+.login-gate__connect[data-s="work"] .login-gate__connect-spinner {
+  opacity: 1;
+  animation: login-gate-spin 0.8s linear infinite;
+}
+
+@keyframes login-gate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-gate__browser-pair-start {
+  margin-top: 10px;
+}
+
+/* Details/help blocks stay readable on the glass card. */
+.login-gate__help,
+.login-gate__connection,
+.login-gate__foot {
+  font-size: 12px;
+  color: #5a6b99;
+}
+
+@media (max-width: 860px) {
+  .login-gate {
+    grid-template-columns: 1fr;
+    grid-template-rows: 38% 1fr;
+    align-items: start;
+    gap: 0;
+  }
+
+  .login-gate__stage {
+    min-height: 0;
+  }
+
+  .login-gate__stage-word {
+    bottom: 2%;
+  }
+
+  .login-gate__stage-word b {
+    font-size: 26px;
+  }
+
+  .login-gate__card {
+    margin-top: 0;
+    padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-gate__card {
+    animation: none;
+  }
+
+  .login-gate__stage-word {
+    transition: none;
+  }
+
+  .login-gate__connect.btn.primary,
+  .login-gate__connect .login-gate__connect-label,
+  .login-gate__connect .login-gate__connect-spinner {
+    transition-duration: 0.01s;
+  }
+}

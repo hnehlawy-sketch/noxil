@@ -1088,16 +1088,6 @@ span.new-session-page__select {
     overflow-wrap: anywhere;
   }
 
-  .new-session-page .agent-chat__welcome-avatar {
-    flex: 0 0 56px;
-    width: 56px;
-    height: 56px;
-  }
-
-  .new-session-page .agent-chat__welcome-avatar .identity-avatar__text {
-    font-size: 34px;
-  }
-
   .new-session-page .agent-chat__welcome-secondary {
     display: none;
   }
@@ -1209,16 +1199,6 @@ span.new-session-page__select {
     justify-content: center;
   }
 
-  .new-session-page .agent-chat__welcome-avatar {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-  }
-
-  .new-session-page .agent-chat__welcome-avatar .identity-avatar__text {
-    font-size: 24px;
-  }
-
   .new-session-page .agent-chat__hint {
     display: none;
   }
@@ -1237,7 +1217,7 @@ span.new-session-page__select {
 }
 
 @media (max-width: 560px) {
-  .new-session-page .agent-chat__welcome-clawd {
+  .new-session-page .agent-chat__welcome-mascot {
     margin-bottom: 0;
   }
 

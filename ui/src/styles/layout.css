@@ -4322,15 +4322,20 @@ html.noxil-native-web-chrome
     transparent
   );
 }
-/* Settled, it looks down toward the button, or up at the update with one blink. */
+/* The N mark settles: dimmed on error, lifted with a one-shot shimmer on update. */
 .gateway-mascot[data-pose="error"] {
   --mascot-gy: 2.8px;
+}
+.gateway-mascot[data-pose="error"] .gateway-mascot__figure {
+  opacity: 0.55;
+  filter: saturate(0.4);
 }
 .gateway-mascot[data-pose="updated"] {
   --mascot-gy: -1px;
 }
-.gateway-mascot[data-pose="updated"] .gateway-mascot__lids {
-  animation: gateway-mascot-blink-once 0.9s 0.5s linear 1 both;
+.gateway-mascot[data-pose="updated"] .gateway-mascot__streak {
+  animation: gateway-mascot-shimmer-once 0.9s 0.4s ease-in-out 2 both;
+  animation-delay: calc(0.4s + var(--k) * 60ms);
 }
 .gateway-mascot[data-pose="busy"] .gateway-mascot__figure {
   animation: mount-fallback-bob 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
@@ -4338,37 +4343,54 @@ html.noxil-native-web-chrome
 .gateway-mascot[data-pose="busy"] .gateway-mascot__ground {
   animation: mount-fallback-ground 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
 }
-.gateway-mascot[data-pose="busy"] .gateway-mascot__claw--left {
-  animation: mount-fallback-pinch-left 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+.gateway-mascot[data-pose="busy"] .gateway-mascot__streak {
+  animation: gateway-mascot-shimmer 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 110ms);
 }
-.gateway-mascot[data-pose="busy"] .gateway-mascot__claw--right {
-  animation: mount-fallback-pinch-right 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+.gateway-mascot__streak {
+  opacity: 0.35;
 }
-.gateway-mascot[data-pose="busy"] .gateway-mascot__eyes {
-  animation: mount-fallback-gaze 4.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+.gateway-mascot__n {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: gateway-mascot-n-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
-.gateway-mascot[data-pose="busy"] .gateway-mascot__lids {
-  animation: mount-fallback-blink 4.8s linear infinite;
-}
-@keyframes gateway-mascot-blink-once {
+@keyframes gateway-mascot-shimmer {
   0%,
   100% {
-    transform: scaleY(1);
+    opacity: 0.35;
   }
   50% {
-    transform: scaleY(0.12);
+    opacity: 1;
+  }
+}
+@keyframes gateway-mascot-shimmer-once {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes gateway-mascot-n-draw {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gateway-mascot[data-pose="busy"] .gateway-mascot__eyes {
-    animation-duration: 12s;
-  }
   .gateway-mascot[data-pose] .gateway-mascot__figure,
   .gateway-mascot[data-pose] .gateway-mascot__ground,
-  .gateway-mascot[data-pose] .gateway-mascot__claw,
-  .gateway-mascot[data-pose] .gateway-mascot__lids {
+  .gateway-mascot[data-pose] .gateway-mascot__streak,
+  .gateway-mascot[data-pose] .gateway-mascot__n {
     animation: none;
+  }
+  .gateway-mascot[data-pose] .gateway-mascot__streak {
+    opacity: 0.8;
+  }
+  .gateway-mascot[data-pose] .gateway-mascot__n {
+    stroke-dashoffset: 0;
   }
 }
 

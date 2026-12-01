@@ -390,12 +390,12 @@ export function resolveExternalPackageAliasesForVite(
     path.dirname(resolvePackage(`${specifier}/package.json`));
   return [
     {
-      find: "@noxil/libterminal/browser",
-      replacement: path.join(packageRoot("@noxil/libterminal"), "dist/browser.js"),
+      find: "@openclaw/libterminal/browser",
+      replacement: path.join(packageRoot("@openclaw/libterminal"), "dist/browser.js"),
     },
     {
-      find: "@noxil/uirouter",
-      replacement: path.join(packageRoot("@noxil/uirouter"), "dist/index.js"),
+      find: "@openclaw/uirouter",
+      replacement: path.join(packageRoot("@openclaw/uirouter"), "dist/index.js"),
     },
   ];
 }
@@ -902,6 +902,7 @@ export default function controlUiViteConfig(
       "globalThis.NOXIL_UI_DEV_GATEWAY": devGateway
         ? JSON.stringify(devGateway.gateway)
         : "undefined",
+      "globalThis.NOXIL_LOBSTERDEX": JSON.stringify(process.env.NOXIL_LOBSTERDEX ?? "0"),
     },
     publicDir: path.resolve(here, "public"),
     css: {

@@ -2,6 +2,7 @@ import { expectDefined } from "@noxil/normalization-core";
 import { For, Show, createMemo } from "solid-js";
 import type { ControlUiBuildInfo } from "../../build-info.ts";
 import { LobsterSvg } from "../../components/lobster-pet-artwork.tsx";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { canonicalLobsterLook, lobsterLookStyle } from "../../components/lobster-pet-identity.ts";
 import { LOBSTER_PET_PALETTES } from "../../components/lobster-pet-palettes.ts";
 import { CopyButton } from "../../components/solid/copy-button.tsx";
@@ -36,8 +37,8 @@ type AboutBuild = {
 type AboutProps = {
   buildInfo: ControlUiBuildInfo;
   gateway: AboutBuild;
-  clawdWaving: boolean;
-  onPokeClawd: () => void;
+  petWaving: boolean;
+  onPokePet: () => void;
 };
 
 const SHORT_COMMIT_LENGTH = 7;
@@ -180,22 +181,22 @@ export function AboutView(props: AboutProps) {
   const branding = themeBrandingProjection;
   const palette =
     LOBSTER_PET_PALETTES.find((entry) => entry.id === "crimson") ??
-    expectDefined(LOBSTER_PET_PALETTES[0], "about lobster palette");
+    expectDefined(LOBSTER_PET_PALETTES[0], "about pet palette");
   const look = canonicalLobsterLook(palette);
   return (
     <SettingsPage>
       <section class="about-identity">
-        {branding.read().brandIcon !== "claw" ? (
+        {!(NOXIL_LOBSTERDEX_ENABLED && branding.read().brandIcon === "claw") ? (
           <span class="about-identity__mark" aria-hidden="true">
             <ThemeBrandIcon branding={branding.read()} aria-hidden="true" />
           </span>
         ) : (
           <button
             type="button"
-            class={["about-identity__clawd", { "about-identity__clawd--wave": props.clawdWaving }]}
+            class={["about-identity__pet", { "about-identity__pet--wave": props.petWaving }]}
             style={lobsterLookStyle(look)}
             aria-label={t("aboutPage.waveHello")}
-            onClick={() => props.onPokeClawd()}
+            onClick={() => props.onPokePet()}
           >
             <LobsterSvg look={look} />
           </button>

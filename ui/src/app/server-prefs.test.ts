@@ -227,7 +227,7 @@ describe("server preferences", () => {
   });
 
   it("retains local intent until a failed refresh is replaced", async () => {
-    const snapshot = configWithPrefs({ themeMode: "light" });
+    const snapshot = configWithPrefs({ themeMode: "system" });
     applyServerUiPrefs(snapshot, hooks());
     patchSettings({ themeMode: "dark" });
     client = createClient(request, scope, true, { ok: false, error: "config.get failed" });
@@ -246,8 +246,8 @@ describe("server preferences", () => {
     expectCleared();
     expect(applyServerUiPrefs(snapshot, hooks())).toBe(false);
     expect(loadSettings().themeMode).toBe("dark");
-    expect(applyPrefs({ themeMode: "light" }, hooks())).toBe(true);
-    expect(loadSettings().themeMode).toBe("light");
+    expect(applyPrefs({ themeMode: "system" }, hooks())).toBe(true);
+    expect(loadSettings().themeMode).toBe("system");
   });
 
   it("restores product defaults when authored synced values are removed", () => {
@@ -265,7 +265,7 @@ describe("server preferences", () => {
     const reset = loadSettings();
     expect(changedServerUiPrefs(before, reset)).toEqual({
       theme: "claw",
-      themeMode: "system",
+      themeMode: "light",
       accent: null,
       locale: null,
       chatSendShortcut: "enter",
@@ -273,7 +273,7 @@ describe("server preferences", () => {
     });
     expect(reset).toMatchObject({
       theme: "claw",
-      themeMode: "system",
+      themeMode: "light",
       locale: undefined,
       chatFollowUpMode: undefined,
       accent: undefined,

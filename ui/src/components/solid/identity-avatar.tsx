@@ -14,6 +14,7 @@ import {
 import type { IdentityAvatarInput } from "../../lib/identity-avatar.ts";
 import { themeBrandingProjection } from "../../lib/reactive/theme-branding.ts";
 import { resolveAvatarHat } from "../agent-avatar-hat.ts";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import type { AgentSelectOption } from "../agent-select-types.ts";
 import { PluginThemeArtwork } from "../plugin-theme-artwork.tsx";
 import { ThemeBrandIcon } from "../theme-brand-icon.tsx";
@@ -146,7 +147,9 @@ export function AgentOptionAvatar(props: {
 }
 
 export function AgentAvatarHat(props: { agentId: string; branding: ThemeBranding }) {
-  const hat = createMemo(() => resolveAvatarHat(props.agentId, props.branding));
+  const hat = createMemo(() =>
+    NOXIL_LOBSTERDEX_ENABLED ? resolveAvatarHat(props.agentId, props.branding) : null,
+  );
   const builtinHat = () => {
     const value = hat();
     return value && isThemeAvatarHatId(value) ? value : undefined;

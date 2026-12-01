@@ -87,9 +87,9 @@ suite.define(() => {
       expect(await gateway.getRequests("system.info")).toHaveLength(0);
       expect(await gateway.getRequests("update.status")).toHaveLength(0);
 
-      const clawd = page.getByRole("button", { name: "Wave hello to Noxil" });
-      // CLAWD_WAVE_MS clears the class after 1400ms, so click and read it in one browser step.
-      const clawdWaving = await clawd.evaluate(async (element) => {
+      const pet = page.getByRole("button", { name: "Wave hello to Noxil" });
+      // PET_WAVE_MS clears the class after 1400ms, so click and read it in one browser step.
+      const petWaving = await pet.evaluate(async (element) => {
         const button = element as HTMLButtonElement;
         const owner = element.closest("noxil-about-page") as
           | (HTMLElement & {
@@ -101,9 +101,9 @@ suite.define(() => {
         }
         button.click();
         await owner.updateComplete;
-        return button.classList.contains("about-identity__clawd--wave");
+        return button.classList.contains("about-identity__pet--wave");
       });
-      expect(clawdWaving).toBe(true);
+      expect(petWaving).toBe(true);
 
       await page.setViewportSize({ height: 812, width: 375 });
       await expect

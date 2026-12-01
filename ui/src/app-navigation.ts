@@ -388,7 +388,7 @@ function navigationPresentation(icon: IconName, key: string): NavigationPresenta
 
 const NAVIGATION_PRESENTATION: Record<NavigationRouteId, NavigationPresentation> = {
   settings: ["settings", "nav.settings", "common.settingsSections"],
-  templates: navigationPresentation("blobster", "templates"),
+  templates: navigationPresentation("blob", "templates"),
   agents: navigationPresentation("bot", "agents"),
   activity: navigationPresentation("activity", "activity"),
   meetings: navigationPresentation("meetings", "meetings"),
@@ -417,9 +417,10 @@ const NAVIGATION_PRESENTATION: Record<NavigationRouteId, NavigationPresentation>
   "cloud-workers": navigationPresentation("server", "cloudWorkers"),
   chat: navigationPresentation("messageSquare", "chat"),
   terminal: ["terminal", "terminal.title", "terminal.open"],
+  workspace: navigationPresentation("layoutDashboard", "workspace"),
   dashboard: navigationPresentation("layoutDashboard", "chat"),
   dashboards: navigationPresentation("dashboards", "dashboards"),
-  custodian: navigationPresentation("lobster", "custodian"),
+  custodian: navigationPresentation("shieldCheck", "custodian"),
   config: ["settings", "nav.settings", "subtitles.config"],
   profile: navigationPresentation("circleUser", "profile"),
   communications: navigationPresentation("send", "communications"),

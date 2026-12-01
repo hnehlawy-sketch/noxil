@@ -1,4 +1,5 @@
 import { agentTabIconShape } from "../../../packages/gateway-protocol/src/schema/tab-icon.ts";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../noxil/flags.ts";
 import { resolveAgentAvatarUrl } from "../lib/avatar.ts";
 import { registerAvatarGatewayReset } from "../lib/identity-avatar-context.ts";
 import { resolveAvatarImageUrl, retainAvatarImageUrl } from "../lib/identity-avatar-loader.ts";
@@ -55,7 +56,10 @@ export function connectControlUiFaviconArtwork(context: {
     const themeSource = branding.artwork?.icons?.[branding.brandIcon]?.url;
     const preference = context.theme.settings.tabIcon ?? "default";
     // Theme suppression is presentation-only; switching back restores the saved choice.
-    const mode = !branding.lobsterdex && preference.startsWith("lobster:") ? "default" : preference;
+    const mode =
+      (!NOXIL_LOBSTERDEX_ENABLED || !branding.lobsterdex) && preference.startsWith("lobster:")
+        ? "default"
+        : preference;
     // Control UI draws every agent tab icon as a circle; saved shape variants stay valid.
     const shape = agentTabIconShape(mode) === null ? null : "circle";
     const lobsterId = mode.startsWith("lobster:") ? mode.slice("lobster:".length) : null;

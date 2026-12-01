@@ -3,6 +3,7 @@ import { createMemo, createSignal } from "solid-js";
 import type { ControlUiComponentHandle } from "../../../src/plugin-sdk/control-ui-components.js";
 import type { ControlUiSettingsComponents } from "../../../src/plugin-sdk/control-ui-settings.js";
 import { LobsterSvg } from "../components/lobster-pet-artwork.tsx";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../noxil/flags.ts";
 import { lobsterPetSeed } from "../components/lobster-pet-contract.ts";
 import { createLobsterPetLook, lobsterLookStyle } from "../components/lobster-pet-identity.ts";
 import {
@@ -95,6 +96,9 @@ export function createControlUiSettingsComponents(
     mountLobster: (container, initial) =>
       mount(container, initial, (props) => {
         const look = createMemo(() => createLobsterPetLook(lobsterPetSeed(props().seed)));
+        if (!NOXIL_LOBSTERDEX_ENABLED) {
+          return null;
+        }
         return (
           <div style={`${lobsterLookStyle(look())};display:contents`}>
             <LobsterSvg

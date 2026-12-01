@@ -49,7 +49,7 @@ suite.define(() => {
           const draft = page.locator(".new-session-page");
           await draft.locator(".agent-chat__welcome").waitFor();
           if (agentModel) {
-            await draft.locator(".agent-chat__welcome-avatar").waitFor();
+            await draft.locator(".agent-chat__welcome-identity-copy").waitFor();
             await draft.locator(".agent-chat__recents").waitFor();
           } else {
             await draft.getByRole("button", { name: "Set up a model", exact: true }).waitFor();

@@ -106,12 +106,10 @@ suite.define(() => {
           const name = identity
             .querySelector(".agent-select__label, h2:not(.sr-only)")!
             .getBoundingClientRect();
-          const portrait = identity
-            .querySelector(".agent-chat__welcome-avatar")!
-            .getBoundingClientRect();
-          return name.left + name.width / 2 - (portrait.left + portrait.width / 2);
+          const box = identity.getBoundingClientRect();
+          return name.left + name.width / 2 - (box.left + box.width / 2);
         });
-      // The chevron must not pull the displayed name off the avatar’s centerline.
+      // The wordmark must stay centered in the identity row at every width.
       expect(Math.abs(nameOffset)).toBeLessThan(1);
 
       if (captureUiProofEnabled && width === 390 && agentCount === 2) {

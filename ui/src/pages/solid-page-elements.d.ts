@@ -25,6 +25,7 @@ declare module "@solidjs/web" {
       "noxil-secrets-page": HTMLAttributes<HTMLElement>;
       "noxil-skill-workshop-page": HTMLAttributes<HTMLElement>;
       "noxil-terminal-page": HTMLAttributes<HTMLElement>;
+      "noxil-workspace-page": HTMLAttributes<HTMLElement>;
       "noxil-worktrees-page": HTMLAttributes<HTMLElement>;
       "noxil-projects-page": HTMLAttributes<HTMLElement>;
     }

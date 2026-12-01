@@ -11,11 +11,11 @@
 }
 
 :root {
-  --bg: #0e1015;
-  --bg-accent: #13151b;
-  --bg-elevated: #191c24;
-  --bg-hover: #1f2330;
-  --bg-muted: #1f2330;
+  --bg: #1a1b30;
+  --bg-accent: #1e1f36;
+  --bg-elevated: #22233c;
+  --bg-hover: #2c2e4c;
+  --bg-muted: #2c2e4c;
 
   /* Interaction layers follow the host surface and the theme's own ink. */
   --list-row-min-height: 48px;
@@ -38,11 +38,11 @@
   );
   --navigation-selected-border: transparent;
 
-  --card: #161920;
-  --card-foreground: #f0f0f2;
+  --card: #22233c;
+  --card-foreground: #f1f2ff;
   --card-highlight: rgba(255, 255, 255, 0.04);
-  --popover: #191c24;
-  --popover-foreground: #f0f0f2;
+  --popover: #22233c;
+  --popover-foreground: #f1f2ff;
   --chat-send-bg: var(--primary);
   --chat-send-foreground: var(--primary-foreground);
   --chat-send-hover-bg: color-mix(in srgb, var(--primary) 86%, var(--text-strong));
@@ -63,21 +63,21 @@
     var(--chat-composer-surface)
   );
 
-  --panel: #0e1015;
-  --panel-strong: #191c24;
-  --panel-hover: #1f2330;
-  --chrome: rgba(14, 16, 21, 0.96);
-  --chrome-strong: rgba(14, 16, 21, 0.98);
+  --panel: #1a1b30;
+  --panel-strong: #22233c;
+  --panel-hover: #2c2e4c;
+  --chrome: rgba(26, 27, 48, 0.96);
+  --chrome-strong: rgba(26, 27, 48, 0.98);
 
   /* Keep secondary copy AA on its host surface; emphasis gets brighter ink
      without pushing ordinary body text into a high-glare contrast range. */
 
-  --text: #bcbcc0;
-  --text-strong: #f4f4f5;
-  --chat-text: #bcbcc0;
-  --muted: #8b8b94;
-  --muted-strong: #898990;
-  --muted-foreground: #8b8b94;
+  --text: #b9bcdf;
+  --text-strong: #f1f2ff;
+  --chat-text: #b9bcdf;
+  --muted: #9599c4;
+  --muted-strong: #aab0d4;
+  --muted-foreground: #9599c4;
   /* Low-emphasis chrome follows the actual surface; secondary copy keeps --muted. */
   --text-tertiary: color-mix(in srgb, var(--text) 48.4%, transparent);
   --icon-interactive: var(--text-tertiary);
@@ -100,11 +100,11 @@
   --github-item-bg: color-mix(in srgb, var(--text) 6%, var(--bg));
   --github-item-hover-bg: color-mix(in srgb, var(--text) 10%, var(--bg));
 
-  --border: #1e2028;
-  --border-strong: #2e3040;
-  --border-hover: #3e4050;
-  --input: #1e2028;
-  --ring: #ff5c5c;
+  --border: #30325a;
+  --border-strong: #3d4070;
+  --border-hover: #4a4e85;
+  --input: #30325a;
+  --ring: #6b93ff;
 
   /* Shared rail chrome. Light and dark themes inherit their actual colors
      through --border/--accent while keeping one geometry contract. */
@@ -141,22 +141,16 @@
   /*
    * Accent - Punchy signature red
    */
-  --accent: #ff5c5c;
-  --accent-hover: #ff7070;
-  --accent-muted: #ff5c5c;
-  --accent-subtle: rgba(255, 92, 92, 0.1);
-  --accent-foreground: #0e1015;
+  --accent: #6b93ff;
+  --accent-hover: #8aabff;
+  --accent-muted: #6b93ff;
+  --accent-subtle: rgba(107, 147, 255, 0.12);
+  --accent-foreground: #0f1e4d;
   --accent-active: var(--accent);
-  --accent-glow: rgba(255, 92, 92, 0.2);
+  --accent-glow: rgba(107, 147, 255, 0.25);
   --inbox-attention: #e5243b;
   --inbox-attention-foreground: #ffffff;
 
-  /* Lobster mascot icon (icon-data-tools.ts). Dark surfaces swallowed the shipped
-     #ff4d4d→#991b1b gradient, so dark mode lifts both stops; light mode
-     restores the original artwork below. */
-  --lobster-icon-body: #ff6d5a;
-  --lobster-icon-shade: #c2372b;
-  --lobster-icon-eye: #050810;
 
   /* Link text keeps the accent hue but cannot be --accent: chat paints user
      bubbles from that same token, so a link there fights its own background.
@@ -173,18 +167,18 @@
   --person-reference-hover-bg: color-mix(in srgb, var(--accent) 18%, transparent);
   --selection-bg: #5a7593;
   --selection-fg: #ffffff;
-  --primary: #d13c3c;
+  --primary: #2f5bff;
   /* Imported palettes supply a fill/ink pair, not a hover pair. Keep their
      contrast intact; built-in palettes override with audited hover colors. */
   --primary-hover: var(--primary);
   --primary-active: var(--primary);
   --primary-foreground: #ffffff;
 
-  --secondary: #161920;
-  --secondary-foreground: #f0f0f2;
-  --accent-2: #14b8a6;
-  --accent-2-muted: rgba(20, 184, 166, 0.7);
-  --accent-2-subtle: rgba(20, 184, 166, 0.1);
+  --secondary: #22233c;
+  --secondary-foreground: #f1f2ff;
+  --accent-2: #19c2f0;
+  --accent-2-muted: rgba(25, 194, 240, 0.7);
+  --accent-2-subtle: rgba(25, 194, 240, 0.12);
 
   /* Theme-invariant presentation colors. */
   --brand-logo-chip-bg: #ffffff;
@@ -634,31 +628,31 @@
 
 /* The claw family deepens text-bearing primary and destructive fills. */
 :root[data-theme="dark"] {
-  --bg-content: #0e1015;
-  --muted: #8e8e97;
-  --muted-strong: #8e8e95;
-  --muted-foreground: #8e8e97;
-  --primary-hover: #c22e2e;
+  --bg-content: #1a1b30;
+  --muted: #9599c4;
+  --muted-strong: #aab0d4;
+  --muted-foreground: #9599c4;
+  --primary-hover: #4066f2;
   --destructive: #d32f2f;
   --destructive-hover: #bc2a2a;
   --link: var(--accent);
-  --link-on-tint: #ff7b76;
+  --link-on-tint: #8aabff;
 }
 
 :root[data-theme="light"] {
-  --bg-content: #f8f8f8;
-  --text: #353535;
-  --text-strong: #202020;
-  --chat-text: #353535;
-  --muted: #5e5e5e;
-  --muted-strong: #525252;
-  --muted-foreground: #5e5e5e;
-  --card-foreground: #202020;
-  --popover-foreground: #202020;
-  --secondary-foreground: #353535;
+  --bg-content: #fbfbff;
+  --text: #444767;
+  --text-strong: #0f1e4d;
+  --chat-text: #444767;
+  --muted: #65687f;
+  --muted-strong: #5c5f7e;
+  --muted-foreground: #65687f;
+  --card-foreground: #0f1e4d;
+  --popover-foreground: #0f1e4d;
+  --secondary-foreground: #444767;
   --primary-hover: var(--accent-hover);
-  --link: #ad3623;
-  --link-on-tint: #a32b18;
+  --link: #1a47b8;
+  --link-on-tint: #1a47b8;
 }
 
 /* Light theme tokens apply to every light-mode family. */
@@ -673,12 +667,12 @@
   --media-control-bg: rgba(12, 16, 24, 0.64);
   --media-control-bg-hover: rgba(12, 16, 24, 0.78);
   /* Imported light palettes retain the warm defaults; built-ins own their canvas below. */
-  --bg: #faf9f7;
-  --bg-accent: #f4f1ec;
+  --bg: #fbfbff;
+  --bg-accent: #f4f5fc;
   --bg-elevated: #ffffff;
-  --bg-hover: #efebe4;
-  --bg-muted: #efebe4;
-  --bg-content: #f4f1ec;
+  --bg-hover: #eceefa;
+  --bg-muted: #eceefa;
+  --bg-content: #fbfbff;
 
   --surface-hover-amount: 4%;
   --surface-selected-amount: 6%;
@@ -688,52 +682,48 @@
   --subagent-avatar-tint-strength: 100%;
 
   --card: #ffffff;
-  --card-foreground: #211e1a;
-  --card-highlight: rgba(60, 42, 24, 0.03);
+  --card-foreground: #0f1e4d;
+  --card-highlight: rgba(15, 30, 77, 0.03);
   --popover: #ffffff;
-  --popover-foreground: #211e1a;
+  --popover-foreground: #0f1e4d;
 
-  --panel: #faf9f7;
-  --panel-strong: #f4f1ec;
-  --panel-hover: #e9e4dc;
-  --chrome: rgba(250, 249, 247, 0.96);
-  --chrome-strong: rgba(250, 249, 247, 0.98);
+  --panel: #fbfbff;
+  --panel-strong: #f4f5fc;
+  --panel-hover: #eceefa;
+  --chrome: rgba(251, 251, 255, 0.96);
+  --chrome-strong: rgba(251, 251, 255, 0.98);
 
-  --text: #403c35;
-  --text-strong: #211e1a;
-  --chat-text: #403c35;
-  --muted: #6e6960;
-  --muted-strong: #56524a;
-  --muted-foreground: #6e6960;
+  --text: #444767;
+  --text-strong: #0f1e4d;
+  --chat-text: #444767;
+  --muted: #65687f;
+  --muted-strong: #5c5f7e;
+  --muted-foreground: #65687f;
   /* Enabled glyphs stay distinct from the lighter decorative tier. */
   --icon-interactive: color-mix(in srgb, var(--text) 60%, transparent);
   --rail-header-action-color: color-mix(in srgb, var(--text) 70%, transparent);
   --github-item-bg: color-mix(in srgb, var(--text) 5%, var(--bg));
   --github-item-hover-bg: color-mix(in srgb, var(--text) 9%, var(--bg));
 
-  --border: #e8e4dc;
-  --border-strong: #d6d0c5;
-  --border-hover: #b4ac9e;
-  --input: #e8e4dc;
-  --ring: #bd4531;
+  --border: #e6e8f5;
+  --border-strong: #d4d8ee;
+  --border-hover: #b9bfe4;
+  --input: #e6e8f5;
+  --ring: #1f56d6;
 
-  --accent: #bd4531;
-  --accent-hover: #a83c29;
-  --accent-muted: #bd4531;
-  --accent-subtle: rgba(189, 69, 49, 0.08);
+  --accent: #1f56d6;
+  --accent-hover: #1a47b8;
+  --accent-muted: #1f56d6;
+  --accent-subtle: rgba(31, 86, 214, 0.08);
   --accent-foreground: #ffffff;
-  --accent-glow: rgba(189, 69, 49, 0.12);
-  --primary: #bd4531;
+  --accent-glow: rgba(31, 86, 214, 0.16);
+  --primary: #1f56d6;
 
-  /* Original lobster artwork reads well on light surfaces. */
-  --lobster-icon-body: #ff4d4d;
-  --lobster-icon-shade: #991b1b;
-
-  --secondary: #f4f1ec;
-  --secondary-foreground: #403c35;
-  --accent-2: #0d9488;
-  --accent-2-muted: rgba(13, 148, 136, 0.75);
-  --accent-2-subtle: rgba(13, 148, 136, 0.08);
+  --secondary: #f4f5fc;
+  --secondary-foreground: #444767;
+  --accent-2: #0c7fa5;
+  --accent-2-muted: rgba(12, 127, 165, 0.75);
+  --accent-2-subtle: rgba(12, 127, 165, 0.08);
 
   --session-color-tint: 9%;
   --session-color-hover-tint: 14%;
@@ -793,11 +783,11 @@
   --hljs-deletion: #a40e26;
   --hljs-addition: #116329;
 
-  --shadow-sm: 0 1px 2px rgba(60, 42, 24, 0.05);
-  --shadow-md: 0 4px 12px rgba(60, 42, 24, 0.07);
-  --shadow-lg: 0 12px 28px rgba(60, 42, 24, 0.09);
-  --shadow-xl: 0 24px 48px rgba(60, 42, 24, 0.11);
-  --overlay-shadow: 0 1px 2px rgb(60 42 24 / 0.035), 0 8px 24px rgb(60 42 24 / 0.065);
+  --shadow-sm: 0 1px 2px rgba(15, 30, 77, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 30, 77, 0.07);
+  --shadow-lg: 0 12px 28px rgba(15, 30, 77, 0.09);
+  --shadow-xl: 0 24px 48px rgba(15, 30, 77, 0.11);
+  --overlay-shadow: 0 1px 2px rgb(15 30 77 / 0.035), 0 8px 24px rgb(15 30 77 / 0.065);
   --overlay-modal-backdrop: color-mix(in oklab, #101219 50%, transparent);
 
   color-scheme: light;

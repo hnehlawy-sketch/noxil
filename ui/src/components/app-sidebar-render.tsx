@@ -314,7 +314,7 @@ function renderSidebarWorkspaceHeader(host: AppSidebarRenderHost): SolidJSX.Elem
           </span>
         ) : (
           <span class="sidebar-workspace-header__mark" aria-hidden="true">
-            <Icon name="lobster" />
+            <Icon name="mark" />
           </span>
         )}
         <span class="sidebar-agent-card__text">

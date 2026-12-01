@@ -1,6 +1,8 @@
 import "../styles/connection-surfaces.css";
+import "../styles/noxil-login.css";
 import {
   action,
+  createEffect,
   createMemo,
   createOptimistic,
   createSignal,
@@ -39,6 +41,7 @@ import {
 import { ReportIssueLink } from "./report-issue-link.tsx";
 import { ConnectCommand } from "./solid/connect-command.tsx";
 import { Icon, type IconName } from "./solid/icon.tsx";
+import { NoxilLoginStage } from "./solid/noxil-login-stage.tsx";
 import { LazyViewError } from "./solid/lazy-view-error.tsx";
 import { ThemeBrandIcon } from "./theme-brand-icon.tsx";
 import "./tooltip.ts";
@@ -172,7 +175,17 @@ function LoginForm(
   const setupCode = () => classifyGatewaySecret(props.model.secret) === "setup-code";
   const invalidField = () =>
     props.feedback?.placement === "form" ? props.feedback.field : undefined;
+  // Morphing-micro-interactions: the connect pill contracts to a spinner while
+  // the attempt runs and springs back when new feedback resolves it.
+  const [morph, setMorph] = createSignal<"idle" | "work">("idle");
+  createEffect(
+    () => props.feedback,
+    () => {
+      setMorph("idle");
+    },
+  );
   const connect = () => {
+    setMorph("work");
     props.cancelRefresh();
     props.model.onConnect();
   };
@@ -248,8 +261,9 @@ function LoginForm(
         )}
       </div>
       {props.withSubmit && (
-        <button class="btn primary login-gate__connect" onClick={connect}>
-          {t("common.connect")}
+        <button class="btn primary login-gate__connect" data-s={morph()} onClick={connect}>
+          <span class="login-gate__connect-label">{t("common.connect")}</span>
+          <span class="login-gate__connect-spinner" aria-hidden="true" />
         </button>
       )}
     </div>
@@ -583,7 +597,12 @@ function LoginGateContent(model: () => LoginGateProps, host: LoginGateElement): 
       }}
     >
       <noxil-toast-host />
-      <div class="login-gate__card" data-mode={feedback()?.placement ?? "form"}>
+      <NoxilLoginStage />
+      <div
+        class="login-gate__card"
+        data-mode={feedback()?.placement ?? "form"}
+        data-glow={feedback() ? (feedback()!.tone === "danger" ? "err" : "work") : undefined}
+      >
         <header class="login-gate__brand">
           {brandIcon() === "claw" ? (
             <img

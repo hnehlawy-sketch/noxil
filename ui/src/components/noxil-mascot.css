@@ -8,16 +8,49 @@ noxil-mascot {
   line-height: 0;
 }
 
-noxil-mascot > canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
-
 noxil-mascot > .noxil-mascot--neutral,
 noxil-mascot > .noxil-mascot--neutral svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* N mark figure: the gateway-mascot classes in layout.css own pose motion;
+   these rules own sizing inside the element. */
+noxil-mascot .noxil-mascot__mark {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+noxil-mascot .noxil-mascot__figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+noxil-mascot .noxil-mascot__ground {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: 46%;
+  height: 7%;
+  margin-left: -23%;
+  border-radius: 50%;
+  background: var(--mount-fallback-ground);
+}
+
+/* Tease: a one-shot streak shimmer on demand. */
+noxil-mascot .noxil-mascot__mark[data-tease] .gateway-mascot__streak {
+  animation: gateway-mascot-shimmer-once 0.9s ease-in-out 1 both;
+  animation-delay: calc(var(--k) * 60ms);
+}
+
+noxil-mascot[data-paused] .gateway-mascot__figure,
+noxil-mascot[data-paused] .gateway-mascot__ground,
+noxil-mascot[data-paused] .gateway-mascot__streak,
+noxil-mascot[data-paused] .gateway-mascot__n {
+  animation-play-state: paused;
 }

@@ -6,7 +6,6 @@ import { ChannelIcon } from "../../components/solid/channel-icon.tsx";
 import { IconButton } from "../../components/solid/icon-button.tsx";
 import { Icon } from "../../components/solid/icon.tsx";
 import { InlineAlert } from "../../components/solid/inline-alert.tsx";
-import "../../components/noxil-mascot.tsx";
 import { LoadingState } from "../../components/solid/loading-state.tsx";
 import {
   SettingsEmpty,
@@ -155,8 +154,6 @@ export function ChannelsView(props: ChannelsProps) {
         >
           {!groups().connected && snapshot() ? (
             <div class="channels-empty">
-              {/* No configured transports is a true empty state, so Clawd rests here. */}
-              <noxil-mascot mood="sleepy" prop:size={80} />
               <SettingsEmpty message={t("channels.hub.noneConnected")} />
             </div>
           ) : (

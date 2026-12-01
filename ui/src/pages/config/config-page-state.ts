@@ -1,4 +1,5 @@
 import { asNullableRecord as asConfigRecord } from "@noxil/normalization-core/record-coerce";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { createEffect, createMemo, createSignal, createStore, onSettled } from "solid-js";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
@@ -549,9 +550,11 @@ export function createConfigPage(
         customThemeImportOwner.open();
       },
       tabIcon: settings().tabIcon,
-      lobsterdexEnabled: context.theme.branding.lobsterdex,
+      lobsterdexEnabled: NOXIL_LOBSTERDEX_ENABLED && context.theme.branding.lobsterdex,
       tabIconAgentAvatar: agent ? resolveAgentAvatarUrl(agent, identities.read().get(id)) : null,
-      tabIconLobsters: LOBSTER_PET_PALETTES.filter((palette) => unlocked.has(palette.id)),
+      tabIconLobsters: NOXIL_LOBSTERDEX_ENABLED
+        ? LOBSTER_PET_PALETTES.filter((palette) => unlocked.has(palette.id))
+        : [],
       textScale: settings().textScale ?? UI_APPEARANCE_DEFAULTS.textScale,
       textScaleOverridden: settings().textScale !== undefined,
       setTextScale: (value: number) =>
@@ -613,8 +616,12 @@ export function createConfigPage(
       sessionDeleteConfirm:
         settings().sessionDeleteConfirm ?? UI_APPEARANCE_DEFAULTS.sessionDeleteConfirm,
       lobsterPetSounds: settings().lobsterPetSounds ?? UI_APPEARANCE_DEFAULTS.lobsterPetSounds,
-      lobsterdexHref: pathForRoute("lobsterdex", context.basePath),
-      onOpenLobsterdex: () => context.navigate("lobsterdex"),
+      lobsterdexHref: NOXIL_LOBSTERDEX_ENABLED
+        ? pathForRoute("lobsterdex", context.basePath)
+        : undefined,
+      onOpenLobsterdex: NOXIL_LOBSTERDEX_ENABLED
+        ? () => context.navigate("lobsterdex")
+        : undefined,
       serverQueueMode: resolveControlUiServerQueueMode(currentDisplayRuntimeConfig(configState), {
         configNeedsApply: configState.configNeedsApply,
       }),

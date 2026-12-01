@@ -288,9 +288,9 @@ suite.define(() => {
           element.addEventListener("overlay-after-hide", () => resolve(), { once: true });
         }),
     );
-    // The name now opens the agent picker; use the visible, noninteractive avatar
+    // The name now opens the agent picker; use the visible, noninteractive lede
     // to prove outside-pointer dismissal without opening a sibling menu.
-    await page.locator(".agent-chat__welcome-avatar").click();
+    await page.locator(".agent-chat__welcome-lede").click();
     await afterPointerHide;
     expect(await agentPicker.locator(".agent-select__trigger").getAttribute("aria-expanded")).toBe(
       "false",

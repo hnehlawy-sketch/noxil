@@ -6,6 +6,9 @@ const catalog = {
   chat: {
     welcome: {
       recentSessions: "Recent sessions",
+      heroTitleLead: "What should we work",
+      heroTitleAccent: "on?",
+      heroLede: "Your private AI assistant. Fast, on your device, with your own keys.",
       suggestions: {
         whatCanYouDo: en.chat.welcome.suggestions.whatCanYouDo,
         summarizeRecentSessions: "Summarize my recent sessions",

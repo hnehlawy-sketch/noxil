@@ -108,7 +108,7 @@ function WorkingStatus(props: WorkingProps & { branding: ThemeBranding }) {
             when={indicator() === "dots"}
             fallback={
               <Show when={indicator() === "brand"} fallback={<Icon name="workingClaw" />}>
-                <WorkingBrandGlyph branding={props.branding} claw="lobster" />
+                <WorkingBrandGlyph branding={props.branding} claw="workingClaw" />
               </Show>
             }
           >

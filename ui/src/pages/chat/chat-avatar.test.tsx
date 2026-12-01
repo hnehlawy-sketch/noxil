@@ -381,7 +381,7 @@ describe("ChatAvatar", () => {
       expect(view.getAllByRole("img", { name: "Riley" })).toEqual([frame]);
     },
   );
-  it("shares one agent face across welcome, transcript, forwarded messages, and typed author markers", async () => {
+  it("shares one agent face across transcript, forwarded messages, and typed author markers", async () => {
     const sender = {
       id: "display-id",
       name: "Scout",
@@ -414,8 +414,10 @@ describe("ChatAvatar", () => {
       </>
     ));
     await vi.waitFor(() =>
-      expect(container.querySelectorAll(".identity-avatar__agent-face")).toHaveLength(6),
+      expect(container.querySelectorAll(".identity-avatar__agent-face")).toHaveLength(5),
     );
+    // The welcome is a wordmark-only identity: the N mark shows once, in the hero.
+    expect(container.querySelector(".agent-chat__welcome-avatar")).toBeNull();
     const faces = [...container.querySelectorAll(".identity-avatar__agent-face")].map(
       (face) => face.outerHTML,
     );
@@ -434,35 +436,26 @@ describe("ChatAvatar", () => {
     expect(image?.getAttribute("alt")).toBe("System");
   });
 
-  it("shares authenticated welcome and transcript avatars without an explicit token", async () => {
+  it("shares authenticated transcript avatars without an explicit token", async () => {
     setAvatarGatewayOrigin("https://gateway.example.test", ["device-token"]);
     const { response, fetchAvatar } = pendingAvatar("blob:shared-agent");
     const avatar = "/avatar/main?v=1";
-    const mountWelcome = () =>
+    // Two transcript mounts stand in for the surfaces that share the fetch; the
+    // welcome itself renders no avatar slot since the hero carries the mark.
+    const mountPair = () =>
       mountSolid(() => (
         <>
-          <ChatWelcome
-            assistantName="Main"
-            assistantAvatar={avatar}
-            onDraftChange={() => undefined}
-            onSend={() => undefined}
-          />
-          <ChatWelcome
-            assistantName="Main"
-            assistantAvatar={null}
-            assistantAvatarUrl={avatar}
-            onDraftChange={() => undefined}
-            onSend={() => undefined}
-          />
+          <ChatAvatar role="assistant" assistant={{ avatar, name: "Main" }} />
+          <ChatAvatar role="assistant" assistant={{ avatar, name: "Main" }} />
         </>
       ));
-    let welcome = mountWelcome();
+    let pair = mountPair();
     const transcript = mountSolid(() => (
       <ChatAvatar role="assistant" assistant={{ avatar, name: "Main" }} />
     ));
     const sources = () =>
       [
-        ...welcome.container.querySelectorAll("img"),
+        ...pair.container.querySelectorAll("img"),
         ...transcript.container.querySelectorAll("img"),
       ].map((image) => image.getAttribute("src"));
     expect(sources()).toEqual([null, null, null]);
@@ -473,8 +466,8 @@ describe("ChatAvatar", () => {
     );
     response.resolve(imageResponse());
     await vi.waitFor(() => expect(sources()).toEqual(Array(3).fill("blob:shared-agent")));
-    welcome.unmount();
-    welcome = mountWelcome();
+    pair.unmount();
+    pair = mountPair();
     await vi.waitFor(() => expect(sources()).toEqual(Array(3).fill("blob:shared-agent")));
     expect(fetchAvatar).toHaveBeenCalledOnce();
   });

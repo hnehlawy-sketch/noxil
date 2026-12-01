@@ -226,7 +226,7 @@ export function createUiBrowserVitestConfig(
         "@noble/hashes/utils.js",
         "@noxil/normalization-core > libphonenumber-js/min",
         "@noxil/normalization-core > libphonenumber-js/min/metadata",
-        "@noxil/uirouter",
+        "@openclaw/uirouter",
         "@panzoom/panzoom",
         "@solidjs/signals",
         "@solidjs/testing-library",
@@ -255,6 +255,11 @@ export function createUiBrowserVitestConfig(
         "yaml",
         "zod",
       ],
+    },
+    define: {
+      // Tests run with the retired pet/collection feature enabled so its kept
+      // code stays exercised; production dev/build defaults it off (vite.config).
+      "globalThis.NOXIL_LOBSTERDEX": JSON.stringify(process.env.NOXIL_LOBSTERDEX ?? "1"),
     },
     resolve: {
       alias: workspaceSourceAliases,
@@ -363,6 +368,11 @@ export default defineConfig({
           controlUiLocaleModulesPlugin(),
           createVitestProjectCachePlugin(),
         ],
+        define: {
+          // Tests run with the retired pet/collection feature enabled so its kept
+          // code stays exercised; production dev/build defaults it off (vite.config).
+          "globalThis.NOXIL_LOBSTERDEX": JSON.stringify(process.env.NOXIL_LOBSTERDEX ?? "1"),
+        },
         resolve: {
           alias: workspaceSourceAliases,
         },
@@ -399,6 +409,11 @@ export default defineConfig({
           controlUiLocaleModulesPlugin(),
           createVitestProjectCachePlugin(),
         ],
+        define: {
+          // Tests run with the retired pet/collection feature enabled so its kept
+          // code stays exercised; production dev/build defaults it off (vite.config).
+          "globalThis.NOXIL_LOBSTERDEX": JSON.stringify(process.env.NOXIL_LOBSTERDEX ?? "1"),
+        },
         resolve: {
           alias: workspaceSourceAliases,
         },
@@ -420,6 +435,11 @@ export default defineConfig({
           controlUiLocaleModulesPlugin(),
           createVitestProjectCachePlugin(),
         ],
+        define: {
+          // Tests run with the retired pet/collection feature enabled so its kept
+          // code stays exercised; production dev/build defaults it off (vite.config).
+          "globalThis.NOXIL_LOBSTERDEX": JSON.stringify(process.env.NOXIL_LOBSTERDEX ?? "1"),
+        },
         resolve: {
           alias: workspaceSourceAliases,
         },

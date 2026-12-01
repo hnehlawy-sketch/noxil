@@ -17,6 +17,7 @@ import {
   LOBSTER_PALETTE_WEIGHTS,
   LOBSTER_PET_PALETTES,
 } from "../../components/lobster-pet-palettes.ts";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { AgentIdentityAvatar } from "../../components/solid/identity-avatar.tsx";
 import { registerSettingsEnglish } from "../../i18n/locales/en-settings.ts";
 import { formatUiError } from "../../lib/format-error.ts";
@@ -77,7 +78,9 @@ export function requireAvatarImage(result: AvatarDataUrlResult) {
 
 /** Draft-only chooser. The identity editor owns persistence and agent scope. */
 export function AvatarPicker(props: AvatarPickerProps) {
-  const [mode, setMode] = createSignal<Mode>("bot", { equals: false });
+  const [mode, setMode] = createSignal<Mode>(NOXIL_LOBSTERDEX_ENABLED ? "bot" : "generate", {
+    equals: false,
+  });
   const [prompt, setPrompt] = createSignal("");
   const [selected, setSelected] = createSignal<string | null>(null);
   const [candidate, setCandidate] = createSignal<Candidate | null>(null);
@@ -190,7 +193,13 @@ export function AvatarPicker(props: AvatarPickerProps) {
           role="group"
           aria-label={t("agents.identity.avatarSource")}
         >
-          <For each={["bot", "generate", "upload"] as const}>
+          <For
+            each={
+              (NOXIL_LOBSTERDEX_ENABLED
+                ? ["bot", "generate", "upload"]
+                : ["generate", "upload"]) as readonly Mode[]
+            }
+          >
             {(tab) => (
               <button
                 type="button"
@@ -214,13 +223,9 @@ export function AvatarPicker(props: AvatarPickerProps) {
                 <Show
                   when={candidate()?.dataUrl ?? props.avatar}
                   fallback={
-                    <div
-                      class="avatar-picker__sprite lobster-pet lobster-pet--palette-crimson"
-                      style={lobsterLookStyle(canonicalLobsterLook(LOBSTER_PALETTE_WEIGHTS[0][0]))}
-                    >
-                      <LobsterSvg
-                        look={canonicalLobsterLook(LOBSTER_PALETTE_WEIGHTS[0][0])}
-                        standalone
+                    <div class="avatar-picker__ghost" aria-hidden="true">
+                      <AgentIdentityAvatar
+                        agent={{ id: props.agentId, name: "", avatar: null }}
                       />
                     </div>
                   }
@@ -237,11 +242,10 @@ export function AvatarPicker(props: AvatarPickerProps) {
                 </Show>
               }
             >
-              <div
-                class="avatar-picker__ghost avatar-picker__sprite lobster-pet"
-                aria-hidden="true"
-              >
-                <LobsterSvg look={canonicalLobsterLook(LOBSTER_PALETTE_WEIGHTS[0][0])} standalone />
+              <div class="avatar-picker__ghost" aria-hidden="true">
+                <AgentIdentityAvatar
+                  agent={{ id: props.agentId, name: "", avatar: null }}
+                />
               </div>
             </Show>
           </div>

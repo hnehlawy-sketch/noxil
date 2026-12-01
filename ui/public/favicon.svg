@@ -1,54 +1,25 @@
-<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="lobster-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff4d4d"/>
-      <stop offset="100%" stop-color="#991b1b"/>
-    </linearGradient>
-  </defs>
-  <!-- SMIL, not CSS: Chromium/Safari only run declarative SMIL inside <img>-loaded
-       SVGs, and every app surface loads this file via <img src>. Mirrors the
-       noxil.invalid hero mascot keyframes (float 4s, wiggle 2s, blink 3s, snap 4s). -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" additive="sum"
-      values="0 0; 0 -5; 0 0" keyTimes="0; 0.5; 1" dur="4s" repeatCount="indefinite"
-      calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"/>
-    <!-- Body -->
-    <path d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z" fill="url(#lobster-gradient)"/>
-    <!-- Left Claw (hinges on its body-facing edge) -->
-    <path d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z" fill="url(#lobster-gradient)">
-      <animateTransform attributeName="transform" type="rotate"
-        values="0 26 53; 0 26 53; -8 26 53; 0 26 53; 0 26 53" keyTimes="0; 0.85; 0.9; 0.95; 1"
-        dur="4s" repeatCount="indefinite"
-        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
-    </path>
-    <!-- Right Claw (snaps 0.2s after the left) -->
-    <path d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z" fill="url(#lobster-gradient)">
-      <animateTransform attributeName="transform" type="rotate"
-        values="0 94 53; 0 94 53; -8 94 53; 0 94 53; 0 94 53" keyTimes="0; 0.85; 0.9; 0.95; 1"
-        dur="4s" begin="0.2s" repeatCount="indefinite"
-        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
-    </path>
-    <!-- Antenna -->
-    <path d="M45 15 Q35 5 30 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round">
-      <animateTransform attributeName="transform" type="rotate"
-        values="0 37.5 11; -3 37.5 11; 3 37.5 11; 0 37.5 11" keyTimes="0; 0.25; 0.75; 1"
-        dur="2s" repeatCount="indefinite"
-        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
-    </path>
-    <path d="M75 15 Q85 5 90 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round">
-      <animateTransform attributeName="transform" type="rotate"
-        values="0 82.5 11; -3 82.5 11; 3 82.5 11; 0 82.5 11" keyTimes="0; 0.25; 0.75; 1"
-        dur="2s" repeatCount="indefinite"
-        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
-    </path>
-    <!-- Eyes -->
-    <circle cx="45" cy="35" r="6" fill="#050810"/>
-    <circle cx="75" cy="35" r="6" fill="#050810"/>
-    <circle cx="46" cy="34" r="2.5" fill="#00e5cc">
-      <animate attributeName="opacity" values="1; 1; 0.3; 1" keyTimes="0; 0.9; 0.95; 1" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="76" cy="34" r="2.5" fill="#00e5cc">
-      <animate attributeName="opacity" values="1; 1; 0.3; 1" keyTimes="0; 0.9; 0.95; 1" dur="3s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -14 160 140" role="img" aria-label="Noxil">
+<style>
+.st{animation:fl 2.6s ease-in-out infinite;animation-delay:calc(var(--k)*110ms)}
+@keyframes fl{0%,100%{opacity:.35}50%{opacity:1}}
+.nl{stroke-dasharray:420;stroke-dashoffset:420;animation:dr 1.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.wmk{opacity:0;animation:fi .8s .7s ease forwards}@keyframes fi{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.st,.nl,.wmk{animation:none;opacity:1;stroke-dasharray:none;stroke-dashoffset:0}}
+</style><defs><linearGradient id="sg" x1="-60" y1="0" x2="160" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19c2f0" stop-opacity=".1"/><stop offset=".45" stop-color="#09b5ea"/><stop offset=".55" stop-color="#0a8fe0"/><stop offset="1" stop-color="#2f5bff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="ol" x1="0" y1="0" x2="100" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12307f"/><stop offset="1" stop-color="#1f56d6"/></linearGradient>
+<linearGradient id="wm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12307f"/><stop offset="1" stop-color="#2a4fae"/></linearGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#gl)">
+<path class="nl" d="M0 110V0H24L76 70V0H100V110H76L24 40V110Z" fill="none" stroke="url(#ol)" stroke-width="3.2" stroke-linejoin="round"/>
+<path class="st" style="--k:0" d="M-56.0 -32.0C18.0 44.0 82.0 66.0 154.0 142.0" stroke="url(#sg)" stroke-width="1.6" stroke-linecap="round" opacity="0.6" fill="none"/>
+<path class="st" style="--k:1" d="M-57.2 -26.8C18.0 43.2 82.0 66.8 155.6 136.0" stroke="url(#sg)" stroke-width="1.6" stroke-linecap="round" opacity="0.6" fill="none"/>
+<path class="st" style="--k:2" d="M-58.4 -21.6C18.0 42.4 82.0 67.6 157.2 130.0" stroke="url(#sg)" stroke-width="1.6" stroke-linecap="round" opacity="0.61" fill="none"/>
+<path class="st" style="--k:3" d="M-59.6 -16.4C18.0 41.6 82.0 68.4 158.8 124.0" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" opacity="0.74" fill="none"/>
+<path class="st" style="--k:4" d="M-60.8 -11.2C18.0 40.8 82.0 69.2 160.4 118.0" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" opacity="0.87" fill="none"/>
+<path class="st" style="--k:5" d="M-62.0 -6.0C18.0 40.0 82.0 70.0 162.0 112.0" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" opacity="1.00" fill="none"/>
+<path class="st" style="--k:6" d="M-63.2 -0.8C18.0 39.2 82.0 70.8 163.6 106.0" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" opacity="0.87" fill="none"/>
+<path class="st" style="--k:7" d="M-64.4 4.4C18.0 38.4 82.0 71.6 165.2 100.0" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" opacity="0.74" fill="none"/>
+<path class="st" style="--k:8" d="M-65.6 9.6C18.0 37.6 82.0 72.4 166.8 94.0" stroke="url(#sg)" stroke-width="1.6" stroke-linecap="round" opacity="0.61" fill="none"/>
+<path class="st" style="--k:9" d="M-66.8 14.8C18.0 36.8 82.0 73.2 168.4 88.0" stroke="url(#sg)" stroke-width="1.6" stroke-linecap="round" opacity="0.6" fill="none"/>
+<path class="st" style="--k:10" d="M-68.0 20.0C18.0 36.0 82.0 74.0 170.0 82.0" stroke="url(#sg)" stroke-width="1.6" stroke-linecap="round" opacity="0.6" fill="none"/>
+</g></svg>

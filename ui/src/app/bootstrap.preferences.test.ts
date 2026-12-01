@@ -76,7 +76,8 @@ it("does not adopt navigation-authenticated preferences for a selected bearer id
   persistSessionToken(loadSettings().gatewayUrl, "synthetic-other-identity");
   runtime = bootstrapApplication();
   expect(runtime.context.runtimeConfig.state.bootstrapConfig).toBeNull();
-  expect(runtime.context.theme.settings.themeMode).not.toBe("light");
+  // themeMode defaults to light now, so locale is the non-adoption probe.
+  expect(runtime.context.theme.settings.locale).not.toBe("de");
   expect(runtime.context.theme.settings.sidebarEntries).not.toEqual(["route:sessions"]);
 });
 

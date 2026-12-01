@@ -16,20 +16,20 @@ declare module "@solidjs/web" {
   }
 }
 
-// Mirrors about-clawd-wave so the next poke can replay the settled animation.
-const CLAWD_WAVE_MS = 1400;
+// Mirrors about-pet-wave so the next poke can replay the settled animation.
+const PET_WAVE_MS = 1400;
 
 export function AboutPage() {
   const context = useApplication();
   const gateway = createMemo(() => projectGateway(context.gateway));
-  const [clawdWaving, setClawdWaving] = createSignal(false);
-  const waveReset = createTimeout(() => setClawdWaving(false), CLAWD_WAVE_MS);
+  const [petWaving, setPetWaving] = createSignal(false);
+  const waveReset = createTimeout(() => setPetWaving(false), PET_WAVE_MS);
 
-  function pokeClawd() {
-    if (clawdWaving()) {
+  function pokePet() {
+    if (petWaving()) {
       return;
     }
-    setClawdWaving(true);
+    setPetWaving(true);
     waveReset.schedule();
   }
 
@@ -50,8 +50,8 @@ export function AboutPage() {
         <AboutView
           buildInfo={CONTROL_UI_BUILD_INFO}
           gateway={gatewayBuild()}
-          clawdWaving={clawdWaving()}
-          onPokeClawd={pokeClawd}
+          petWaving={petWaving()}
+          onPokePet={pokePet}
         />
       </SettingsWorkspace>
     </noxil-about-page>

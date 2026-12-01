@@ -15,6 +15,7 @@ import {
   resolveLobsterRunOutcome,
   type LobsterComposerElements,
 } from "../../components/lobster-pet-contract.ts";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import { createBackgroundLayoutRef } from "../../components/session-background-layout-context.tsx";
 import { createSidebarRendererLoader } from "../../components/sidebar-renderer-loader.tsx";
 import { InlineAlert } from "../../components/solid/inline-alert.tsx";
@@ -555,7 +556,7 @@ export function NewSessionComposer(props: {
         }}
       >
         <PetBoundary>
-          <Show when={petAdmitted()}>
+          <Show when={NOXIL_LOBSTERDEX_ENABLED && petAdmitted()}>
             <LobsterPet
               composerElements={composerElements}
               seed={lobsterPetSeed(`${textarea.critterVisit}:${options().draftOwnerKey}`)}

@@ -37,7 +37,7 @@ const CUSTOMIZE_PAGES: ReadonlyArray<readonly [NavigationRouteId, IconName, stri
   ["plugins", "plug", "tabs.plugins"],
   ["skills", "sparkles", "tabs.skills"],
   ["skill-workshop", "wandSparkles", "tabs.skillWorkshop"],
-  ["templates", "blobster", "tabs.templates"],
+  ["templates", "blob", "tabs.templates"],
 ];
 
 function sidebarPlugins(plugins: readonly PluginCatalogEntry[]): PluginCatalogEntry[] {

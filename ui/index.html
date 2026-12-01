@@ -7,18 +7,18 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <title>Noxil Control</title>
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       id="noxil-theme-color-light"
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#f4f4f4"
+      content="#fbfbff"
     />
     <meta
       id="noxil-theme-color-dark"
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#111318"
+      content="#1a1b30"
     />
     <link id="noxil-favicon-svg" rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -146,7 +146,7 @@
           if (typeof m !== "string") m = "";
           var legacy = LEGACY[t];
           var theme = THEMES[t] ? t : legacy ? legacy.split(":")[0] : "claw";
-          var mode = MODES[m] ? m : legacy ? legacy.split(":")[1] : "system";
+          var mode = MODES[m] ? m : legacy ? legacy.split(":")[1] : "light";
           if (mode === "system") {
             mode = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
           }
@@ -207,12 +207,12 @@
       }
 
       html {
-        background: #111318;
+        background: #1d1e34;
         color-scheme: dark;
       }
 
       html[data-theme-mode="light"] {
-        background: #f4f4f4;
+        background: #f7f7fc;
         color-scheme: light;
       }
 
@@ -1428,27 +1428,38 @@
         display: block;
         width: 100%;
         height: auto;
-        aspect-ratio: 124 / 112;
+        aspect-ratio: 160 / 140;
         overflow: visible;
       }
 
-      .mount-fallback__mascot-eyes {
-        transform: translate(var(--mascot-gx), var(--mascot-gy));
-        transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+      /* Noxil N mark: streaks shimmer while busy; the outline draws once on mount. */
+      .mount-fallback__mascot-streak,
+      .mount-fallback__side-brand-streak {
+        animation: mount-fallback-streak-fl 2.6s ease-in-out infinite;
+        animation-delay: calc(var(--k) * 110ms);
       }
-
-      .mount-fallback__mascot-lids {
-        transform-origin: 60px 35px;
+      .mount-fallback__mascot-n,
+      .mount-fallback__side-brand-n {
+        stroke-dasharray: 420;
+        stroke-dashoffset: 420;
+        animation: mount-fallback-n-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
       }
-
-      .mount-fallback__mascot-claw-left {
-        transform-origin: 28px 52px;
+      .mount-fallback[data-recovery="stopped"] .mount-fallback__mascot-figure {
+        opacity: 0.55;
+        filter: saturate(0.4);
       }
-
-      .mount-fallback__mascot-claw-right {
-        transform-origin: 92px 52px;
+      .mount-fallback[data-recovery="stopped"] .mount-fallback__mascot-streak,
+      .mount-fallback[data-recovery="stopped"] .mount-fallback__mascot-n {
+        animation: none;
+        stroke-dashoffset: 0;
       }
-
+      @keyframes mount-fallback-streak-fl {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @keyframes mount-fallback-n-draw {
+        to { stroke-dashoffset: 0; }
+      }
       .mount-fallback[data-recovery="stopped"] .mount-fallback__mascot {
         --mascot-gy: 2.8px;
       }
@@ -1461,22 +1472,6 @@
         animation: mount-fallback-ground 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
       }
 
-      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-claw-left {
-        animation: mount-fallback-pinch-left 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-      }
-
-      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-claw-right {
-        animation: mount-fallback-pinch-right 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-      }
-
-      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-eyes {
-        animation: mount-fallback-gaze 4.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-      }
-
-      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-lids {
-        animation: mount-fallback-blink 4.8s linear infinite;
-      }
-
       @keyframes mount-fallback-bob {
         to {
           transform: translateY(-5px);
@@ -1487,47 +1482,6 @@
         to {
           transform: scaleX(0.82);
           opacity: 0.7;
-        }
-      }
-
-      @keyframes mount-fallback-pinch-left {
-        to {
-          transform: rotate(-7deg);
-        }
-      }
-
-      @keyframes mount-fallback-pinch-right {
-        to {
-          transform: rotate(7deg);
-        }
-      }
-
-      @keyframes mount-fallback-gaze {
-        0%,
-        8%,
-        82%,
-        100% {
-          transform: translate(0, 0);
-        }
-        18%,
-        40% {
-          transform: translate(-3.2px, 0.6px);
-        }
-        50%,
-        72% {
-          transform: translate(3.2px, 0.6px);
-        }
-      }
-
-      @keyframes mount-fallback-blink {
-        0%,
-        90%,
-        96%,
-        100% {
-          transform: scaleY(1);
-        }
-        93% {
-          transform: scaleY(0.12);
         }
       }
 
@@ -1719,62 +1673,13 @@
         .mount-fallback__button {
           transition: none;
         }
-
-        .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-eyes {
-          animation-duration: 12s;
-        }
-
-        .mount-fallback
-          :is(
-            .mount-fallback__mascot-figure,
-            .mount-fallback__mascot-ground,
-            .mount-fallback__mascot-claw-left,
-            .mount-fallback__mascot-claw-right,
-            .mount-fallback__mascot-lids
-          ) {
-          animation: none !important;
-        }
       }
     </style>
   </head>
   <body>
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
       <defs>
-        <g id="noxil-wordmark-letters">
-          <path
-            d="M385 -10Q219 -10 122.0 84.0Q25 178 25.0 335.0Q25 492 122.0 586.0Q219 680 385 680Q554 680 651.5 586.5Q749 493 749.0 335.0Q749 177 651.5 83.5Q554 -10 385 -10ZM229.0 179.0Q274 134 385.0 134.0Q496 134 542.5 179.0Q589 224 589.0 335.0Q589 446 542.5 491.0Q496 536 385.0 536.0Q274 536 229.0 491.0Q184 446 184.0 335.0Q184 224 229.0 179.0Z"
-            transform="translate(0.0000 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M190 -170H40V501H179V364H189Q217 511 389 511Q503 511 566.0 441.0Q629 371 629.0 250.0Q629 129 567.5 59.5Q506 -10 394 -10Q309 -10 259.5 28.5Q210 67 197 135H190ZM190 243Q190 181 226.5 154.0Q263 127 336 127Q410 127 443.5 155.0Q477 183 477.0 250.0Q477 317 443.5 345.0Q410 373 337 373Q262 373 226.0 344.5Q190 316 190 251Z"
-            transform="translate(85.7520 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M306 -10Q176 -10 100.5 55.5Q25 121 25 250Q25 369 101.5 440.0Q178 511 303.0 511.0Q428 511 502.0 447.5Q576 384 576 268Q576 254 572 220H164Q167 161 198.0 135.5Q229 110 301 110Q366 110 393.5 126.5Q421 143 421 176V186H571V175Q571 93 498.0 41.5Q425 -10 306 -10ZM166 299H432Q429 349 397.5 371.5Q366 394 300.0 394.0Q234 394 202.5 371.0Q171 348 166 299Z"
-            transform="translate(158.2200 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M190 0H40V501H179V347H188Q199 417 249.5 464.0Q300 511 392 511Q491 511 542.5 455.5Q594 400 594 312V0H444V262Q444 323 415.5 349.5Q387 376 319 376Q249 376 219.5 347.0Q190 318 190 253Z"
-            transform="translate(225.1800 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M383 -10Q218 -10 121.5 84.0Q25 178 25.0 335.0Q25 492 121.5 586.0Q218 680 383 680Q540 680 632.5 606.5Q725 533 725 406V391H558V406Q558 473 517.0 504.5Q476 536 386 536Q275 536 229.5 491.0Q184 446 184.0 335.0Q184 224 229.5 179.0Q275 134 386 134Q476 134 517.0 165.5Q558 197 558 264V279H725V264Q725 137 632.5 63.5Q540 -10 383 -10Z"
-            transform="translate(295.3800 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M190 0H40V670H190Z"
-            transform="translate(378.5400 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M194 -10Q113 -10 67.0 25.5Q21 61 21 124Q21 238 183 255L398 277V296Q398 344 374.0 361.5Q350 379 289 379Q231 379 206.5 361.5Q182 344 182 302V298H31V301Q31 395 104.0 453.0Q177 511 300 511Q422 511 484.0 453.0Q546 395 546 294V0H406V115H398Q380 56 328.0 23.0Q276 -10 194 -10ZM172 134Q172 96 237 96Q316 96 355.5 117.5Q395 139 398 191L224 171Q172 167 172 134Z"
-            transform="translate(405.4320 0.0000) scale(0.108000 -0.108000)"
-          />
-          <path
-            d="M324 0H137L0 501H155L214 272L235 116H245L285 287L361 501H554L629 287L669 116H679L701 272L759 501H912L770 0H583L497 241L460 379H449L411 241Z"
-            transform="translate(470.4480 0.0000) scale(0.108000 -0.108000)"
-          />
-        </g>
-      </defs>
+        </defs>
     </svg>
     <noxil-app>
       <main
@@ -1987,56 +1892,20 @@
             class="mount-fallback__side-brand"
             focusable="false"
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="15 12 757 142"
+            viewBox="-30 -20 340 142"
             fill="none"
+            role="img"
+            aria-label="Noxil"
           >
-            <g transform="translate(95.76 80.4) scale(1.01) translate(-95.76 -80.4)">
-              <g transform="translate(18 8.463999999999999) scale(1.2959999999999998)">
-                <defs>
-                  <linearGradient
-                    id="mount-fallback-sidebar-shell"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stop-color="#ff4d4d" />
-                    <stop offset="100%" stop-color="#991b1b" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z"
-                  fill="url(#mount-fallback-sidebar-shell)"
-                />
-                <path
-                  d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z"
-                  fill="url(#mount-fallback-sidebar-shell)"
-                />
-                <path
-                  d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z"
-                  fill="url(#mount-fallback-sidebar-shell)"
-                />
-                <path
-                  d="M45 15 Q35 5 30 8"
-                  stroke="#ff4d4d"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M75 15 Q85 5 90 8"
-                  stroke="#ff4d4d"
-                  stroke-width="3"
-                  stroke-linecap="round"
-                />
-                <circle cx="45" cy="35" r="6" fill="#181A1F" />
-                <circle cx="75" cy="35" r="6" fill="#181A1F" />
-                <circle cx="46" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82" />
-                <circle cx="76" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82" />
-              </g>
+            <g transform="translate(0 6) scale(0.9)">
+<defs>
+<linearGradient id="side-brand-mark-streak" x1="-60" y1="0" x2="160" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19c2f0" stop-opacity=".1"/><stop offset=".45" stop-color="#09b5ea"/><stop offset=".55" stop-color="#0a8fe0"/><stop offset="1" stop-color="#2f5bff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="side-brand-mark-outline" x1="0" y1="0" x2="100" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12307f"/><stop offset="1" stop-color="#1f56d6"/></linearGradient>
+</defs>
+<g stroke="url(#side-brand-mark-streak)"><path class="mount-fallback__side-brand-streak" style="--k:0" d="M-56.0 -32.0C18.0 44.0 82.0 66.0 154.0 142.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:1" d="M-57.2 -26.8C18.0 43.2 82.0 66.8 155.6 136.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:2" d="M-58.4 -21.6C18.0 42.4 82.0 67.6 157.2 130.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:3" d="M-59.6 -16.4C18.0 41.6 82.0 68.4 158.8 124.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:4" d="M-60.8 -11.2C18.0 40.8 82.0 69.2 160.4 118.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:5" d="M-62.0 -6.0C18.0 40.0 82.0 70.0 162.0 112.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:6" d="M-63.2 -0.8C18.0 39.2 82.0 70.8 163.6 106.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:7" d="M-64.4 4.4C18.0 38.4 82.0 71.6 165.2 100.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:8" d="M-65.6 9.6C18.0 37.6 82.0 72.4 166.8 94.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:9" d="M-66.8 14.8C18.0 36.8 82.0 73.2 168.4 88.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__side-brand-streak" style="--k:10" d="M-68.0 20.0C18.0 36.0 82.0 74.0 170.0 82.0" stroke-width="1.6" stroke-linecap="round" fill="none"/></g>
+<path class="mount-fallback__side-brand-n" d="M0 110V0H24L76 70V0H100V110H76L24 40V110Z" fill="none" stroke="url(#side-brand-mark-outline)" stroke-width="3.2" stroke-linejoin="round"/>
             </g>
-            <g fill="currentColor" transform="translate(200.5 116.564)">
-              <use href="#noxil-wordmark-letters" />
-            </g>
+            <text x="128" y="80" font-family="Inter,'Segoe UI',system-ui,sans-serif" font-size="46" font-weight="300" letter-spacing="12" fill="currentColor">NOXIL</text>
           </svg>
           <div class="mount-fallback__skeleton-rows">
             <span class="mount-fallback__skeleton-row"><span></span></span>
@@ -2054,60 +1923,22 @@
             aria-label="Noxil"
             focusable="false"
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="203 12 567 142"
+            viewBox="0 0 260 60"
             fill="none"
           >
-            <g fill="currentColor" transform="translate(200.5 116.564)">
-              <use href="#noxil-wordmark-letters" />
-            </g>
+            <text x="4" y="44" font-family="Inter,'Segoe UI',system-ui,sans-serif" font-size="44" font-weight="300" letter-spacing="12" fill="currentColor">NOXIL</text>
           </svg>
         </header>
         <div class="mount-fallback__stage">
           <div class="mount-fallback__panel" tabindex="-1">
             <span class="mount-fallback__mascot" aria-hidden="true"
               ><span class="mount-fallback__mascot-ground"></span
-              ><svg class="mount-fallback__mascot-figure" viewBox="-2 2 124 112" focusable="false">
-                <defs>
-                  <linearGradient
-                    id="mount-fallback-mascot-shell"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stop-color="#ff4d4d" />
-                    <stop offset="100%" stop-color="#991b1b" />
-                  </linearGradient>
-                </defs>
-                <g fill="none" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round">
-                  <path d="M45 15 Q35 5 30 8" />
-                  <path d="M75 15 Q85 5 90 8" />
-                </g>
-                <g class="mount-fallback__mascot-claw-left">
-                  <path
-                    d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z"
-                    fill="url(#mount-fallback-mascot-shell)"
-                  />
-                </g>
-                <g class="mount-fallback__mascot-claw-right">
-                  <path
-                    d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z"
-                    fill="url(#mount-fallback-mascot-shell)"
-                  />
-                </g>
-                <path
-                  d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z"
-                  fill="url(#mount-fallback-mascot-shell)"
-                />
-                <g class="mount-fallback__mascot-eyes">
-                  <g class="mount-fallback__mascot-lids">
-                    <circle cx="45" cy="35" r="6" fill="#181A1F" />
-                    <circle cx="75" cy="35" r="6" fill="#181A1F" />
-                    <circle cx="46" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82" />
-                    <circle cx="76" cy="34" r="2.5" fill="#DDE2E9" opacity="0.82" />
-                  </g>
-                </g></svg
-            ></span>
+              ><svg class="mount-fallback__mascot-figure" viewBox="-30 -14 160 140" focusable="false"><defs>
+<linearGradient id="mount-fallback-mark-streak" x1="-60" y1="0" x2="160" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19c2f0" stop-opacity=".1"/><stop offset=".45" stop-color="#09b5ea"/><stop offset=".55" stop-color="#0a8fe0"/><stop offset="1" stop-color="#2f5bff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="mount-fallback-mark-outline" x1="0" y1="0" x2="100" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12307f"/><stop offset="1" stop-color="#1f56d6"/></linearGradient>
+</defs>
+<g stroke="url(#mount-fallback-mark-streak)"><path class="mount-fallback__mascot-streak" style="--k:0" d="M-56.0 -32.0C18.0 44.0 82.0 66.0 154.0 142.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:1" d="M-57.2 -26.8C18.0 43.2 82.0 66.8 155.6 136.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:2" d="M-58.4 -21.6C18.0 42.4 82.0 67.6 157.2 130.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:3" d="M-59.6 -16.4C18.0 41.6 82.0 68.4 158.8 124.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:4" d="M-60.8 -11.2C18.0 40.8 82.0 69.2 160.4 118.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:5" d="M-62.0 -6.0C18.0 40.0 82.0 70.0 162.0 112.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:6" d="M-63.2 -0.8C18.0 39.2 82.0 70.8 163.6 106.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:7" d="M-64.4 4.4C18.0 38.4 82.0 71.6 165.2 100.0" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:8" d="M-65.6 9.6C18.0 37.6 82.0 72.4 166.8 94.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:9" d="M-66.8 14.8C18.0 36.8 82.0 73.2 168.4 88.0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path class="mount-fallback__mascot-streak" style="--k:10" d="M-68.0 20.0C18.0 36.0 82.0 74.0 170.0 82.0" stroke-width="1.6" stroke-linecap="round" fill="none"/></g>
+<path class="mount-fallback__mascot-n" d="M0 110V0H24L76 70V0H100V110H76L24 40V110Z" fill="none" stroke="url(#mount-fallback-mark-outline)" stroke-width="3.2" stroke-linejoin="round"/></svg></span>
             <h1 id="noxil-mount-fallback-title">Noxil didn’t start</h1>
             <p id="noxil-mount-fallback-summary">
               The page loaded, but the app didn’t start. Trying again automatically.
@@ -2347,7 +2178,7 @@
             document.getElementById("noxil-mount-help").hidden = true;
             fallback.hidden = false;
             document.body.replaceChildren(
-              document.getElementById("noxil-wordmark-letters").ownerSVGElement,
+              document.querySelector(".mount-fallback__wordmark"),
               fallback,
             );
             document.body.classList.add("noxil-mount-fallback-active");

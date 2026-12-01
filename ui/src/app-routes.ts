@@ -1,4 +1,4 @@
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import type {
   PageDefinition,
   RouteLocation,
@@ -6,7 +6,7 @@ import type {
   RouteNotFound,
   Router,
   RouterHistory,
-} from "@noxil/uirouter";
+} from "@openclaw/uirouter";
 import type { JSX } from "@solidjs/web";
 import {
   agentRouteFromPath,
@@ -73,6 +73,7 @@ import { pages as skillsPages } from "./pages/skills/route.ts";
 import { page as systemsPage } from "./pages/systems/route.ts";
 import { page as clawsPage } from "./pages/templates/route.ts";
 import { page as terminalPage } from "./pages/terminal/route.tsx";
+import { page as workspacePage } from "./pages/workspace/route.tsx";
 import { page as usagePage } from "./pages/usage/route.tsx";
 import { resolveWorkboardRouteLocation } from "./pages/workboard/route-location.ts";
 import { page as workboardPage } from "./pages/workboard/route.tsx";
@@ -98,6 +99,7 @@ const APP_ROUTE_TREE = [
   custodianPage,
   newSessionPage,
   terminalPage,
+  workspacePage,
   activityPage,
   meetingsPage,
   dashboardsPage,

@@ -2067,21 +2067,21 @@ noxil-approvals-page .data-table-pagination__info {
   background: var(--bg-hover);
 }
 
-/* In the header the picker is the agent's avatar alone; the trigger keeps the name
-   in its accessible label and the menu lists every agent by name. */
+/* In the header the picker is a caret alone: the N mark shows once per screen (the
+   rail), so the trigger drops the avatar. The name stays in the accessible label
+   and the menu lists every agent by name and avatar. */
 .settings-sidebar__agent--header .agent-select__trigger {
-  justify-content: flex-end;
-  gap: 4px;
-  width: 54px;
+  justify-content: center;
+  gap: 0;
+  width: 32px;
   height: 32px;
   min-height: 32px;
-  padding: 0 6px 0 4px;
+  padding: 0;
   border-radius: var(--radius-full);
 }
 
 .settings-sidebar__agent--header .agent-select__trigger .agent-select__avatar {
-  width: 24px;
-  height: 24px;
+  display: none;
 }
 
 .settings-sidebar__agent--header .agent-select__trigger .agent-select__label {

@@ -18,7 +18,7 @@ export function parseThemeSelection(
   modeRaw: unknown,
 ): { theme: ThemeName; mode: ThemeMode } {
   const normalizedTheme = themeRaw === "custom" || isThemeId(themeRaw) ? themeRaw : "claw";
-  const normalizedMode = normalizeThemeMode(modeRaw) ?? "system";
+  const normalizedMode = normalizeThemeMode(modeRaw) ?? "light";
 
   return { theme: normalizedTheme, mode: normalizedMode };
 }

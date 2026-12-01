@@ -28,6 +28,7 @@ const enRouteSubtitles = {
     devices: "Manage paired devices and connection requests.",
     templates: "Explore and add official Templates.",
     cloudWorkers: "Manage repository snapshots and cloud devices.",
+    workspace: "Chat with your agent, edit files and preview the result.",
     chat: "Gateway chat for quick interventions.",
     dashboards: "Tasks with saved dashboards.",
     custodian: "System setup and care.",

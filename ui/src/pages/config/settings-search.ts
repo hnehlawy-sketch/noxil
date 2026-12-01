@@ -1,4 +1,5 @@
 import { isRecord } from "@noxil/normalization-core/record-coerce";
+import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";
 import type { ConfigUiHints } from "../../api/types.ts";
 import {
   isSettingsNavigationRouteVisible,
@@ -117,7 +118,7 @@ export function findSettingsSearchBlocks(params: {
                   ...[...block.searchKeys, ...nativeKeys]
                     .filter(
                       (key) =>
-                        currentThemeBranding().lobsterdex ||
+                        (NOXIL_LOBSTERDEX_ENABLED && currentThemeBranding().lobsterdex) ||
                         key !== "configView.appearance.tabIcon.lobsterdex",
                     )
                     .map((key) => t(key)),
