@@ -324,7 +324,8 @@ export const noxilHandlers: GatewayRequestHandlers = {
     try {
       const apiKey = provider.keyProvider ? await resolveProviderKey(provider.keyProvider) : null;
       const models = await listModels(provider, apiKey);
-      respond(true, { models, enabled: provider.models });
+      const caps = NOXIL_CAPABILITIES.filter((c) => (provider.models[c]?.length ?? 0) > 0);
+      respond(true, { models, capabilities: caps, enabled: provider.models });
     } catch (e) { routerFail(respond, e); }
   },
   // Persist which of a provider's models are enabled per capability; the router only routes to enabled ones.
