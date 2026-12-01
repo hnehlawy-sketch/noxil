@@ -13,25 +13,10 @@ registerEnglishCatalog(registerConnectorsEnglish);
 
 type Preset = { id: string; label: string; driver?: string; keyProvider?: string; capabilities: string[]; local?: boolean; note?: string };
 type KeyRow = { provider: string; hint: string };
-type ModelState = { models: string[]; enabled: Record<string, string[]> };
+type ModelState = { models: string[]; capabilities: string[]; enabled: Record<string, string[]> };
 
 const CUSTOM = "__custom";
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-
-// The backend lists model ids flat. A model's capability is inferred from its id,
-// limited to what the provider can serve.
-const capabilityOf = (id: string, caps: string[]): string => {
-  const guess = /embed/i.test(id)
-    ? "embed"
-    : /whisper|tts|audio|speech|voice/i.test(id)
-      ? "audio"
-      : /image|dall-e|imagen|flux|sdxl|diffusion/i.test(id)
-        ? "image"
-        : /video|sora|veo/i.test(id)
-          ? "video"
-          : "text";
-  return caps.includes(guess) ? guess : (caps[0] ?? "text");
-};
 
 export function ProvidersPage() {
   const context = useApplication();
@@ -100,9 +85,9 @@ export function ProvidersPage() {
 
   const loadModels = async (p: Preset) => {
     try {
-      const res = await request<{ models?: string[]; enabled?: Record<string, string[]> | string[] } | null>("noxil.providers.listModels", { id: p.id });
+      const res = await request<{ models?: string[]; capabilities?: string[]; enabled?: Record<string, string[]> | string[] } | null>("noxil.providers.listModels", { id: p.id });
       const enabled = Array.isArray(res?.enabled) ? { text: res.enabled } : (res?.enabled ?? {});
-      setModels({ ...models(), [p.id]: { models: res?.models ?? [], enabled } });
+      setModels({ ...models(), [p.id]: { models: res?.models ?? [], capabilities: res?.capabilities?.length ? res.capabilities : p.capabilities, enabled } });
     } catch (e) {
       fail(p.id, e);
     }
@@ -169,11 +154,10 @@ export function ProvidersPage() {
     }
   };
 
-  const isOn = (p: Preset, id: string) => Object.values(models()[p.id]?.enabled ?? {}).some((l) => l.includes(id));
-  const setModel = async (p: Preset, id: string, on: boolean) => {
+  const isOn = (p: Preset, cap: string, id: string) => (models()[p.id]?.enabled[cap] ?? []).includes(id);
+  const setModel = async (p: Preset, cap: string, id: string, on: boolean) => {
     const st = models()[p.id];
     if (!st) return;
-    const cap = capabilityOf(id, p.capabilities);
     const next: Record<string, string[]> = { ...st.enabled };
     const cur = new Set(next[cap] ?? []);
     if (on) cur.add(id);
@@ -221,18 +205,24 @@ export function ProvidersPage() {
           <Show when={st().models.length === 0}>
             <p class="cn-note">{t("connectors.noModels")}</p>
           </Show>
-          <div class="cn-modellist">
-            <For each={st().models}>
-              {(id) => (
-                <label class="cn-switch">
-                  <input type="checkbox" role="switch" checked={isOn(props.p, id)} onChange={(e) => void setModel(props.p, id, e.currentTarget.checked)} />
-                  <i />
-                  <span class="cn-mid">{id}</span>
-                  <small>{t(`connectors.cap_${capabilityOf(id, props.p.capabilities)}`)}</small>
-                </label>
-              )}
-            </For>
-          </div>
+          <For each={st().capabilities}>
+            {(cap) => (
+              <>
+                <small class="cn-cap">{t(`connectors.cap_${cap}`)}</small>
+                <div class="cn-modellist">
+                  <For each={st().models}>
+                    {(id) => (
+                      <label class="cn-switch">
+                        <input type="checkbox" role="switch" checked={isOn(props.p, cap, id)} onChange={(e) => void setModel(props.p, cap, id, e.currentTarget.checked)} />
+                        <i />
+                        <span class="cn-mid">{id}</span>
+                      </label>
+                    )}
+                  </For>
+                </div>
+              </>
+            )}
+          </For>
         </div>
       )}
     </Show>

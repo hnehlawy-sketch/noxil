@@ -42,6 +42,7 @@ export const SIDEBAR_NAV_ROUTES = [
   "providers",
   "connectors",
   "metering",
+  "model-store",
 ] as const satisfies readonly NavigationRouteId[];
 
 // Pages of the Customize section, listed in its sidebar. The rail highlights the
@@ -424,6 +425,7 @@ const NAVIGATION_PRESENTATION: Record<NavigationRouteId, NavigationPresentation>
   workspace: navigationPresentation("layoutDashboard", "workspace"),
   connectors: navigationPresentation("plug", "connectors"),
   metering: navigationPresentation("activity", "metering"),
+  "model-store": navigationPresentation("box", "modelStore"),
   providers: navigationPresentation("key", "providers"),
   dashboard: navigationPresentation("layoutDashboard", "chat"),
   dashboards: navigationPresentation("dashboards", "dashboards"),

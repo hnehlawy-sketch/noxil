@@ -1,0 +1,36 @@
+noxil-model-store-page { display: block; height: 100%; overflow: auto; }
+.ms-wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 56px; display: grid; gap: 18px; }
+.ms-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ms-head h1 { margin: 0 0 4px; font-size: 24px; color: var(--text-strong, #0f1b3d); }
+.ms-head p, .ms-note, .ms-reason { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
+.ms-error { margin: 0; color: #c0362c; font-size: 13px; }
+.ms-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; transition: transform .12s ease, background .15s ease; }
+.ms-btn svg { width: 15px; height: 15px; flex: none; }
+.ms-btn:hover:not(:disabled) { background: #f3f6fd; } .ms-btn:active:not(:disabled) { transform: scale(.97); }
+.ms-btn:disabled { opacity: .5; cursor: default; }
+.ms-btn--primary { background: #1f56d6; border-color: #1f56d6; color: #fff; } .ms-btn--primary:hover:not(:disabled) { background: #1a4bbd; }
+.ms-btn--danger { color: #c0362c; }
+.ms-hw { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 12px 16px; background: #f7f9fe; border: 1px solid var(--border, #e3e7f2); border-radius: 12px; font-size: 13px; color: var(--muted, #6b7799); }
+.ms-hw b { color: var(--text-strong, #0f1b3d); }
+.ms-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.ms-tab { padding: 7px 16px; border-radius: 99px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; cursor: pointer; color: var(--text-strong, #0f1b3d); transition: background .15s ease, color .15s ease; }
+.ms-tab--on { background: #1f56d6; border-color: #1f56d6; color: #fff; }
+.ms-empty { margin: 0; padding: 28px; text-align: center; border: 1px dashed var(--border, #e3e7f2); border-radius: 14px; color: var(--muted, #6b7799); font-size: 14px; }
+.ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.ms-card { display: grid; gap: 10px; align-content: start; padding: 14px 16px; background: var(--card, #fff); border: 1px solid var(--border, #e3e7f2); border-radius: 14px; animation: nx-item-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: box-shadow .18s ease; }
+.ms-card:hover { box-shadow: 0 8px 22px rgb(31 86 214 / 10%); }
+.ms-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; color: var(--text-strong, #0f1b3d); }
+.ms-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-tags span { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #eef3ff; color: #274a9a; }
+.ms-fit { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+.ms-fit i { width: 8px; height: 8px; border-radius: 50%; background: #c6cde2; }
+.ms-fit--runs-well { color: #0a7a4b; } .ms-fit--runs-well i { background: #12b886; }
+.ms-fit--runs-tight { color: #b26a00; } .ms-fit--runs-tight i { background: #f5a524; }
+.ms-fit--too-big { color: #c0362c; } .ms-fit--too-big i { background: #e5534b; }
+.ms-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ms-installed { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #0a7a4b; } .ms-installed svg { width: 15px; height: 15px; }
+.ms-engine { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--border, #e3e7f2); border-radius: 12px; background: #fff; font-size: 13px; }
+.ms-engine code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; text-align: start; color: var(--muted, #6b7799); }
+.ms-dot { width: 8px; height: 8px; border-radius: 50%; background: #12b886; }
+@media (prefers-reduced-motion: reduce) { .ms-card { animation: none; } .ms-btn, .ms-tab { transition: none; } }
+html[data-noxil-lite] .ms-card { animation: none; }
