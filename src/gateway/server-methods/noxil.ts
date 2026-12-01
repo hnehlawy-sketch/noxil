@@ -19,6 +19,10 @@ import * as ws from "../../noxil/workspace/ops.js";
 import { getNoxilMemoryStore, memoryScopeForClient } from "../../noxil/memory/service.js";
 import { recallMemories } from "../../noxil/memory/recall.js";
 import * as mem from "../../noxil/memory/remember.js";
+import { getNoxilProviderRegistry } from "../../noxil/router/service.js";
+import { LOCAL_DRIVERS, NOXIL_CAPABILITIES, NoxilRegistryError, type NoxilCapability, type NoxilProviderRecord } from "../../noxil/router/registry.js";
+import { completeWithFallback, generateWithFallback, routeCandidates, NoxilRouterError } from "../../noxil/router/router.js";
+import { detectLocalProviders, listModels, NoxilDriverError, type NoxilChatMessage } from "../../noxil/router/drivers.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -261,7 +265,122 @@ export const noxilHandlers: GatewayRequestHandlers = {
   "noxil.memory.stats": (o) => withMemory(o, (store, scope) => ({ backend: store.backend, scope, ...store.counts(scope) })),
   "noxil.memory.export": (o) => withMemory(o, (store, scope) => ({ records: store.exportAll(scope).map(mem.toWire) })),
   "noxil.memory.import": (o) => withMemory(o, (store, scope, p) => store.importAll(scope, mem.parseImportRecords(p.records))),
+
+  // Provider registry + smart router (src/noxil/router/). BYOK: keyProvider references a noxil.keys id; secrets are never returned.
+  "noxil.providers.list": async ({ respond }) => {
+    respond(true, { providers: getNoxilProviderRegistry().list().map(providerWire) });
+  },
+  "noxil.providers.add": async ({ params, respond }) => {
+    try {
+      respond(true, providerWire(getNoxilProviderRegistry().add((params as Record<string, unknown> | null)?.record ?? params)));
+    } catch (e) { registryFail(respond, e); }
+  },
+  "noxil.providers.update": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    try {
+      if (typeof p.id !== "string") throw new NoxilRegistryError("invalid_params", "id required");
+      respond(true, providerWire(getNoxilProviderRegistry().update(p.id, p.patch ?? {})));
+    } catch (e) { registryFail(respond, e); }
+  },
+  "noxil.providers.remove": async ({ params, respond }) => {
+    const id = str(params, "id");
+    if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id required"));
+    respond(true, { ok: getNoxilProviderRegistry().remove(id) });
+  },
+  "noxil.providers.test": async ({ params, respond }) => {
+    const id = str(params, "id");
+    const registry = getNoxilProviderRegistry();
+    const provider = id ? registry.get(id) : null;
+    if (!provider) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "provider not found", { details: { code: "not_found" } }));
+    const started = Date.now();
+    try {
+      const apiKey = provider.keyProvider ? await resolveProviderKey(provider.keyProvider) : null;
+      const models = await listModels(provider, apiKey);
+      respond(true, { ok: true, latencyMs: Date.now() - started, models: models.slice(0, 100) });
+    } catch (e) {
+      respond(true, { ok: false, latencyMs: Date.now() - started, error: (e as Error).message.slice(0, 300), ...(e instanceof NoxilDriverError ? { errorCode: e.code } : {}) });
+    }
+  },
+  "noxil.providers.detect": async ({ respond }) => {
+    respond(true, { found: await detectLocalProviders() });
+  },
+  "noxil.router.route": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const capability = parseCapability(p.capability);
+    if (!capability) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `capability must be one of ${NOXIL_CAPABILITIES.join(", ")}`));
+    respond(true, {
+      candidates: routeCandidates(getNoxilProviderRegistry(), capability, {
+        ...(typeof p.provider === "string" ? { provider: p.provider } : {}),
+        ...(typeof p.maxCostTier === "number" ? { maxCostTier: p.maxCostTier } : {}),
+      }),
+    });
+  },
+  "noxil.router.complete": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    try {
+      const result = await completeWithFallback(routerDeps(), {
+        messages: (p.messages ?? (typeof p.prompt === "string" ? [{ role: "user", content: p.prompt }] : [])) as NoxilChatMessage[],
+        ...(typeof p.provider === "string" ? { provider: p.provider } : {}),
+        ...(typeof p.maxCostTier === "number" ? { maxCostTier: p.maxCostTier } : {}),
+        ...(typeof p.maxTokens === "number" ? { maxTokens: p.maxTokens } : {}),
+      });
+      respond(true, result);
+    } catch (e) { routerFail(respond, e); }
+  },
+  "noxil.router.generate": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const capability = parseCapability(p.capability);
+    if (!capability || capability === "text") return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "capability must be image, video or audio"));
+    try {
+      respond(true, await generateWithFallback(routerDeps(), {
+        capability,
+        prompt: typeof p.prompt === "string" ? p.prompt : "",
+        ...(typeof p.provider === "string" ? { provider: p.provider } : {}),
+        ...(typeof p.size === "string" ? { size: p.size } : {}),
+      }));
+    } catch (e) { routerFail(respond, e); }
+  },
 };
+
+function parseCapability(v: unknown): NoxilCapability | null {
+  return typeof v === "string" && (NOXIL_CAPABILITIES as readonly string[]).includes(v) ? (v as NoxilCapability) : null;
+}
+
+function providerWire(r: NoxilProviderRecord) {
+  return {
+    id: r.id, label: r.label, driver: r.driver,
+    ...(r.baseUrl ? { baseUrl: r.baseUrl } : {}),
+    ...(r.keyProvider ? { keyProvider: r.keyProvider } : {}),
+    models: r.models, costTier: r.costTier, enabled: r.enabled,
+    local: LOCAL_DRIVERS.includes(r.driver),
+    createdAt: r.createdAt, updatedAt: r.updatedAt,
+  };
+}
+
+function registryFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilRegistryError) {
+    return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `providers: ${e.message}`, { details: { code: e.code } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "providers: registry unavailable"));
+}
+
+function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilRouterError) {
+    const code = e.code === "invalid_params" ? ErrorCodes.INVALID_REQUEST : ErrorCodes.UNAVAILABLE;
+    return respond(false, undefined, errorShape(code, `router: ${e.message}`, { details: { code: e.code, ...(e.attempts ? { attempts: e.attempts } : {}) } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "router: failed"));
+}
+
+async function resolveProviderKey(keyProvider: string): Promise<string | null> {
+  const km = await openKeyManager();
+  if (!km) return null;
+  return km.resolve(keyProvider);
+}
+
+function routerDeps() {
+  return { registry: getNoxilProviderRegistry(), resolveKey: resolveProviderKey };
+}
 
 type MemoryCtx = { respond: (ok: boolean, p?: unknown, e?: unknown) => void; client?: { authenticatedUserId?: string | null } | null };
 

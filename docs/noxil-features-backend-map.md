@@ -57,3 +57,6 @@ Per-agent sandbox settings live in config (`config.get`, `config.patch`, `config
 
 ## Persistent memory (Noxil)
 Explicit per-user long-term memory: `noxil.memory.remember`, `noxil.memory.recall`, `noxil.memory.get`, `noxil.memory.update`, `noxil.memory.forget`, `noxil.memory.list`, `noxil.memory.stats`, `noxil.memory.export`, `noxil.memory.import` (src/noxil/memory/, handlers in src/gateway/server-methods/noxil.ts). SQLite + FTS5, JSON fallback; scope = authenticated user. The upstream agent auto-memory stays separate: `memory.search`, `memory.get`, `memory.status` (extensions/memory-core).
+
+## Provider registry + smart model router (Noxil)
+BYOK providers classified by capability with cheapest-first routing and automatic fallback: `noxil.providers.list`, `noxil.providers.add`, `noxil.providers.update`, `noxil.providers.remove`, `noxil.providers.test`, `noxil.providers.detect`, `noxil.router.route`, `noxil.router.complete`, `noxil.router.generate` (src/noxil/router/). Local providers (Ollama, LM Studio, llama.cpp) are first-class and free (costTier 0). Keys via `noxil.keys.*` ids, resolved at call time, never returned.

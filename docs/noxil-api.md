@@ -87,3 +87,15 @@ Explicit, per-user long-term memory. Complements the upstream memory-core plugin
 - `noxil.memory.stats` -> `{backend, scope, total, byKind}`.
 - `noxil.memory.export` -> `{records}` (all scopes records of the caller; admin scope). `noxil.memory.import {records}` -> `{imported, updated}` (max 5000; dedupe by normalized text; admin scope).
 - Errors: `{code:"INVALID_REQUEST", details:{code:"invalid_params"|"not_found"}}`; store open failure -> `UNAVAILABLE`.
+
+## 8. Provider registry + smart model router (IMPLEMENTED: src/noxil/router/registry.ts, drivers.ts, router.ts; handlers in src/gateway/server-methods/noxil.ts)
+Bring-your-own-keys model routing. Users register providers; each is classified by capability (text/image/video/audio) with per-capability model ids. The router picks the cheapest capable enabled provider (costTier 0 = local/free first) and falls back automatically on any failure, reporting every attempt.
+- Secrets: `keyProvider` references a `noxil.keys.*` id in the device key manager. Keys are resolved at call time and never returned by any method.
+- Drivers: `openai-compatible` (OpenAI, OpenRouter, Groq, Together, ...), `anthropic`, `gemini`, and local `ollama` (127.0.0.1:11434), `lmstudio` (127.0.0.1:1234), `llamacpp` (127.0.0.1:8080). Local drivers need no key and default costTier 0. Non-local require https baseUrl; http only on localhost.
+- `noxil.providers.list` -> `{providers:[{id,label,driver,baseUrl?,keyProvider?,models,costTier,enabled,local,createdAt,updatedAt}]}`
+- `noxil.providers.add {record}` / `noxil.providers.update {id, patch}` / `noxil.providers.remove {id}` -> `{ok}`. Validation errors: `INVALID_REQUEST` with details.code `invalid_params|not_found|conflict`.
+- `noxil.providers.test {id}` -> `{ok, latencyMs, models?}` or `{ok:false, error, errorCode}` (models-list probe; one cheap call).
+- `noxil.providers.detect` -> `{found:[{driver,baseUrl,models}]}` scans localhost for running local servers.
+- `noxil.router.route {capability, provider?, maxCostTier?}` -> `{candidates:[{providerId,driver,model,costTier,local}]}` ordered cheapest-first (dry run, no calls).
+- `noxil.router.complete {messages:[{role,content}] | prompt, provider?, maxCostTier?, maxTokens?}` -> `{content, model, providerId, usage?, attempts:[{providerId,model,ok,error?,errorCode?,latencyMs}]}`. Errors: `UNAVAILABLE` details.code `no_capable_provider|all_failed` (attempts included), `INVALID_REQUEST` for bad params.
+- `noxil.router.generate {capability:"image"|"video"|"audio", prompt, provider?, size?}` -> `{images:[{b64?|url?}], providerId, model, attempts}`. Image works on openai-compatible endpoints; video/audio are declared slots: providers register the capability, calls return per-attempt `not_implemented` until a driver lands.
