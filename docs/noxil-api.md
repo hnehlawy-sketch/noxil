@@ -171,7 +171,47 @@ Bundled engines as first-class router drivers (46619622), hardware-aware curated
 - `noxil.models.install {id}` -> downloads a curated entry from HF resolve to NOXIL_MODELS_DIR (admin; up to 30 min for multi-GB). `noxil.models.listInstalls` / `noxil.models.remove {id}` (deletes the file).
 - Long-running calls: the gateway client default request timeout is 30s (`DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS`, packages/gateway-client). Any call that can exceed it — `noxil.models.install` (multi-GB), `noxil.engines.start` on first binary fetch — must pass a per-request `timeoutMs` in the request options (e.g. `{timeoutMs: 1_800_000}` for install; `timeoutMs: null` disables the timer entirely). This is a client-side option, no server change; the handler keeps running server-side regardless of client timeout.
 - `noxil.engines.start {modelPath|modelId, settings?}` -> starts the bundled llama-server (full settings surface: contextSize, threads, gpuLayers, temperature, topP/topK/minP, repeat/presence/frequency penalties, mirostat set, seed, maxPredict, flashAttention, cacheTypeK/V, RoPE, ctxShift, parallelSlots, contBatching; unknown keys and out-of-range values rejected) and registers provider `llamacpp-local` in the router registry (costTier 0) so routing/fallback treat it like any provider (admin). Errors: `UNAVAILABLE` details.code `not_available` (binary missing), `failed` (startup timeout/crash); `INVALID_REQUEST` details.code `invalid_params|not_found`.
-- `noxil.engines.stop` -> stops the server and disables the provider (admin). `noxil.engines.status` -> `{llamacpp:{running,pid?,modelPath?,settings?,startedAt?,healthy,baseUrl}}` (read).
+- `noxil.engines.stop` -> stops the server and disables the provider (admin).
+### engines.start settings schema (exact, from src/noxil/engines/settings.ts)
+Every key optional; omit = engine default. Unknown keys rejected with `INVALID_REQUEST` `invalid_params`. Integers must be exact integers (1.5 rejected).
+| key | type | range / values | llama-server flag |
+| --- | --- | --- | --- |
+| contextSize | int | [1, 2000000] | -c |
+| threads | int | [1, 512] | -t |
+| threadsBatch | int | [1, 512] | -tb |
+| gpuLayers | int | [0, 999] (0 = CPU only, 999 = all) | -ngl |
+| mainGpu | int | [0, 64] | -mg |
+| tensorSplit | string | max 100 chars, e.g. "3,1" | -ts |
+| batchSize | int | [1, 65536] | -b |
+| ubatchSize | int | [1, 65536] | -ub |
+| temperature | number | [0, 5] | --temp |
+| topP | number | [0, 1] | --top-p |
+| topK | int | [-1, 1000] | --top-k |
+| minP | number | [0, 1] | --min-p |
+| typicalP | number | [0, 1] | --typical |
+| repeatPenalty | number | [0, 3] | --repeat-penalty |
+| repeatLastN | int | [-1, 4096] | --repeat-last-n |
+| presencePenalty | number | [-2, 2] | --presence-penalty |
+| frequencyPenalty | number | [-2, 2] | --frequency-penalty |
+| mirostat | enum int | 0 | 1 | 2 (0 = off) | --mirostat |
+| mirostatTau | number | [0, 10] | --mirostat-tau |
+| mirostatEta | number | [0, 1] | --mirostat-eta |
+| seed | int | [-1, 2147483648] (-1 = random) | --seed |
+| maxPredict | int | [-1, 1000000] | -n |
+| flashAttention | boolean | | -fa |
+| noMmap | boolean | | --no-mmap |
+| mlock | boolean | | --mlock |
+| cacheTypeK | string | max 100 chars; llama.cpp quantization types: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 | --cache-type-k |
+| cacheTypeV | string | same values as cacheTypeK | --cache-type-v |
+| ropeScaling | string | max 100 chars; llama.cpp values: none, linear, yarn | --rope-scaling |
+| ropeFreqBase | number | [0, 10000000] | --rope-freq-base |
+| ropeFreqScale | number | [0, 100] | --rope-freq-scale |
+| ctxShift | boolean | default on; false emits --no-context-shift | --context-shift |
+| parallelSlots | int | [1, 64] | -np |
+| contBatching | boolean | | --cont-batching |
+Note: cacheTypeK/cacheTypeV/ropeScaling are validated as short strings only (the accepted value list is llama.cpp's, and llama-server rejects bad values at startup); all numeric keys are range-validated by Noxil before spawn.
+
+ `noxil.engines.status` -> `{llamacpp:{running,pid?,modelPath?,settings?,startedAt?,healthy,baseUrl}}` (read).
 
 ## 16. QR pairing for first-party clients (IMPLEMENTED: src/noxil/pairing/; part of the stable contract, 46654343)
 The desktop UI issues a short-lived setup code; the Android app scans a QR and redeems it for a long-lived device credential.
