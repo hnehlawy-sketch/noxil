@@ -69,3 +69,4 @@ noxil-connectors-page { display: block; height: 100%; overflow: auto; }
 .cn-switch small { color: var(--muted, #6b7799); }
 @media (prefers-reduced-motion: reduce) { .cn-switch i, .cn-switch i::after { transition: none; } }
 .cn-cap { font-weight: 600; color: var(--muted, #6b7799); margin-top: 4px; }
+.cn-switch{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem}

@@ -46,6 +46,8 @@ export function ConnectorsPage() {
   const [secret, setSecret] = createSignal("");
   const [busy, setBusy] = createSignal("");
   const [results, setResults] = createSignal<Record<string, string>>({});
+  const [tg, setTg] = createSignal<{ enabled: boolean; keySaved: boolean } | null>(null);
+  const [tgNote, setTgNote] = createSignal("");
   let loaded = false;
 
   const request = async <T,>(method: string, params: Record<string, unknown> = {}) => {
@@ -67,6 +69,8 @@ export function ConnectorsPage() {
       for (const row of c?.connectors ?? []) map[row.id] = row;
       setBackend(map);
       setKeys(Array.isArray(k) ? k : (k?.keys ?? []));
+      const ch = await request<{ telegram?: { enabled?: boolean; keySaved?: boolean } } | null>("noxil.channels.status").catch(() => null);
+      setTg(ch?.telegram ? { enabled: Boolean(ch.telegram.enabled), keySaved: Boolean(ch.telegram.keySaved) } : null);
     } catch (e) {
       setError(t("connectors.error", { error: formatUiError(e) }));
     } finally {
@@ -143,6 +147,19 @@ export function ConnectorsPage() {
       await load();
     } catch (e) {
       setMsg({ ...msg(), [c.id]: t("connectors.verifyFailed", { error: formatUiError(e) }) });
+    } finally {
+      setBusy("");
+    }
+  };
+  const toggleTelegram = async () => {
+    setBusy("channel:telegram");
+    try {
+      const on = tg()?.enabled;
+      await request(on ? "noxil.channels.disable" : "noxil.channels.enable", on ? {} : { channel: "telegram" });
+      setTgNote(t("connectors.restartRequired"));
+      await load();
+    } catch (e) {
+      setTgNote(t("connectors.verifyFailed", { error: formatUiError(e) }));
     } finally {
       setBusy("");
     }
@@ -337,6 +354,15 @@ export function ConnectorsPage() {
                               <span class="cn-result">{msg()[c.id] ?? ""}</span>
                             </div>
                           </form>
+                          <Show when={c.id === "telegram" && tg()}>
+                            <div class="cn-actions">
+                              <label class="cn-switch">
+                                <input type="checkbox" role="switch" checked={Boolean(tg()?.enabled)} disabled={busy() === "channel:telegram" || (!tg()?.enabled && !tg()?.keySaved)} onChange={() => void toggleTelegram()} />
+                                <span>{tg()?.enabled ? t("connectors.botOn") : t("connectors.botOff")}</span>
+                              </label>
+                              <span class="cn-result">{tgNote() || (!tg()?.keySaved ? t("connectors.botNeedsKey") : "")}</span>
+                            </div>
+                          </Show>
                           <Show when={c.tokenUrl}>
                             <a class="cn-link" href={c.tokenUrl} target="_blank" rel="noopener noreferrer">{t("connectors.getKey", { name: c.label })}</a>
                           </Show>

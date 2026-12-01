@@ -26,6 +26,7 @@ export function EnginePage() {
   const [values, setValues] = createSignal<Record<string, Value>>({});
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal("");
+  const [defaults, setDefaults] = createSignal<Record<string, Value>>({});
   let loaded = false;
 
   const request = async <T,>(method: string, params: Record<string, unknown> = {}, options?: { timeoutMs: number | null }) => {
@@ -39,12 +40,13 @@ export function EnginePage() {
     try {
       const [c, e] = await Promise.all([
         request<{ models?: Installed[] } | null>("noxil.models.catalog", { capability: "text" }),
-        request<{ llamacpp?: { running?: boolean; settings?: Record<string, Value> } } | null>("noxil.engines.status").catch(() => null),
+        request<{ llamacpp?: { running?: boolean; settings?: Record<string, Value>; defaults?: Record<string, Value> } } | null>("noxil.engines.status").catch(() => null),
       ]);
       const list = (c?.models ?? []).filter((m) => m.installed && m.engine === "llamacpp");
       setModels(list);
       if (!modelId() && list[0]) setModelId(list[0].id);
       setRunning(Boolean(e?.llamacpp?.running));
+      setDefaults(e?.llamacpp?.defaults ?? {});
       if (e?.llamacpp?.settings) setValues({ ...e.llamacpp.settings });
       setError("");
     } catch (err) {
@@ -58,8 +60,14 @@ export function EnginePage() {
     }
   };
 
-  const get = (f: Field): Value => values()[f.key] ?? f.def;
-  const changed = (f: Field) => values()[f.key] !== undefined && values()[f.key] !== f.def;
+  // Noxil defines defaults for only 3 keys (engines.status.defaults). For every other key
+  // the engine's own default is unknown, so "changed" means the user touched the field.
+  const get = (f: Field): Value => values()[f.key] ?? defaults()[f.key] ?? f.def;
+  const changed = (f: Field) => {
+    const v = values()[f.key];
+    if (v === undefined) return false;
+    return f.key in defaults() ? v !== defaults()[f.key] : true;
+  };
   const set = (f: Field, v: Value) => setValues({ ...values(), [f.key]: v });
   const clear = (f: Field) => {
     const next = { ...values() };
