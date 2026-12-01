@@ -45,6 +45,7 @@ import { getNoxilModelInstalls } from "../../noxil/models/service.js";
 import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from "../../noxil/router/presets.js";
 import { getNoxilPairingStore } from "../../noxil/pairing/service.js";
 import { NoxilPairingError, pairingQrPayload } from "../../noxil/pairing/store.js";
+import { getNoxilChannelsStore } from "../../noxil/channels/service.js";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -468,6 +469,35 @@ export const noxilHandlers: GatewayRequestHandlers = {
     const id = str(params, "id");
     if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id required"));
     respond(true, { ok: getNoxilPairingStore().revokeDevice(id) });
+  },
+  // Chat channels (46578589/46636170: Telegram only). The desktop launcher reads this wiring and passes
+  // TELEGRAM_BOT_TOKEN to the gateway process at spawn; the upstream channel plugin does the bot work.
+  "noxil.channels.status": async ({ respond }) => {
+    const wiring = getNoxilChannelsStore().get("telegram");
+    const keySaved = wiring.keyProvider ? (await resolveProviderKey(wiring.keyProvider)) !== null : false;
+    respond(true, { telegram: { ...wiring, keySaved } });
+  },
+  "noxil.channels.enable": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const keyProvider = (typeof p.keyProvider === "string" && p.keyProvider) || "telegram";
+    if ((typeof p.channel === "string" ? p.channel : "telegram") !== "telegram") {
+      return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "only telegram is supported"));
+    }
+    const token = await resolveProviderKey(keyProvider);
+    if (token === null) {
+      return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `no bot token saved under "${keyProvider}" (noxil.keys.save first)`, { details: { code: "auth" } }));
+    }
+    // Verify the token before enabling so a bad token never wires the channel.
+    const check = await verifyConnector(getApiConnector("telegram")!, token);
+    if (!check.ok) {
+      return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `telegram: ${check.detail}`, { details: { code: "auth" } }));
+    }
+    const wiring = getNoxilChannelsStore().enable("telegram", keyProvider);
+    respond(true, { telegram: wiring, bot: check.detail, restartRequired: true });
+  },
+  "noxil.channels.disable": async ({ respond }) => {
+    getNoxilChannelsStore().disable("telegram");
+    respond(true, { ok: true, restartRequired: true });
   },
   "noxil.hardware.probe": async ({ respond }) => {
     lastProbe = await probeHardware();

@@ -175,3 +175,9 @@ The desktop UI issues a short-lived setup code; the Android app scans a QR and r
 - `noxil.pairing.redeem {code, label?}` -> `{deviceToken, address, deviceId}` (operator.write — this exchange is reachable during setup; the code itself is the bootstrap credential). The device token (`noxil_dev_...`) is returned ONCE; only its sha256 is stored. The app then connects to `address` with the device token as its credential.
 - `noxil.pairing.listDevices` -> `{devices:[{id,label,createdAt,lastSeenAt?,revokedAt?}]}` (read; hashes never listed). `noxil.pairing.revokeDevice {id}` -> `{ok}` (admin).
 - Errors: `INVALID_REQUEST` details.code `invalid_params|not_found|expired`.
+
+## 17. Chat channel: Telegram (IMPLEMENTED wiring: src/noxil/channels/; bot runtime is the upstream channel plugin)
+Telegram is the only chat channel (46636170; WhatsApp removed). The upstream plugin runs the bot; it takes the token from `TELEGRAM_BOT_TOKEN` or `channels.telegram.botToken`. Noxil's wiring layer owns which key-manager id supplies it:
+- `noxil.channels.status` -> `{telegram:{enabled, keyProvider, enabledAt?, keySaved}}` (read).
+- `noxil.channels.enable {channel?:"telegram", keyProvider?}` -> verifies the saved bot token live (getMe), then records the wiring -> `{telegram, bot, restartRequired:true}` (admin). `restartRequired` is literal: the desktop launcher resolves the key id and passes `TELEGRAM_BOT_TOKEN` when it spawns the gateway, so the channel goes live on next gateway start. Errors: `INVALID_REQUEST` details.code `auth` (no token saved / token rejected).
+- `noxil.channels.disable` -> `{ok, restartRequired:true}` (admin). The token stays in the key manager.
