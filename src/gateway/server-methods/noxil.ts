@@ -40,6 +40,10 @@ import { getNoxilUsageStore } from "../../noxil/usage/service.js";
 import { probeHardware } from "../../noxil/engines/probe.js";
 import { NoxilEngineError, validateLlamaCppSettings } from "../../noxil/engines/settings.js";
 import { LLAMACPP_BASE_URL, llamaServerHealthy, llamaServerStatus, startLlamaServer, stopLlamaServer } from "../../noxil/engines/llamacpp.js";
+
+/** Engine-side defaults for the settings screen diff (the UI compares against these, not guessed llama.cpp values).
+ *  Only keys where Noxil's own behavior defines the default; everything else = key omitted = llama.cpp decides. */
+const NOXIL_LLAMACPP_DEFAULTS = { ctxShift: true, contBatching: false, gpuLayers: 0 } as const;
 import { fitScore, hfResolveUrl, hfSearchModels, NOXIL_CURATED_MODELS } from "../../noxil/models/store.js";
 import { getNoxilModelInstalls } from "../../noxil/models/service.js";
 import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from "../../noxil/router/presets.js";
@@ -508,7 +512,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
     respond(true, lastProbe ?? await (async () => { lastProbe = await probeHardware(); return lastProbe; })());
   },
   "noxil.engines.status": async ({ respond }) => {
-    respond(true, { llamacpp: { ...llamaServerStatus(), healthy: await llamaServerHealthy(), baseUrl: LLAMACPP_BASE_URL } });
+    respond(true, { llamacpp: { ...llamaServerStatus(), healthy: await llamaServerHealthy(), baseUrl: LLAMACPP_BASE_URL, defaults: NOXIL_LLAMACPP_DEFAULTS } });
   },
   "noxil.engines.start": async ({ params, respond }) => {
     const p = (params ?? {}) as Record<string, unknown>;
