@@ -33,6 +33,9 @@ import { NoxilEvalError } from "../../noxil/evals/store.js";
 import { NOXIL_API_CONNECTORS, getApiConnector } from "../../noxil/connectors/registry.js";
 import { getNoxilConnectorState } from "../../noxil/connectors/service.js";
 import { verifyConnector, NoxilConnectorError } from "../../noxil/connectors/verify.js";
+import { getNoxilAutonomyStore } from "../../noxil/autonomy/service.js";
+import { NoxilAutonomyError } from "../../noxil/autonomy/store.js";
+import { nextCronFire } from "../../noxil/autonomy/cron.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -424,6 +427,132 @@ export const noxilHandlers: GatewayRequestHandlers = {
       respond(true, result);
     } catch (e) { connectorFail(respond, e); }
   },
+  // Bounded autonomy (src/noxil/autonomy/, user spec 46589398): standing tasks on cron with per-task
+  // permission levels. Off-machine/account actions (act-external) NEVER run without a one-shot approval.
+  "noxil.autonomy.addTask": async ({ params, respond, client }) => {
+    try {
+      const task = getNoxilAutonomyStore().addTask(memoryScopeForClient(client), params ?? {});
+      respond(true, { task: { ...task, nextRunAt: new Date(nextCronFire(task.cron, Date.now()) ?? 0).toISOString() } });
+    } catch (e) { autonomyFail(respond, e); }
+  },
+  "noxil.autonomy.listTasks": async ({ respond, client }) => {
+    respond(true, { tasks: getNoxilAutonomyStore().listTasks(memoryScopeForClient(client)) });
+  },
+  "noxil.autonomy.updateTask": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const id = typeof p.id === "string" ? p.id : "";
+    try {
+      const task = getNoxilAutonomyStore().updateTask(memoryScopeForClient(client), id, {
+        ...(typeof p.name === "string" ? { name: p.name } : {}),
+        ...(typeof p.cron === "string" ? { cron: p.cron } : {}),
+        ...(typeof p.prompt === "string" ? { prompt: p.prompt } : {}),
+        ...(typeof p.level === "string" ? { level: p.level as never } : {}),
+        ...(typeof p.enabled === "boolean" ? { enabled: p.enabled } : {}),
+      });
+      respond(true, { task });
+    } catch (e) { autonomyFail(respond, e); }
+  },
+  "noxil.autonomy.removeTask": async ({ params, respond, client }) => {
+    const id = str(params, "id");
+    if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id required"));
+    respond(true, { ok: getNoxilAutonomyStore().removeTask(memoryScopeForClient(client), id) });
+  },
+  // One run of a task through the router. act-external tasks require approvalId of an approved,
+  // one-shot approval; it is consumed by the run and cannot be replayed.
+  "noxil.autonomy.runNow": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const scope = memoryScopeForClient(client);
+    const store = getNoxilAutonomyStore();
+    const id = typeof p.id === "string" ? p.id : "";
+    const task = id ? store.getTask(scope, id) : null;
+    if (!task) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "task not found", { details: { code: "not_found" } }));
+    try {
+      if (task.level === "act-external") {
+        const approvalId = typeof p.approvalId === "string" ? p.approvalId : "";
+        if (!approvalId) {
+          throw new NoxilAutonomyError("approval_required", "act-external task: pass approvalId of an approved approval (request one via noxil.autonomy.requestApproval)");
+        }
+        store.consumeApproval(scope, approvalId); // throws unless approved; one-shot
+      }
+      const result = await completeWithFallback(routerDeps(), { messages: [{ role: "user", content: task.prompt }] });
+      const summary = result.content.slice(0, 500);
+      store.markRun(scope, task.id, { ok: true, summary }, new Date(nextCronFire(task.cron, Date.now()) ?? 0).toISOString());
+      store.audit(scope, { actor: "task", taskId: task.id, event: "task.ran", detail: `ok via ${result.providerId}/${result.model}` });
+      respond(true, { ok: true, content: result.content, providerId: result.providerId, model: result.model });
+    } catch (e) {
+      if (e instanceof NoxilAutonomyError) return autonomyFail(respond, e);
+      store.markRun(scope, task.id, { ok: false, summary: (e as Error).message.slice(0, 300) });
+      store.audit(scope, { actor: "task", taskId: task.id, event: "task.failed", detail: (e as Error).message.slice(0, 300) });
+      routerFail(respond, e);
+    }
+  },
+  // Evaluate due tasks: read-only and act-local run; act-external tasks raise a pending approval instead of running.
+  "noxil.autonomy.tick": async ({ respond, client }) => {
+    const scope = memoryScopeForClient(client);
+    const store = getNoxilAutonomyStore();
+    const now = Date.now();
+    const ran: string[] = [];
+    const awaiting: string[] = [];
+    for (const task of store.listTasks(scope)) {
+      if (!task.enabled) continue;
+      const after = task.lastRunAt ? Date.parse(task.lastRunAt) : Date.parse(task.createdAt) - 60_000;
+      const due = nextCronFire(task.cron, after);
+      if (due === null || due > now) continue;
+      if (task.level === "act-external") {
+        const pending = store.listApprovals(scope, "pending").some((a) => a.taskId === task.id);
+        if (!pending) {
+          store.requestApproval(scope, task.id, `run standing task "${task.name}"`, task.prompt.slice(0, 500));
+          store.markRun(scope, task.id, { ok: false, summary: "awaiting approval" }, new Date(due).toISOString());
+        }
+        awaiting.push(task.name);
+        continue;
+      }
+      try {
+        const result = await completeWithFallback(routerDeps(), { messages: [{ role: "user", content: task.prompt }] });
+        store.markRun(scope, task.id, { ok: true, summary: result.content.slice(0, 500) });
+        store.audit(scope, { actor: "task", taskId: task.id, event: "task.ran", detail: `ok via ${result.providerId}/${result.model}` });
+        ran.push(task.name);
+      } catch (e) {
+        store.markRun(scope, task.id, { ok: false, summary: (e as Error).message.slice(0, 300) });
+        store.audit(scope, { actor: "task", taskId: task.id, event: "task.failed", detail: (e as Error).message.slice(0, 300) });
+      }
+    }
+    respond(true, { ran, awaitingApproval: awaiting });
+  },
+  "noxil.autonomy.listApprovals": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const status = (p.status === "pending" || p.status === "approved" || p.status === "denied") ? p.status : undefined;
+    respond(true, { approvals: getNoxilAutonomyStore().listApprovals(memoryScopeForClient(client), status) });
+  },
+  "noxil.autonomy.requestApproval": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const scope = memoryScopeForClient(client);
+    const id = typeof p.taskId === "string" ? p.taskId : "";
+    const task = id ? getNoxilAutonomyStore().getTask(scope, id) : null;
+    if (!task) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "task not found", { details: { code: "not_found" } }));
+    try {
+      const approval = getNoxilAutonomyStore().requestApproval(scope, task.id,
+        typeof p.action === "string" && p.action ? p.action : `run standing task "${task.name}"`,
+        typeof p.detail === "string" ? p.detail : task.prompt.slice(0, 500));
+      respond(true, { approval });
+    } catch (e) { autonomyFail(respond, e); }
+  },
+  "noxil.autonomy.approve": async ({ params, respond, client }) => {
+    const approvalId = str(params, "approvalId");
+    try {
+      respond(true, { approval: getNoxilAutonomyStore().resolveApproval(memoryScopeForClient(client), approvalId, "approved") });
+    } catch (e) { autonomyFail(respond, e); }
+  },
+  "noxil.autonomy.deny": async ({ params, respond, client }) => {
+    const approvalId = str(params, "approvalId");
+    try {
+      respond(true, { approval: getNoxilAutonomyStore().resolveApproval(memoryScopeForClient(client), approvalId, "denied") });
+    } catch (e) { autonomyFail(respond, e); }
+  },
+  "noxil.autonomy.audit": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    respond(true, { events: getNoxilAutonomyStore().auditLog(memoryScopeForClient(client), typeof p.limit === "number" ? p.limit : 200) });
+  },
   "noxil.evals.addSuite": async ({ params, respond, client }) => {
     try {
       const suite = getNoxilEvalStore().addSuite(memoryScopeForClient(client), params ?? {});
@@ -570,6 +699,13 @@ function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e:
     return respond(false, undefined, errorShape(code, `router: ${e.message}`, { details: { code: e.code, ...(e.attempts ? { attempts: e.attempts } : {}) } }));
   }
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "router: failed"));
+}
+
+function autonomyFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilAutonomyError) {
+    return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `autonomy: ${e.message}`, { details: { code: e.code } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "autonomy: failed"));
 }
 
 function connectorFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {

@@ -154,3 +154,12 @@ Pick-from-catalog connectors (46605062): the user only pastes a token (saved via
 - `noxil.connectors.disconnect {id}` -> `{ok}` (admin). Clears connection state; the token stays in the key manager (remove it separately via keys).
 - `noxil.connectors.status` -> `{connections}` (read). `noxil.connectors.test {id}` -> `{ok, detail}` (read; re-verifies live using the saved key + stored extras).
 - Honesty gates: Firebase verify checks service-account JSON shape only (product access unverified, detail says so). Higgsfield/WhatsApp have no verify endpoint — connect returns `unsupported`; Higgsfield stores unverified, WhatsApp is the experimental QR device-link flow.
+
+## 13. Bounded autonomy (IMPLEMENTED: src/noxil/autonomy/cron.ts, store.ts; handlers in src/gateway/server-methods/noxil.ts)
+Standing tasks on cron with per-task permission levels and a mandatory approval gate (user spec 46589398). Trust-network/assistant-to-assistant is OUT.
+- Task: `{id, name, cron, prompt, level, enabled, createdAt, updatedAt, lastRunAt?, nextRunAt?, lastResult?}`. cron is 5-field local time (supports `* , - /`, numbers, JAN-DEC and SUN-SAT names; dom/dow both restricted = OR, standard cron semantics).
+- Levels: `read-only` (no actions), `act-local` (on-machine actions), `act-external` (anything off-machine or on an account — messages, posts, API writes, purchases). act-external NEVER runs without approval: `noxil.autonomy.runNow {id, approvalId}` consumes an approved one-shot approval (deleted on use, replay-proof); `noxil.autonomy.tick` skips act-external tasks and raises a pending approval instead.
+- `noxil.autonomy.addTask {name, cron, prompt, level}` -> `{task}` with computed nextRunAt. `listTasks` / `updateTask {id, patch}` / `removeTask {id}`. Limits: NOXIL_AUTONOMY_LIMITS `{"maxTasks":50,"maxPendingApprovals":100,"auditKeep":5000}`.
+- `noxil.autonomy.tick` -> `{ran:[names], awaitingApproval:[names]}`: the app calls this on a timer; it runs due read-only/act-local tasks through the router and queues approvals for act-external ones.
+- Approvals: `noxil.autonomy.requestApproval {taskId, action?, detail?}` -> `{approval}`; `listApprovals {status?}`; `approve {approvalId}` / `deny {approvalId}`. Errors: `INVALID_REQUEST` details.code `not_found|invalid_params|approval_required|too_large`.
+- Audit: `noxil.autonomy.audit {limit?}` -> `{events:[{ts, actor, taskId?, event, detail, approvalId?}]}` — append-only JSONL covering task lifecycle, approval flow and every run.
