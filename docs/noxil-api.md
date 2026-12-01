@@ -167,7 +167,13 @@ Standing tasks on cron with per-task permission levels and a mandatory approval 
 - Approvals: `noxil.autonomy.requestApproval {taskId, action?, detail?}` -> `{approval}`; `listApprovals {status?}`; `approve {approvalId}` / `deny {approvalId}`. Errors: `INVALID_REQUEST` details.code `not_found|invalid_params|approval_required|too_large`.
 - Audit: `noxil.autonomy.audit {limit?}` -> `{events:[{ts, actor, taskId?, event, detail, approvalId?}]}` — append-only JSONL covering task lifecycle, approval flow and every run.
 
-## 14. Usage + cost metering (ROADMAP, approved 46632133; not yet implemented)
-Noxil is a pure runner: provider costs are always on the customer's own key/account. Metering is transparency, never billing.
-- Planned counters per provider+model: requests, input/output tokens (from router `usage`), estimated cost per request computed from each provider's published pricing table (USD per 1M tokens; local engines and free tiers marked `free`).
-- Planned methods: `noxil.usage.counters` (per provider+model totals), `noxil.usage.estimate {providerId, model, inputTokens, outputTokens}` (pre-flight estimate), `noxil.usage.reset`. Pricing tables ship as data and are marked with their source date.
+## 14. Usage + cost metering (IMPLEMENTED: src/noxil/usage/pricing.ts, store.ts; wired into noxil.router.complete)
+Noxil is a pure runner: provider costs are always on the customer's own key/account. Metering is transparency, never billing (46632133).
+- Every non-cached `noxil.router.complete` records into per-scope counters `{providerId, model, requests, inputTokens, outputTokens, costUsd|null, pricedRequests, unpricedRequests, firstSeenAt, updatedAt}`. Local providers (costTier 0) count as free. Models with no known price count requests/tokens but no cost (`unpricedRequests`). Cache hits record nothing (no provider call).
+- Estimates come from a shipped price table (USD per 1M tokens, longest model-prefix match, source-dated 2026-12-02 — list prices drift, treat as approximate). Users correct any entry via `noxil.usage.setPrice`; overrides beat defaults.
+- `noxil.usage.counters` -> `{counters, totals:{requests,inputTokens,outputTokens,costUsd|null,providers}}` (read).
+- `noxil.usage.estimate {providerId, model, inputTokens, outputTokens}` -> `{costUsd, priced:true, price?}` or `{costUsd:null, priced:false}`; local providers -> `{costUsd:0, priced:true, free:true}` (read). Pre-flight check for the UI.
+- `noxil.usage.prices` -> `{tableDate, defaults, overrides}` (read). `noxil.usage.setPrice {providerId, modelPrefix, inputPer1M, outputPer1M}` -> `{ok}` (admin). `noxil.usage.reset` -> `{ok, removed}` (admin; clears counters, keeps price overrides).
+
+## API stability
+This document is the public contract for first-party and third-party clients, including the future Noxil mobile app (46639340). Breaking changes to any method listed here are a real cost: they are called out explicitly in commit messages and this file keeps prior shapes until clients migrate.

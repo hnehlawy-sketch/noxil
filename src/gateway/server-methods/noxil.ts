@@ -36,6 +36,7 @@ import { verifyConnector, NoxilConnectorError } from "../../noxil/connectors/ver
 import { getNoxilAutonomyStore } from "../../noxil/autonomy/service.js";
 import { NoxilAutonomyError } from "../../noxil/autonomy/store.js";
 import { nextCronFire } from "../../noxil/autonomy/cron.js";
+import { getNoxilUsageStore } from "../../noxil/usage/service.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -359,6 +360,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
       if (key && typeof result.content === "string" && result.content) {
         getNoxilCacheStore().set(scope, { key, content: result.content, providerId: result.providerId, model: result.model, ...(result.usage ? { usage: result.usage } : {}) });
       }
+      recordUsage(scope, result); // cache hits skip this: no provider call, no tokens spent
       respond(true, result);
     } catch (e) { routerFail(respond, e); }
   },
@@ -373,6 +375,41 @@ export const noxilHandlers: GatewayRequestHandlers = {
   // Evals (src/noxil/evals/): user-defined suites run through the live router. Runs cost real provider calls.
   // API-key service connectors (src/noxil/connectors/registry.ts). Tokens live in the key manager under
   // the connector's keyProvider id; these methods only verify + track connection state per scope.
+  // Usage metering (src/noxil/usage/, 46632133): transparency counters on the customer's own provider accounts.
+  "noxil.usage.counters": async ({ respond, client }) => {
+    const scope = memoryScopeForClient(client);
+    respond(true, { counters: getNoxilUsageStore().counters(scope), totals: getNoxilUsageStore().totals(scope) });
+  },
+  "noxil.usage.estimate": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const providerId = typeof p.providerId === "string" ? p.providerId : "";
+    const model = typeof p.model === "string" ? p.model : "";
+    const inputTokens = typeof p.inputTokens === "number" && p.inputTokens >= 0 ? p.inputTokens : null;
+    const outputTokens = typeof p.outputTokens === "number" && p.outputTokens >= 0 ? p.outputTokens : null;
+    if (!providerId || !model || inputTokens === null || outputTokens === null) {
+      return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "providerId, model, inputTokens, outputTokens required"));
+    }
+    const local = getNoxilProviderRegistry().get(providerId)?.costTier === 0;
+    respond(true, getNoxilUsageStore().estimate(memoryScopeForClient(client), { providerId, model, inputTokens, outputTokens, ...(local ? { local: true } : {}) }));
+  },
+  "noxil.usage.prices": async ({ respond, client }) => {
+    respond(true, getNoxilUsageStore().prices(memoryScopeForClient(client)));
+  },
+  "noxil.usage.setPrice": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const providerId = typeof p.providerId === "string" ? p.providerId : "";
+    const modelPrefix = typeof p.modelPrefix === "string" ? p.modelPrefix : "";
+    const inputPer1M = typeof p.inputPer1M === "number" && p.inputPer1M >= 0 ? p.inputPer1M : null;
+    const outputPer1M = typeof p.outputPer1M === "number" && p.outputPer1M >= 0 ? p.outputPer1M : null;
+    if (!providerId || !modelPrefix || inputPer1M === null || outputPer1M === null) {
+      return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "providerId, modelPrefix, inputPer1M, outputPer1M required"));
+    }
+    getNoxilUsageStore().setPrice(memoryScopeForClient(client), { providerId, modelPrefix, inputPer1M, outputPer1M });
+    respond(true, { ok: true });
+  },
+  "noxil.usage.reset": async ({ respond, client }) => {
+    respond(true, { ok: true, removed: getNoxilUsageStore().reset(memoryScopeForClient(client)) });
+  },
   "noxil.connectors.catalog": async ({ respond, client }) => {
     const scope = memoryScopeForClient(client);
     const states = getNoxilConnectorState().all(scope);
@@ -699,6 +736,18 @@ function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e:
     return respond(false, undefined, errorShape(code, `router: ${e.message}`, { details: { code: e.code, ...(e.attempts ? { attempts: e.attempts } : {}) } }));
   }
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "router: failed"));
+}
+
+/** Record completion usage for metering (46632133). Local providers (costTier 0) count as free. */
+function recordUsage(scope: string, result: { providerId: string; model: string; usage?: { promptTokens?: number; completionTokens?: number } }): void {
+  const local = getNoxilProviderRegistry().get(result.providerId)?.costTier === 0;
+  getNoxilUsageStore().record(scope, {
+    providerId: result.providerId,
+    model: result.model,
+    ...(result.usage?.promptTokens !== undefined ? { inputTokens: result.usage.promptTokens } : {}),
+    ...(result.usage?.completionTokens !== undefined ? { outputTokens: result.usage.completionTokens } : {}),
+    ...(local ? { local: true } : {}),
+  });
 }
 
 function autonomyFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {

@@ -114,4 +114,9 @@ export const CORE_GATEWAY_METHOD_SPECS_APPENDED = [
   ["noxil.autonomy.approve", "noxil", "operator.admin", "2026.12"],
   ["noxil.autonomy.deny", "noxil", "operator.admin", "2026.12"],
   ["noxil.autonomy.audit", "noxil", "operator.read", "2026.12"],
+  ["noxil.usage.counters", "noxil", "operator.read", "2026.12"],
+  ["noxil.usage.estimate", "noxil", "operator.read", "2026.12"],
+  ["noxil.usage.prices", "noxil", "operator.read", "2026.12"],
+  ["noxil.usage.setPrice", "noxil", "operator.admin", "2026.12"],
+  ["noxil.usage.reset", "noxil", "operator.admin", "2026.12"],
 ] as const satisfies readonly CoreGatewayMethodSpecRow[];
