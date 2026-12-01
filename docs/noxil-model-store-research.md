@@ -18,6 +18,11 @@ Grounded notes behind the model store + local engine design. Sources at the bott
 | Audio voice clone | XTTS v2-class (PyTorch) | HEAVY | Needs Python runtime + GPU for practical speed; package as optional advanced engine, flag honestly |
 | Video | Wan2.1 / LTX-Video / HunyuanVideo (PyTorch/diffusers) | HEAVY/LIMITED | 12-24+ GB VRAM for usable quality; short clips only; mark experimental with hardware gate |
 
+Formats and bundling (user decision 46623683):
+- Every store entry is tagged `{format, engine}`: text=GGUF/llama.cpp; image=SafeTensors (primary) or GGUF (where the checkpoint exists in both) / stable-diffusion.cpp; audio-voice=Piper ONNX voices or XTTS-class weights / their engine; video=diffusers-format weights / video engine.
+- Engines are bundled with the app as base installs (llama.cpp, stable-diffusion.cpp, Piper), so anything downloaded from the store runs directly with no manual runtime setup. XTTS-class voice cloning and video engines stay optional downloads because of their Python/heavy footprint.
+- The store only lists models whose format a bundled engine can run; the format+engine tag is what makes "download -> run" a closed loop.
+
 Design consequences:
 1. Engines are first-class router drivers (user decision 46619622): each engine registers in the provider registry with its capability (text/image/audio/video) and health status; routing, fallback and costTier=0 apply uniformly.
 2. Hardware probe (46615669): CPU model/cores, RAM, GPU vendor + VRAM, Vulkan driver presence, CUDA driver presence. Picks llama.cpp backend (CUDA > Vulkan > CPU) and feeds store ranking (fit score per model quant vs RAM/VRAM).
