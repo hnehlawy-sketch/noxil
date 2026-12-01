@@ -22,7 +22,9 @@ import * as mem from "../../noxil/memory/remember.js";
 import { getNoxilProviderRegistry } from "../../noxil/router/service.js";
 import { LOCAL_DRIVERS, NOXIL_CAPABILITIES, NoxilRegistryError, type NoxilCapability, type NoxilProviderRecord } from "../../noxil/router/registry.js";
 import { completeWithFallback, generateWithFallback, routeCandidates, NoxilRouterError } from "../../noxil/router/router.js";
-import { detectLocalProviders, listModels, NoxilDriverError, type NoxilChatMessage } from "../../noxil/router/drivers.js";
+import { detectLocalProviders, embedTexts, listModels, NoxilDriverError, type NoxilChatMessage } from "../../noxil/router/drivers.js";
+import { getNoxilRagStore, freeEmbedFn, freeQueryEmbed } from "../../noxil/rag/service.js";
+import { NoxilRagError, type NoxilRagEmbedFn } from "../../noxil/rag/store.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -327,6 +329,66 @@ export const noxilHandlers: GatewayRequestHandlers = {
       respond(true, result);
     } catch (e) { routerFail(respond, e); }
   },
+  // RAG over the user's own files/text (src/noxil/rag/). Free path: local hashing embeddings (offline, zero cost).
+  // BYOK path: an enabled provider with capability "embed" supplies embeddings (same key system as the router).
+  "noxil.rag.addSource": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const scope = memoryScopeForClient(client);
+    try {
+      const title = typeof p.title === "string" ? p.title : "";
+      let text = typeof p.text === "string" ? p.text : undefined;
+      const filePath = typeof p.path === "string" ? p.path : undefined;
+      if (text === undefined) {
+        if (!filePath) throw new NoxilRagError("invalid_params", "text or path required");
+        const stat = await fs.stat(filePath).catch(() => null);
+        if (!stat?.isFile()) throw new NoxilRagError("not_found", "file not found");
+        if (stat.size > 2_000_000) throw new NoxilRagError("too_large", "file exceeds 2 MB");
+        text = await fs.readFile(filePath, "utf8");
+      }
+      const embed = await ragEmbedder();
+      const source = await getNoxilRagStore().addSource(scope, {
+        title,
+        text,
+        origin: filePath ? "file" : "text",
+        ...(filePath ? { path: filePath } : {}),
+      }, embed.fn);
+      respond(true, { source });
+    } catch (e) { ragFail(respond, e); }
+  },
+  "noxil.rag.listSources": async ({ respond, client }) => {
+    respond(true, { sources: getNoxilRagStore().sources(memoryScopeForClient(client)) });
+  },
+  "noxil.rag.removeSource": async ({ params, respond, client }) => {
+    const sourceId = str(params, "sourceId");
+    if (!sourceId) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "sourceId required"));
+    respond(true, { ok: getNoxilRagStore().removeSource(memoryScopeForClient(client), sourceId) });
+  },
+  "noxil.rag.query": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const scope = memoryScopeForClient(client);
+    try {
+      const store = getNoxilRagStore();
+      const sourceId = typeof p.sourceId === "string" ? p.sourceId : undefined;
+      const active = await ragActiveEmbedder(scope, sourceId);
+      const hits = await store.query(scope, typeof p.query === "string" ? p.query : "", {
+        ...(typeof p.limit === "number" ? { limit: p.limit } : {}),
+        ...(sourceId ? { sourceId } : {}),
+        embedder: active.embedder,
+      }, active.queryEmbed);
+      respond(true, {
+        embedder: active.embedder,
+        hits: hits.map((h) => ({
+          sourceId: h.source.id, sourceTitle: h.source.title, origin: h.source.origin,
+          ...(h.source.path ? { path: h.source.path } : {}),
+          chunkId: h.chunk.id, index: h.chunk.index, text: h.chunk.text, start: h.chunk.start, end: h.chunk.end, score: h.score,
+        })),
+      });
+    } catch (e) { ragFail(respond, e); }
+  },
+  "noxil.rag.stats": async ({ respond, client }) => {
+    respond(true, getNoxilRagStore().stats(memoryScopeForClient(client)));
+  },
+
   "noxil.router.generate": async ({ params, respond }) => {
     const p = (params ?? {}) as Record<string, unknown>;
     const capability = parseCapability(p.capability);
@@ -380,6 +442,59 @@ async function resolveProviderKey(keyProvider: string): Promise<string | null> {
 
 function routerDeps() {
   return { registry: getNoxilProviderRegistry(), resolveKey: resolveProviderKey };
+}
+
+/** Embedding function for indexing: cheapest enabled provider with capability "embed", else the free local hasher. */
+async function ragEmbedder(): Promise<{ fn: NoxilRagEmbedFn; embedder: string }> {
+  const provider = routeCandidates(getNoxilProviderRegistry(), "embed")[0];
+  if (!provider) return { fn: freeEmbedFn, embedder: "hash" };
+  const rec = getNoxilProviderRegistry().get(provider.providerId);
+  if (!rec) return { fn: freeEmbedFn, embedder: "hash" };
+  const embedder = `${rec.id}:${provider.model}`;
+  return {
+    embedder,
+    fn: async (texts) => {
+      const apiKey = rec.keyProvider ? await resolveProviderKey(rec.keyProvider) : null;
+      const vectors = await embedTexts(rec, apiKey, provider.model, texts);
+      return { vectors, embedder };
+    },
+  };
+}
+
+/** Embedder active for a query: the one the target source (or the majority of the scope's sources) was indexed with. */
+async function ragActiveEmbedder(scope: string, sourceId?: string): Promise<{ embedder: string; queryEmbed: (text: string) => Promise<number[]> }> {
+  const store = getNoxilRagStore();
+  const sources = store.sources(scope);
+  const target = sourceId ? sources.find((s) => s.id === sourceId) : undefined;
+  let embedder = target?.embedder;
+  if (!embedder && sources.length > 0) {
+    const counts = new Map<string, number>();
+    for (const s of sources) counts.set(s.embedder, (counts.get(s.embedder) ?? 0) + 1);
+    embedder = [...counts.entries()].toSorted((a, b) => b[1] - a[1])[0]![0];
+  }
+  if (!embedder || embedder === "hash") return { embedder: "hash", queryEmbed: freeQueryEmbed };
+  const sep = embedder.indexOf(":"); // model ids may contain colons (ollama), provider ids may not
+  const rec = sep > 0 ? getNoxilProviderRegistry().get(embedder.slice(0, sep)) : null;
+  const model = sep > 0 ? embedder.slice(sep + 1) : "";
+  if (!rec || !model) return { embedder: "hash", queryEmbed: freeQueryEmbed };
+  return {
+    embedder: `${rec.id}:${model}`,
+    queryEmbed: async (text) => {
+      const apiKey = rec.keyProvider ? await resolveProviderKey(rec.keyProvider) : null;
+      const vectors = await embedTexts(rec, apiKey, model, [text]);
+      return vectors[0]!;
+    },
+  };
+}
+
+function ragFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilRagError) {
+    return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `rag: ${e.message}`, { details: { code: e.code } }));
+  }
+  if (e instanceof NoxilDriverError) {
+    return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, `rag: embedder failed: ${e.message}`, { details: { code: e.code } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "rag: failed"));
 }
 
 type MemoryCtx = { respond: (ok: boolean, p?: unknown, e?: unknown) => void; client?: { authenticatedUserId?: string | null } | null };

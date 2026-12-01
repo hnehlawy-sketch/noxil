@@ -99,3 +99,32 @@ Bring-your-own-keys model routing. Users register providers; each is classified 
 - `noxil.router.route {capability, provider?, maxCostTier?}` -> `{candidates:[{providerId,driver,model,costTier,local}]}` ordered cheapest-first (dry run, no calls).
 - `noxil.router.complete {messages:[{role,content}] | prompt, provider?, maxCostTier?, maxTokens?}` -> `{content, model, providerId, usage?, attempts:[{providerId,model,ok,error?,errorCode?,latencyMs}]}`. Errors: `UNAVAILABLE` details.code `no_capable_provider|all_failed` (attempts included), `INVALID_REQUEST` for bad params.
 - `noxil.router.generate {capability:"image"|"video"|"audio", prompt, provider?, size?}` -> `{images:[{b64?|url?}], providerId, model, attempts}`. Image works on openai-compatible endpoints; video/audio are declared slots: providers register the capability, calls return per-attempt `not_implemented` until a driver lands.
+- Preset table for pick-from-catalog provider setup (no manual URLs in the UI; the UI submits these exact records, user only pastes a key):
+
+| Picker id | driver | baseUrl | keyProvider | models.capabilities |
+| --- | --- | --- | --- | --- |
+| openai | openai-compatible | https://api.openai.com/v1 | openai | text, image, audio, embed |
+| anthropic | anthropic | https://api.anthropic.com | anthropic | text |
+| google | gemini | https://generativelanguage.googleapis.com/v1beta | google | text, image, embed |
+| xai | openai-compatible | https://api.x.ai/v1 | xai | text |
+| mistral | openai-compatible | https://api.mistral.ai/v1 | mistral | text, embed |
+| groq | openai-compatible | https://api.groq.com/openai/v1 | groq | text, audio |
+| openrouter | openai-compatible | https://openrouter.ai/api/v1 | openrouter | text |
+| deepseek | openai-compatible | https://api.deepseek.com/v1 | deepseek | text |
+| together | openai-compatible | https://api.together.xyz/v1 | together | text, image, embed |
+| ollama | ollama | http://127.0.0.1:11434 | (none) | text, embed |
+| lmstudio | lmstudio | http://127.0.0.1:1234 | (none) | text |
+| llamacpp | llamacpp | http://127.0.0.1:8080 | (none) | text |
+
+(The `models` lists are still chosen from the catalog per provider; capabilities column says what the driver can serve. Cost tiers: all local drivers default 0, hosted default 1.)
+
+## 9. RAG over user files (IMPLEMENTED: src/noxil/rag/chunk.ts, embed.ts, store.ts; handlers in src/gateway/server-methods/noxil.ts)
+Retrieval over user-provided documents, per scope (user), fully local by default.
+- Sources: `{id, title, origin:"text"|"file", path?, sizeBytes, chunkCount, embedder, createdAt, updatedAt}`. `origin:"file"` reads a path from the local machine; `origin:"text"` takes inline text. Re-adding the same title re-indexes in place (no duplicates). Per-scope limits via NOXIL_RAG_LIMITS (default: 50 sources, 2000 chunks/source, 2 MB text).
+- Chunking: paragraph-aware, maxChars 1500 (min 200), overlap 150 chars, hard-splits oversized paragraphs. Stable sha1 chunk ids.
+- Embeddings: two paths. (a) Free local path: `hashEmbed` (384-dim hashed token n-gram vectors, normalized, zero cost, zero network, embedder tag `"hash"`). (b) BYOK path: when the caller's default text provider supports `embed` capability, chunks are embedded via that provider (`openai-compatible` /v1/embeddings, `ollama` /api/embed, `gemini` embedContent; anthropic returns `not_implemented` and the source is indexed with the hash path instead). The stored `embedder` tag is `<providerId>:<model>`.
+- Embedder mixing: vectors from different embedders are never compared. Query only searches chunks whose embedder tag matches the active one; a source indexed with a different embedder than the current query path is invisible (returns `embedder` in stats so the UI can show it).
+- `noxil.rag.addSource {title, text?, path?, origin?}` -> `{source}` (admin). Text max 2 MB. Errors: `INVALID_REQUEST` details.code `invalid_params|too_large|embed_failed`, `UNAVAILABLE` for unreadable files.
+- `noxil.rag.listSources` -> `{sources}` (read). `noxil.rag.removeSource {id}` -> `{ok}` (admin; removes chunks too).
+- `noxil.rag.query {query, limit?, sourceIds?}` -> `{hits:[{score, source:{id,title}, chunk:{id,index,text}}]}` (read). limit default 8, max 50. Vectors never leave the store. Empty result if the scope has no chunks under the active embedder.
+- `noxil.rag.stats` -> `{sources, chunks, bytes, embedders:["hash"|"<provider>:<model>"]}` (read).
