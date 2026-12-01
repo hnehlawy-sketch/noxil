@@ -33,8 +33,8 @@ export type ConnectorEntry = {
   what: string;
   icon: string;
   color: string;
-  /** "token": paste a token. "oauth": browser sign-in, needs backend. "cli": local command-line login. */
-  auth: "token" | "oauth" | "cli";
+  /** Every connector is key-based: the user only pastes a token. */
+  auth: "token";
   experimental?: boolean;
   steps: string[];
   tokenUrl?: string;
@@ -43,12 +43,12 @@ export type ConnectorEntry = {
 export const CONNECTORS: readonly ConnectorEntry[] = [
   { id: "telegram", label: "Telegram", what: "Chat with Noxil through a Telegram bot.", icon: "telegram", color: "#26A5E4", auth: "token", tokenUrl: "https://t.me/BotFather",
     steps: ["Open @BotFather in Telegram and send /newbot.", "Copy the bot token it gives you.", "Paste the token here and save."] },
-  { id: "github", label: "GitHub", what: "Repos, issues and pull requests for your agent.", icon: "github", color: "#181717", auth: "cli", tokenUrl: "https://github.com/settings/tokens",
+  { id: "github", label: "GitHub", what: "Repos, issues and pull requests for your agent.", icon: "github", color: "#181717", auth: "token", tokenUrl: "https://github.com/settings/tokens",
     steps: ["Install the GitHub CLI (gh).", "Run gh auth login in a terminal.", "Press Recheck. Or paste a personal access token instead."] },
-  { id: "googledrive", label: "Google Drive", what: "Read and write files in your Drive.", icon: "googledrive", color: "#1A73E8", auth: "oauth",
-    steps: ["Sign in with Google in your browser.", "Allow Noxil to access Drive files.", "This sign-in flow needs backend support and is not available yet."] },
-  { id: "firebase", label: "Firebase", what: "Deploy and manage Firebase projects.", icon: "firebase", color: "#F57C00", auth: "cli",
-    steps: ["Install the Firebase CLI (npm i -g firebase-tools).", "Run firebase login in a terminal.", "Press Recheck."] },
+  { id: "google-drive", label: "Google Drive", what: "Read and write files in your Drive.", icon: "googledrive", color: "#1A73E8", auth: "token",
+    steps: ["a", "b"] },
+  { id: "firebase", label: "Firebase", what: "Deploy and manage Firebase projects.", icon: "firebase", color: "#F57C00", auth: "token",
+    steps: ["a", "b"] },
   { id: "cloudflare", label: "Cloudflare", what: "Workers, Pages and DNS.", icon: "cloudflare", color: "#F38020", auth: "token", tokenUrl: "https://dash.cloudflare.com/profile/api-tokens",
     steps: ["Create an API token in the Cloudflare dashboard.", "Give it only the permissions you need.", "Paste the token here and save."] },
   { id: "supabase", label: "Supabase", what: "Databases and auth for your apps.", icon: "supabase", color: "#3FCF8E", auth: "token", tokenUrl: "https://supabase.com/dashboard/account/tokens",

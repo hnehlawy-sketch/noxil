@@ -7,6 +7,6 @@ export const page = definePage({
   loader: () => null,
   component: () =>
     import("./connectors-page.tsx").then((module) => ({
-      renderSolid: (_props: SolidRouteProps<null>) => <module.ConnectorsPage mode="connectors" />,
+      renderSolid: (_props: SolidRouteProps<null>) => <module.ConnectorsPage />,
     })),
 });

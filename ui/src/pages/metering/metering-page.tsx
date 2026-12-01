@@ -21,6 +21,7 @@ type Counter = {
   pricedRequests: number;
   unpricedRequests: number;
 };
+type ModelPrice = { providerId: string; modelPrefix: string; inputPer1M: number; outputPer1M: number };
 type Totals = { requests: number; inputTokens: number; outputTokens: number; costUsd: number | null };
 
 const LOCAL = new Set(AI_PROVIDERS.filter((p) => p.kind === "local").map((p) => p.id));
@@ -43,6 +44,7 @@ export function MeteringPage() {
   const [rows, setRows] = createSignal<Counter[]>([]);
   const [totals, setTotals] = createSignal<Totals | null>(null);
   const [tableDate, setTableDate] = createSignal("");
+  const [prices, setPrices] = createSignal<ModelPrice[]>([]);
   const [loading, setLoading] = createSignal(false);
   const [error, setError] = createSignal("");
   const [notice, setNotice] = createSignal("");
@@ -63,12 +65,13 @@ export function MeteringPage() {
     try {
       const [c, p] = await Promise.all([
         request<{ counters?: Counter[] | Record<string, Counter>; totals?: Totals } | null>("noxil.usage.counters"),
-        request<{ tableDate?: string } | null>("noxil.usage.prices"),
+        request<{ tableDate?: string; defaults?: ModelPrice[]; overrides?: ModelPrice[] } | null>("noxil.usage.prices"),
       ]);
       const list = Array.isArray(c?.counters) ? c.counters : Object.values(c?.counters ?? {});
       setRows(list);
       setTotals(c?.totals ?? null);
       setTableDate(p?.tableDate ?? "");
+      setPrices([...(p?.defaults ?? []), ...(p?.overrides ?? [])]);
       setError("");
     } catch (e) {
       setError(t("metering.error", { error: formatUiError(e) }));
@@ -94,8 +97,12 @@ export function MeteringPage() {
   };
 
   const openEdit = (r: Counter) => {
-    setPriceIn("");
-    setPriceOut("");
+    // Overrides come last and win; among matches the longest model prefix wins.
+    const hit = prices()
+      .filter((x) => x.providerId === r.providerId && r.model.startsWith(x.modelPrefix))
+      .reduce<ModelPrice | null>((best, x) => (!best || x.modelPrefix.length >= best.modelPrefix.length ? x : best), null);
+    setPriceIn(hit ? String(hit.inputPer1M) : "");
+    setPriceOut(hit ? String(hit.outputPer1M) : "");
     setEditing(editing() === rowKey(r) ? null : rowKey(r));
   };
 
