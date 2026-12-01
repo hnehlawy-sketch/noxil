@@ -49,10 +49,10 @@ export function ModelStorePage() {
   const [loading, setLoading] = createSignal(false);
   let loaded = false;
 
-  const request = async <T,>(method: string, params: Record<string, unknown> = {}) => {
+  const request = async <T,>(method: string, params: Record<string, unknown> = {}, options?: { timeoutMs: number | null }) => {
     const client = snapshot().client;
     if (!client) throw new Error("offline");
-    return (await client.request(method, params)) as T;
+    return (await client.request(method, params, options)) as T;
   };
 
   const load = async () => {
@@ -170,14 +170,14 @@ export function ModelStorePage() {
                   <Show
                     when={m.installed}
                     fallback={
-                      <button class="ms-btn ms-btn--primary" disabled={busy() !== "" || m.fit.verdict === "too-big"} onClick={() => void act(`i:${m.id}`, () => request("noxil.models.install", { id: m.id }))}>
+                      <button class="ms-btn ms-btn--primary" disabled={busy() !== "" || m.fit.verdict === "too-big"} onClick={() => void act(`i:${m.id}`, () => request("noxil.models.install", { id: m.id }, { timeoutMs: null }))}>
                         {busy() === `i:${m.id}` ? t("modelStore.installing") : t("modelStore.install")}
                       </button>
                     }
                   >
                     <span class="ms-installed"><Icon name="shieldCheck" />{t("modelStore.installed")}</span>
                     <Show when={canRun(m)}>
-                      <button class="ms-btn ms-btn--primary" disabled={busy() !== ""} onClick={() => void act(`r:${m.id}`, () => request("noxil.engines.start", { modelId: m.id }))}>
+                      <button class="ms-btn ms-btn--primary" disabled={busy() !== ""} onClick={() => void act(`r:${m.id}`, () => request("noxil.engines.start", { modelId: m.id }, { timeoutMs: null }))}>
                         {busy() === `r:${m.id}` ? t("modelStore.starting") : t("modelStore.run")}
                       </button>
                     </Show>
