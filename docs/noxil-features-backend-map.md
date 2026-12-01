@@ -54,3 +54,6 @@ Per-agent sandbox settings live in config (`config.get`, `config.patch`, `config
 | Search in files | `noxil.workspace.search` | plain text, case-insensitive |
 | Terminal | `terminal.open` (cols, rows, optional agentId/sessionKey), `terminal.input`, `terminal.resize`, `terminal.attach`, `terminal.list`, `terminal.close` | output arrives as events; schema/terminal.ts |
 | Live preview | static HTML: `sessions.files.preview` + `sessions.files.assets`; a running dev server: `portal.open` (port) and `portal.list` | re-request preview when files change |
+
+## Persistent memory (Noxil)
+Explicit per-user long-term memory: `noxil.memory.remember`, `noxil.memory.recall`, `noxil.memory.get`, `noxil.memory.update`, `noxil.memory.forget`, `noxil.memory.list`, `noxil.memory.stats`, `noxil.memory.export`, `noxil.memory.import` (src/noxil/memory/, handlers in src/gateway/server-methods/noxil.ts). SQLite + FTS5, JSON fallback; scope = authenticated user. The upstream agent auto-memory stays separate: `memory.search`, `memory.get`, `memory.status` (extensions/memory-core).

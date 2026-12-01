@@ -74,3 +74,16 @@ Sync credentials (session, passphrase) are stored in the device key manager unde
 - `noxil.templates.instantiate {id, vars?, tz?, cron?}` -> `{cronAdd}`: params ready to pass to `cron.add` (isolated agentTurn on a cron schedule)
 - `noxil.connectors.list` -> `{connectors:[{id,title,services,kind,source,bin?,setup,detected:"ready"|"needs-setup"|"unknown"}]}` (only connectors shipped in this build; detection is a local CLI check, never contacts the service)
 - `noxil.update.check {channel?}` -> `{status:"up-to-date"}` | `{status:"available",version,url,sha256,notes}` | `{status:"unverified",reason}`. Only manifests that verify against the pinned key are ever reported; downgrades are refused. The app must check the artifact sha256 before installing.
+
+## 7. Persistent memory (IMPLEMENTED: src/noxil/memory/store.ts, recall.ts, remember.ts; gateway handlers in src/gateway/server-methods/noxil.ts)
+Explicit, per-user long-term memory. Complements the upstream memory-core plugin (agent auto-memory: dreaming, embeddings, `memory.search`/`memory.get`/`memory.status`); this module is the deterministic store the user and the UI own directly.
+- Storage: SQLite + FTS5 via `node:sqlite` when the runtime provides it, JSON file fallback otherwise. Root: `<stateDir>/noxil/memory/`. Backend is reported by `noxil.memory.stats`.
+- Scope: every method is scoped to the caller (`authenticatedUserId`; `local` on single-user gateways). Cross-scope reads are impossible by construction.
+- Dedupe: `remember` with the same normalized text in a scope updates the existing record (confidence = max) instead of duplicating.
+- `noxil.memory.remember {text, kind?, source?, confidence?, ttlSeconds?}` -> record + `{created}`. kind: `fact|preference|decision|event` (default `fact`); text max 4000 chars; confidence 0..1 (default 1); ttlSeconds positive int.
+- `noxil.memory.recall {query, limit?, since?, kinds?, maxChars?}` -> `{items:[{id,kind,text,score,createdAt,updatedAt}]}`, plus `context` (bullet lines `- [kind] text`, whole lines only) when maxChars set (<=8000). Ranking: store rank x recency boost x frequency boost x confidence. Hits bump access counts.
+- `noxil.memory.get {id}` / `noxil.memory.update {id, patch:{text?,kind?,confidence?,ttlSeconds?}}` / `noxil.memory.forget {id}` -> `{ok}`.
+- `noxil.memory.list {cursor?, limit?, kinds?, since?}` -> `{items, total, nextCursor?}` (cursor = integer offset; limit default 50, max 200).
+- `noxil.memory.stats` -> `{backend, scope, total, byKind}`.
+- `noxil.memory.export` -> `{records}` (all scopes records of the caller; admin scope). `noxil.memory.import {records}` -> `{imported, updated}` (max 5000; dedupe by normalized text; admin scope).
+- Errors: `{code:"INVALID_REQUEST", details:{code:"invalid_params"|"not_found"}}`; store open failure -> `UNAVAILABLE`.

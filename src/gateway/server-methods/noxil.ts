@@ -16,6 +16,9 @@ import { isFeatureGatingEnabled } from "../../noxil/gate.js";
 import { resolveAgentWorkspaceDir, resolveDefaultAgentId } from "../../agents/agent-scope.js";
 import { resolveConfiguredAgentIdOrRespondError } from "./agent-id-shared.js";
 import * as ws from "../../noxil/workspace/ops.js";
+import { getNoxilMemoryStore, memoryScopeForClient } from "../../noxil/memory/service.js";
+import { recallMemories } from "../../noxil/memory/recall.js";
+import * as mem from "../../noxil/memory/remember.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -215,4 +218,64 @@ export const noxilHandlers: GatewayRequestHandlers = {
   "noxil.workspace.mkdir": (o) => withWorkspace(o, (root, p) => ws.makeDir(root, sp(p, "path"))),
   "noxil.workspace.rename": (o) => withWorkspace(o, (root, p) => ws.renamePath(root, sp(p, "from"), sp(p, "to"))),
   "noxil.workspace.delete": (o) => withWorkspace(o, (root, p) => ws.removePath(root, sp(p, "path"))),
+
+  // Persistent memory: explicit per-user store (src/noxil/memory/). Scope = authenticated user, "local" on single-user gateways.
+  "noxil.memory.remember": (o) => withMemory(o, (store, scope, p) => {
+    const { record, created } = store.put(mem.parseDraft(scope, p));
+    return { ...mem.toWire(record), created };
+  }),
+  "noxil.memory.recall": (o) => withMemory(o, (store, scope, p) => {
+    const query = typeof p.query === "string" ? p.query.trim() : "";
+    if (!query || query.length > mem.NOXIL_MEMORY_LIMITS.queryMax) throw new mem.NoxilMemoryError("invalid_params", "query is required");
+    const maxChars = typeof p.maxChars === "number" && Number.isInteger(p.maxChars) && p.maxChars > 0 ? Math.min(p.maxChars, 8000) : undefined;
+    return recallMemories(store, {
+      scope, query,
+      limit: mem.parseLimit(p.limit, mem.NOXIL_MEMORY_LIMITS.recallDefault, mem.NOXIL_MEMORY_LIMITS.recallMax),
+      ...(mem.parseSince(p.since) !== undefined ? { since: mem.parseSince(p.since) } : {}),
+      ...(mem.parseKinds(p.kinds) !== undefined ? { kinds: mem.parseKinds(p.kinds) } : {}),
+      ...(maxChars !== undefined ? { maxChars } : {}),
+    });
+  }),
+  "noxil.memory.get": (o) => withMemory(o, (store, scope, p) => {
+    const rec = store.get(scope, mem.parseId(p));
+    if (!rec) throw new mem.NoxilMemoryError("not_found", "memory not found");
+    return mem.toWire(rec);
+  }),
+  "noxil.memory.update": (o) => withMemory(o, (store, scope, p) => {
+    const rec = store.update(scope, mem.parseId(p), mem.parsePatch(p));
+    if (!rec) throw new mem.NoxilMemoryError("not_found", "memory not found");
+    return mem.toWire(rec);
+  }),
+  "noxil.memory.forget": (o) => withMemory(o, (store, scope, p) => ({ ok: store.remove(scope, mem.parseId(p)) })),
+  "noxil.memory.list": (o) => withMemory(o, (store, scope, p) => {
+    const offset = mem.parseOffset(p.cursor);
+    const limit = mem.parseLimit(p.limit, mem.NOXIL_MEMORY_LIMITS.listDefault, mem.NOXIL_MEMORY_LIMITS.listMax);
+    const { items, total } = store.list(scope, {
+      ...(mem.parseKinds(p.kinds) !== undefined ? { kinds: mem.parseKinds(p.kinds) } : {}),
+      ...(mem.parseSince(p.since) !== undefined ? { since: mem.parseSince(p.since) } : {}),
+      limit, offset,
+    });
+    const next = offset + items.length;
+    return { items: items.map(mem.toWire), total, ...(next < total ? { nextCursor: next } : {}) };
+  }),
+  "noxil.memory.stats": (o) => withMemory(o, (store, scope) => ({ backend: store.backend, scope, ...store.counts(scope) })),
+  "noxil.memory.export": (o) => withMemory(o, (store, scope) => ({ records: store.exportAll(scope).map(mem.toWire) })),
+  "noxil.memory.import": (o) => withMemory(o, (store, scope, p) => store.importAll(scope, mem.parseImportRecords(p.records))),
 };
+
+type MemoryCtx = { respond: (ok: boolean, p?: unknown, e?: unknown) => void; client?: { authenticatedUserId?: string | null } | null };
+
+/** Open the memory store, resolve the caller's scope, run fn, map errors to gateway error shapes. */
+function withMemory(opts: { params: unknown; respond: MemoryCtx["respond"]; client?: MemoryCtx["client"] }, fn: (store: ReturnType<typeof getNoxilMemoryStore>, scope: string, p: Record<string, unknown>) => unknown): void {
+  try {
+    const store = getNoxilMemoryStore();
+    const scope = memoryScopeForClient(opts.client);
+    opts.respond(true, fn(store, scope, (opts.params ?? {}) as Record<string, unknown>));
+  } catch (e) {
+    if (e instanceof mem.NoxilMemoryError) {
+      opts.respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `memory: ${e.message}`, { details: { code: e.code } }));
+      return;
+    }
+    opts.respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "memory: store unavailable"));
+  }
+}
