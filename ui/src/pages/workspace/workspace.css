@@ -81,3 +81,7 @@ noxil-workspace-page {
 .ws-cm .tok-number, .ws-cm .tok-bool { color: #b45309; }
 .ws-cm .tok-typeName, .ws-cm .tok-tagName, .ws-cm .tok-className { color: #1f56d6; }
 .ws-cm .tok-propertyName, .ws-cm .tok-attributeName { color: #0e7490; }
+.ws-port { display: flex; gap: 8px; padding: 8px 12px; border-block-end: 1px solid var(--border, #e3e7f2); }
+.ws-port__input { flex: 1; min-width: 0; height: 30px; padding: 0 12px; border: 1px solid var(--border, #e3e7f2); border-radius: 8px; font: inherit; font-size: 12.5px; background: #fff; }
+.ws-port__input:focus { outline: 2px solid #b9cdf7; outline-offset: 0; }
+.ws-save--ghost { background: #eef2fd; color: #1f56d6; }

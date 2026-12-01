@@ -69,6 +69,40 @@ export function WorkspacePage() {
   const [status, setStatus] = createSignal<"idle" | "saving" | "error">("idle");
   const [message, setMessage] = createSignal("");
   const dirty = () => draft() !== saved();
+  const [port, setPort] = createSignal("");
+  const [portal, setPortal] = createSignal<{ id: string; url: string; port: number } | null>(null);
+  const [portalError, setPortalError] = createSignal("");
+
+  const openPortal = async () => {
+    const n = Number(port());
+    if (!Number.isInteger(n) || n < 1 || n > 65535) {
+      setPortalError(t("workspace.portInvalid"));
+      return;
+    }
+    try {
+      const res = await request<{ id: string; url?: string; publicUrl?: string; port: number } | null>(
+        "portal.open",
+        { port: n, title: t("workspace.preview") },
+      );
+      const url = res?.url ?? res?.publicUrl;
+      if (!res || !url) throw new Error("no url");
+      setPortal({ id: res.id, url, port: res.port });
+      setPortalError("");
+    } catch (error) {
+      setPortalError(t("workspace.portalFailed", { error: formatUiError(error) }));
+    }
+  };
+  const closePortal = async () => {
+    const current = portal();
+    setPortal(null);
+    if (current) {
+      try {
+        await request("portal.close", { id: current.id });
+      } catch {
+        /* the portal list reconciles on next open */
+      }
+    }
+  };
 
   let view: EditorView | null = null;
   const language = new Compartment();
@@ -385,29 +419,61 @@ export function WorkspacePage() {
           </Show>
         </section>
       </section>
-          <section class="ws-pane ws-preview" aria-label={t("workspace.preview")}>
+      <section class="ws-pane ws-preview" aria-label={t("workspace.preview")}>
           <header class="ws-pane__head">
             <b>{t("workspace.preview")}</b>
             <span class="ws-url">
               <Icon name="eye" />
-              {active() ?? t("workspace.previewBuffer")}
+              {portal() ? `localhost:${portal()!.port}` : (active() ?? t("workspace.previewBuffer"))}
             </span>
-            <span class={{ "ws-live": true, "ws-live--on": Boolean(previewSrc()) }}>
+            <span class={{ "ws-live": true, "ws-live--on": Boolean(portal() || previewSrc()) }}>
               <i />
-              {previewSrc() ? t("workspace.live") : t("workspace.idle")}
+              {portal() ? t("workspace.running") : previewSrc() ? t("workspace.live") : t("workspace.idle")}
             </span>
           </header>
+          <div class="ws-port">
+            <input
+              class="ws-port__input"
+              inputmode="numeric"
+              placeholder={t("workspace.portPlaceholder")}
+              value={port()}
+              onInput={(e) => setPort(e.currentTarget.value)}
+              onKeyDown={(e) => e.key === "Enter" && void openPortal()}
+            />
+            <Show
+              when={portal()}
+              fallback={
+                <button class="ws-save" onClick={() => void openPortal()}>
+                  {t("workspace.openPort")}
+                </button>
+              }
+            >
+              <button class="ws-save ws-save--ghost" onClick={() => void closePortal()}>
+                {t("workspace.closePort")}
+              </button>
+            </Show>
+          </div>
+          <Show when={portalError()}>
+            <p class="ws-msg" role="alert">{portalError()}</p>
+          </Show>
           <Show
-            when={previewSrc()}
-            fallback={<p class="ws-note">{active() ? t("workspace.previewText") : t("workspace.previewEmpty")}</p>}
+            when={portal()}
+            fallback={
+              <Show
+                when={previewSrc()}
+                fallback={<p class="ws-note">{active() ? t("workspace.previewText") : t("workspace.previewEmpty")}</p>}
+              >
+                <iframe class="ws-frame" title={t("workspace.preview")} sandbox="allow-scripts" srcdoc={previewSrc()} />
+                <p class="ws-note ws-note--foot">{t("workspace.previewNote")}</p>
+              </Show>
+            }
           >
             <iframe
               class="ws-frame"
               title={t("workspace.preview")}
-              sandbox="allow-scripts"
-              srcdoc={previewSrc()}
+              src={portal()!.url}
+              sandbox="allow-scripts allow-same-origin allow-forms"
             />
-            <p class="ws-note ws-note--foot">{t("workspace.previewNote")}</p>
           </Show>
         </section>
     </noxil-workspace-page>
