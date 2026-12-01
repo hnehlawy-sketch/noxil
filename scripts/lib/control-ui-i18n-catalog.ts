@@ -80,6 +80,8 @@ import { registerPersonalInstructionsEnglish } from "../../ui/src/i18n/locales/e
 import { registerPluginConsentEnglish } from "../../ui/src/i18n/locales/en-plugin-consent.ts";
 import { registerPluginManagementEnglish } from "../../ui/src/i18n/locales/en-plugin-management.ts";
 import { registerPortalsEnglish } from "../../ui/src/i18n/locales/en-portals.ts";
+import { registerConnectorsEnglish } from "../../ui/src/i18n/locales/en-connectors.ts";
+import { registerWorkspaceEnglish } from "../../ui/src/i18n/locales/en-workspace.ts";
 import { registerPreferencesEnglish } from "../../ui/src/i18n/locales/en-preferences.ts";
 import { registerProcessesEnglish } from "../../ui/src/i18n/locales/en-processes.ts";
 import { registerProfileEnglish } from "../../ui/src/i18n/locales/en-profile.ts";
@@ -229,6 +231,8 @@ const sourceFiles = [
   "en-plugin-consent.ts",
   "en-plugin-management.ts",
   "en-portals.ts",
+  "en-connectors.ts",
+  "en-workspace.ts",
   "en-profile.ts",
   "en-roles.ts",
   "en-settings.ts",
@@ -788,6 +792,8 @@ export function loadControlUiSourceCatalog(): TranslationMap {
     registerPluginConsentEnglish.catalog,
     registerPluginManagementEnglish.catalog,
     registerPortalsEnglish.catalog,
+    registerConnectorsEnglish.catalog,
+    registerWorkspaceEnglish.catalog,
     registerProfileEnglish.catalog,
     registerRolesEnglish.catalog,
     registerSettingsEnglish.catalog,
