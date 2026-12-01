@@ -7,6 +7,8 @@ export type ProviderEntry = {
   kind: "cloud" | "local";
   keyUrl?: string;
   setup?: string;
+  /** No licensed logo available: show a letter tile. */
+  letter?: boolean;
 };
 
 export const AI_PROVIDERS: readonly ProviderEntry[] = [
@@ -19,6 +21,7 @@ export const AI_PROVIDERS: readonly ProviderEntry[] = [
   { id: "openrouter", label: "OpenRouter", kind: "cloud", keyUrl: "https://openrouter.ai/keys" },
   { id: "deepseek", label: "DeepSeek", kind: "cloud", keyUrl: "https://platform.deepseek.com/api_keys" },
   { id: "together", label: "Together AI", kind: "cloud", keyUrl: "https://api.together.ai/settings/api-keys" },
+  { id: "higgsfield", label: "Higgsfield", kind: "cloud", letter: true },
   { id: "ollama", label: "Ollama", kind: "local", setup: "Install Ollama, run it, then pull a model with ollama pull. Noxil finds it on this device." },
   { id: "lmstudio", label: "LM Studio", kind: "local", setup: "Open LM Studio, load a model and start the local server." },
   { id: "llamacpp", label: "llama.cpp", kind: "local", setup: "Start llama-server with your model. Noxil finds it on this device." },
@@ -54,6 +57,4 @@ export const CONNECTORS: readonly ConnectorEntry[] = [
     steps: ["Create a personal API key in Linear settings.", "Paste the key here and save."] },
   { id: "vercel", label: "Vercel", what: "Deploy and manage Vercel projects.", icon: "vercel", color: "#000000", auth: "token", tokenUrl: "https://vercel.com/account/tokens",
     steps: ["Create an access token in your Vercel account settings.", "Paste the token here and save."] },
-  { id: "higgsfield", label: "Higgsfield", what: "Generate images and video with Higgsfield.", icon: "", color: "#6D4AFF", auth: "token",
-    steps: ["Create an API key in your Higgsfield account.", "Paste the key here and save."] },
 ];

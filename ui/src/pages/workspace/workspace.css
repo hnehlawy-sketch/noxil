@@ -87,3 +87,4 @@ noxil-workspace-page {
 .ws-save--ghost { background: #eef2fd; color: #1f56d6; }
 .ws-search { margin: 8px; flex: none; }
 .ws-hits { flex: none; max-height: 30%; border-block-end: 1px solid var(--border, #e3e7f2); }
+.ws-cm { direction: ltr; unicode-bidi: isolate; }

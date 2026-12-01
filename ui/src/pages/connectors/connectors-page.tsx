@@ -202,7 +202,7 @@ export function ConnectorsPage(props: { mode?: "providers" | "connectors" }) {
                   onClick={() => toggleProvider(p)}
                 >
                   <span class="cn-logo">
-                    <ProviderBrandIcon provider={p.id} />
+                    {p.letter ? <b class="cn-letter">{p.label.slice(0, 1)}</b> : <ProviderBrandIcon provider={p.id} />}
                   </span>
                   <b>{p.label}</b>
                   <span class="cn-sub">
@@ -221,7 +221,7 @@ export function ConnectorsPage(props: { mode?: "providers" | "connectors" }) {
                 <KeyForm id={p.id} label={p.label} url={p.keyUrl} />
               ) : (
                 <div class="cn-panel">
-                  <p class="cn-setup"><b>{p.label}:</b> {t("connectors.noKeyNeeded")} {p.setup}</p>
+                  <p class="cn-setup"><b>{p.label}:</b> {t("connectors.noKeyNeeded")} {t(`connectors.cat_${p.id}_setup`)}</p>
                 </div>
               )
             }
@@ -260,7 +260,7 @@ export function ConnectorsPage(props: { mode?: "providers" | "connectors" }) {
                         {s().label}
                       </span>
                     </div>
-                    <p class="cn-setup">{c.what}</p>
+                    <p class="cn-setup">{t(`connectors.cat_${c.id}_what`)}</p>
                     <button
                       class={{ "cn-btn": true, "cn-btn--primary": s().tone !== "ok" }}
                       aria-expanded={openConnector() === c.id}
@@ -271,7 +271,7 @@ export function ConnectorsPage(props: { mode?: "providers" | "connectors" }) {
                     <Show when={openConnector() === c.id}>
                       <div class="cn-flow">
                         <ol class="cn-steps">
-                          <For each={c.steps}>{(step) => <li>{step}</li>}</For>
+                          <For each={c.steps}>{(_step, n) => <li>{t(`connectors.cat_${c.id}_s${n()}`)}</li>}</For>
                         </ol>
                         <Show when={c.auth !== "oauth"}>
                           <KeyForm id={c.id} label={c.label} url={c.tokenUrl} />

@@ -53,3 +53,4 @@ noxil-connectors-page { display: block; height: 100%; overflow: auto; }
 .cn-ok { margin: 0; font-size: 12.5px; color: #0a7a4b; }
 @media (prefers-reduced-motion: reduce) { .cn-card, .cn-tile, .cn-panel, .cn-flow { animation: none; transition: none; } }
 .cn-logo--letter::after { content: attr(data-letter); background: none; -webkit-mask: none; mask: none; color: #fff; font-weight: 700; font-size: 17px; width: auto; height: auto; }
+.cn-logo .cn-letter { color: #6d4aff; font-size: 18px; }
