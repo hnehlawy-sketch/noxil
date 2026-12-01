@@ -1,0 +1,53 @@
+name: Noxil CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: noxil-ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # Single monetization switch. Default off: every feature unlocked for everyone.
+  NOXIL_FEATURE_GATING: "off"
+permissions:
+  contents: read
+jobs:
+  secrets-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm tsgo
+      - run: pnpm test
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB: "5200"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build

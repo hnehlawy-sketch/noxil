@@ -1,0 +1,68 @@
+name: Noxil Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+env:
+  # Single monetization switch. Default off: every feature unlocked for everyone.
+  NOXIL_FEATURE_GATING: "off"
+permissions:
+  contents: write
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+          - os: windows-latest
+          - os: macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      OPENCLAW_TSDOWN_MAX_OLD_SPACE_MB: "5200"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # Tauri bundle. Updater signing key comes from repo secrets, never from the repo.
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.NOXIL_UPDATER_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.NOXIL_UPDATER_KEY_PASSWORD }}
+        with:
+          projectPath: apps/linux
+          tagName: ${{ github.ref_name }}
+          releaseName: Noxil ${{ github.ref_name }}
+          releaseDraft: true
+          prerelease: true
+  manifest:
+    needs: desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download release artifact and sign manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOXIL_RELEASE_PRIVATE_KEY_PEM: ${{ secrets.NOXIL_RELEASE_PRIVATE_KEY_PEM }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          CHANNEL=stable; case "$VERSION" in *-*) CHANNEL=beta;; esac
+          gh release download "$TAG" --pattern '*.AppImage' --dir out
+          ART="$(ls out/*.AppImage | head -n1)"
+          URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/$(basename "$ART")"
+          node noxil-devops/sign-manifest.mjs "$ART" "$CHANNEL" "$VERSION" "$URL" > latest.json
+          gh release upload "$TAG" latest.json --clobber
