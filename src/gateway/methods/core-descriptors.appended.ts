@@ -133,4 +133,8 @@ export const CORE_GATEWAY_METHOD_SPECS_APPENDED = [
   ["noxil.providers.addPreset", "noxil", "operator.admin", "2026.12"],
   ["noxil.providers.listModels", "noxil", "operator.read", "2026.12"],
   ["noxil.providers.setEnabledModels", "noxil", "operator.admin", "2026.12"],
+  ["noxil.pairing.issueCode", "noxil", "operator.admin", "2026.12"],
+  ["noxil.pairing.redeem", "noxil", "operator.write", "2026.12"],
+  ["noxil.pairing.listDevices", "noxil", "operator.read", "2026.12"],
+  ["noxil.pairing.revokeDevice", "noxil", "operator.admin", "2026.12"],
 ] as const satisfies readonly CoreGatewayMethodSpecRow[];

@@ -43,6 +43,8 @@ import { LLAMACPP_BASE_URL, llamaServerHealthy, llamaServerStatus, startLlamaSer
 import { fitScore, hfResolveUrl, hfSearchModels, NOXIL_CURATED_MODELS } from "../../noxil/models/store.js";
 import { getNoxilModelInstalls } from "../../noxil/models/service.js";
 import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from "../../noxil/router/presets.js";
+import { getNoxilPairingStore } from "../../noxil/pairing/service.js";
+import { NoxilPairingError, pairingQrPayload } from "../../noxil/pairing/store.js";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -435,6 +437,38 @@ export const noxilHandlers: GatewayRequestHandlers = {
   // the connector's keyProvider id; these methods only verify + track connection state per scope.
   // Usage metering (src/noxil/usage/, 46632133): transparency counters on the customer's own provider accounts.
   // Local-model stack (46615669/46616652/46619622/46623683): hardware probe, bundled engines, model store.
+  // QR pairing for the future Android app (46654343): short-lived single-use setup code,
+  // payload shaped to drop straight into a QR. Codes live in memory only; device tokens persist hashed.
+  "noxil.pairing.issueCode": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const address = (typeof p.address === "string" && p.address) || process.env.NOXIL_GATEWAY_PUBLIC_URL || "";
+    try {
+      const { code, expiresAt } = getNoxilPairingStore().issue(address, typeof p.ttlSeconds === "number" ? p.ttlSeconds : 300);
+      respond(true, { code, expiresAt, qrPayload: pairingQrPayload(address, code, expiresAt) });
+    } catch (e) {
+      if (e instanceof NoxilPairingError) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `pairing: ${e.message}`, { details: { code: e.code } }));
+      return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "pairing: failed"));
+    }
+  },
+  "noxil.pairing.redeem": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const code = typeof p.code === "string" ? p.code : "";
+    try {
+      const r = getNoxilPairingStore().redeem(code, typeof p.label === "string" && p.label ? p.label : "android");
+      respond(true, r);
+    } catch (e) {
+      if (e instanceof NoxilPairingError) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `pairing: ${e.message}`, { details: { code: e.code } }));
+      return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "pairing: failed"));
+    }
+  },
+  "noxil.pairing.listDevices": async ({ respond }) => {
+    respond(true, { devices: getNoxilPairingStore().listDevices() });
+  },
+  "noxil.pairing.revokeDevice": async ({ params, respond }) => {
+    const id = str(params, "id");
+    if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id required"));
+    respond(true, { ok: getNoxilPairingStore().revokeDevice(id) });
+  },
   "noxil.hardware.probe": async ({ respond }) => {
     lastProbe = await probeHardware();
     respond(true, lastProbe);
