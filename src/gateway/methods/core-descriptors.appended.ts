@@ -129,4 +129,8 @@ export const CORE_GATEWAY_METHOD_SPECS_APPENDED = [
   ["noxil.models.install", "noxil", "operator.admin", "2026.12"],
   ["noxil.models.listInstalls", "noxil", "operator.read", "2026.12"],
   ["noxil.models.remove", "noxil", "operator.admin", "2026.12"],
+  ["noxil.providers.presets", "noxil", "operator.read", "2026.12"],
+  ["noxil.providers.addPreset", "noxil", "operator.admin", "2026.12"],
+  ["noxil.providers.listModels", "noxil", "operator.read", "2026.12"],
+  ["noxil.providers.setEnabledModels", "noxil", "operator.admin", "2026.12"],
 ] as const satisfies readonly CoreGatewayMethodSpecRow[];

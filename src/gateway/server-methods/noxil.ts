@@ -42,6 +42,7 @@ import { NoxilEngineError, validateLlamaCppSettings } from "../../noxil/engines/
 import { LLAMACPP_BASE_URL, llamaServerHealthy, llamaServerStatus, startLlamaServer, stopLlamaServer } from "../../noxil/engines/llamacpp.js";
 import { fitScore, hfResolveUrl, hfSearchModels, NOXIL_CURATED_MODELS } from "../../noxil/models/store.js";
 import { getNoxilModelInstalls } from "../../noxil/models/service.js";
+import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from "../../noxil/router/presets.js";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -289,6 +290,57 @@ export const noxilHandlers: GatewayRequestHandlers = {
   // Provider registry + smart router (src/noxil/router/). BYOK: keyProvider references a noxil.keys id; secrets are never returned.
   "noxil.providers.list": async ({ respond }) => {
     respond(true, { providers: getNoxilProviderRegistry().list().map(providerWire) });
+  },
+  // Pick-from-catalog presets (46649445): ~30 popular providers + locals; the UI only collects a key.
+  "noxil.providers.presets": async ({ respond }) => {
+    respond(true, { presets: NOXIL_PROVIDER_PRESETS, custom: CUSTOM_PROVIDER_DRAFT });
+  },
+  "noxil.providers.addPreset": async ({ params, respond }) => {
+    const presetId = str(params, "presetId");
+    const preset = presetId ? getProviderPreset(presetId) : null;
+    if (!preset) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "unknown presetId", { details: { code: "not_found" } }));
+    try {
+      const registry = getNoxilProviderRegistry();
+      const models = Object.fromEntries(preset.capabilities.map((c) => [c, []]));
+      const draft = {
+        id: preset.id, label: preset.label, driver: preset.driver,
+        ...(preset.baseUrl ? { baseUrl: preset.baseUrl } : {}),
+        ...(preset.local ? {} : { keyProvider: preset.keyProvider }),
+        models, costTier: preset.local ? 0 : 1, enabled: true,
+      };
+      const existing = registry.get(preset.id);
+      respond(true, providerWire(existing ? registry.update(preset.id, draft) : registry.add(draft)));
+    } catch (e) { registryFail(respond, e); }
+  },
+  // Live model list from the provider's API (frontend providers screen).
+  "noxil.providers.listModels": async ({ params, respond }) => {
+    const id = str(params, "id");
+    const registry = getNoxilProviderRegistry();
+    const provider = id ? registry.get(id) : null;
+    if (!provider) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "provider not found", { details: { code: "not_found" } }));
+    try {
+      const apiKey = provider.keyProvider ? await resolveProviderKey(provider.keyProvider) : null;
+      const models = await listModels(provider, apiKey);
+      respond(true, { models, enabled: provider.models });
+    } catch (e) { routerFail(respond, e); }
+  },
+  // Persist which of a provider's models are enabled per capability; the router only routes to enabled ones.
+  "noxil.providers.setEnabledModels": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const id = typeof p.id === "string" ? p.id : "";
+    const models = p.models as Record<string, unknown> | undefined;
+    if (!id || typeof models !== "object" || models === null) {
+      return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id and models (capability -> model id array) required"));
+    }
+    for (const [cap, list] of Object.entries(models)) {
+      if (!NOXIL_CAPABILITIES.includes(cap as never)) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `unknown capability "${cap}"`));
+      if (!Array.isArray(list) || list.some((m) => typeof m !== "string" || !m)) {
+        return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `models.${cap} must be a non-empty-string array`));
+      }
+    }
+    try {
+      respond(true, providerWire(getNoxilProviderRegistry().update(id, { models })));
+    } catch (e) { registryFail(respond, e); }
   },
   "noxil.providers.add": async ({ params, respond }) => {
     try {

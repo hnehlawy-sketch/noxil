@@ -18,6 +18,7 @@ export const NOXIL_PROVIDER_DRIVERS = [
   "ollama", // local, http://127.0.0.1:11434
   "lmstudio", // local, http://127.0.0.1:1234
   "llamacpp", // local, http://127.0.0.1:8080
+  "higgsfield", // hosted image/video generation, https://api.higgsfield.ai
 ] as const;
 export type NoxilProviderDriver = (typeof NOXIL_PROVIDER_DRIVERS)[number];
 

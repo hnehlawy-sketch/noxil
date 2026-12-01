@@ -99,27 +99,9 @@ Bring-your-own-keys model routing. Users register providers; each is classified 
 - `noxil.router.route {capability, provider?, maxCostTier?}` -> `{candidates:[{providerId,driver,model,costTier,local}]}` ordered cheapest-first (dry run, no calls).
 - `noxil.router.complete {messages:[{role,content}] | prompt, provider?, maxCostTier?, maxTokens?}` -> `{content, model, providerId, usage?, attempts:[{providerId,model,ok,error?,errorCode?,latencyMs}]}`. Errors: `UNAVAILABLE` details.code `no_capable_provider|all_failed` (attempts included), `INVALID_REQUEST` for bad params.
 - `noxil.router.generate {capability:"image"|"video"|"audio", prompt, provider?, size?}` -> `{images:[{b64?|url?}], providerId, model, attempts}`. Image works on openai-compatible endpoints; video/audio are declared slots: providers register the capability, calls return per-attempt `not_implemented` until a driver lands.
-- Preset table for pick-from-catalog provider setup (no manual URLs in the UI; the UI submits these exact records, user only pastes a key):
-
-| Picker id | driver | baseUrl | keyProvider | models.capabilities |
-| --- | --- | --- | --- | --- |
-| openai | openai-compatible | https://api.openai.com/v1 | openai | text, image, audio, embed |
-| anthropic | anthropic | https://api.anthropic.com | anthropic | text |
-| google | gemini | https://generativelanguage.googleapis.com/v1beta | google | text, image, embed |
-| xai | openai-compatible | https://api.x.ai/v1 | xai | text |
-| mistral | openai-compatible | https://api.mistral.ai/v1 | mistral | text, embed |
-| groq | openai-compatible | https://api.groq.com/openai/v1 | groq | text, audio |
-| openrouter | openai-compatible | https://openrouter.ai/api/v1 | openrouter | text |
-| deepseek | openai-compatible | https://api.deepseek.com/v1 | deepseek | text |
-| together | openai-compatible | https://api.together.xyz/v1 | together | text, image, embed |
-| ollama | ollama | http://127.0.0.1:11434 | (none) | text, embed |
-| lmstudio | lmstudio | http://127.0.0.1:1234 | (none) | text |
-| llamacpp | llamacpp | http://127.0.0.1:8080 | (none) | text |
-| higgsfield | higgsfield | https://api.higgsfield.ai | higgsfield | image, video |
-
-Higgsfield is a paid generation provider (video $0.038-$0.154/s, images from $0.063, price list https://open.higgsfield.ai/pricing). Pricing is shown as transparency info only: the customer pays their own provider on their own key (46635463). Driver submits a generation and returns `{requestId, status}` for polling.
-
-(The `models` lists are still chosen from the catalog per provider; capabilities column says what the driver can serve. Cost tiers: all local drivers default 0, hosted default 1.)
+- Presets (46649445): `noxil.providers.presets` -> `{presets:[{id,label,driver,baseUrl?,keyProvider,capabilities,local?,note?}], custom}` — ~30 popular hosted providers (OpenAI, Anthropic, Google, xAI, Mistral, Groq, OpenRouter, DeepSeek, Together, Fireworks, Cerebras, SambaNova, DeepInfra, Novita, Cohere, Perplexity, HF Inference, Lambda, Nebius, Hyperbolic, Baseten, SiliconFlow, Zhipu, Moonshot, Dashscope, Qianfan, MiniMax, Higgsfield) + local Ollama/LM Studio/llama.cpp. `noxil.providers.addPreset {presetId}` registers it (key must be saved first under the preset's keyProvider id for hosted ones). The UI never asks for a URL.
+- Custom provider (his explicit exception to the no-typing rule): `noxil.providers.add` with `{id, label, driver:"openai-compatible", baseUrl, keyProvider, models}` — any OpenAI-compatible endpoint; https required, http only on localhost.
+- `noxil.providers.listModels {id}` -> `{models:[live ids from the provider API], enabled}` (read). `noxil.providers.setEnabledModels {id, models:{capability: [modelIds]}}` persists the enabled subset; the router only routes to enabled models (admin). This powers the providers-screen toggles.
 
 ## 9. RAG over user files (IMPLEMENTED: src/noxil/rag/chunk.ts, embed.ts, store.ts; handlers in src/gateway/server-methods/noxil.ts)
 Retrieval over user-provided documents, per scope (user), fully local by default.
