@@ -1,6 +1,7 @@
 import "./styles.css";
 import "./styles/settings-native-controls.css";
 import "./styles/checkbox.css";
+import { applyNoxilLiteMode } from "./app/noxil-lite-mode.ts";
 import { unsupportedControlUiBrowser } from "./app/boot-capabilities.ts";
 import { prepareApplicationStartup } from "./app/bootstrap-connection.ts";
 import { initializeControlUiDocumentHead } from "./app/control-ui-document-head.ts";
@@ -10,6 +11,7 @@ import { NOXIL_ID_CALLBACK_PATH } from "./lib/noxil-id/callback-contract.ts";
 
 // The Noxil ID sign-in popup returns to the SPA document; it only hands the
 // code back to the tab that opened it and never starts the application.
+applyNoxilLiteMode();
 const noxilIdDocument = noxilIdDocumentConfig();
 if (
   noxilIdDocument &&
