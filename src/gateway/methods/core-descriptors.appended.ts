@@ -98,4 +98,9 @@ export const CORE_GATEWAY_METHOD_SPECS_APPENDED = [
   ["noxil.evals.run", "noxil", "operator.admin", "2026.12"],
   ["noxil.evals.listRuns", "noxil", "operator.read", "2026.12"],
   ["noxil.evals.getRun", "noxil", "operator.read", "2026.12"],
+  ["noxil.connectors.catalog", "noxil", "operator.read", "2026.12"],
+  ["noxil.connectors.connect", "noxil", "operator.admin", "2026.12"],
+  ["noxil.connectors.disconnect", "noxil", "operator.admin", "2026.12"],
+  ["noxil.connectors.status", "noxil", "operator.read", "2026.12"],
+  ["noxil.connectors.test", "noxil", "operator.read", "2026.12"],
 ] as const satisfies readonly CoreGatewayMethodSpecRow[];

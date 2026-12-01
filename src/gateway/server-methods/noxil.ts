@@ -30,6 +30,9 @@ import { getNoxilCacheStore } from "../../noxil/cache/service.js";
 import { getNoxilEvalStore } from "../../noxil/evals/service.js";
 import { runSuite } from "../../noxil/evals/runner.js";
 import { NoxilEvalError } from "../../noxil/evals/store.js";
+import { NOXIL_API_CONNECTORS, getApiConnector } from "../../noxil/connectors/registry.js";
+import { getNoxilConnectorState } from "../../noxil/connectors/service.js";
+import { verifyConnector, NoxilConnectorError } from "../../noxil/connectors/verify.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -365,6 +368,62 @@ export const noxilHandlers: GatewayRequestHandlers = {
     respond(true, { ok: true, removed });
   },
   // Evals (src/noxil/evals/): user-defined suites run through the live router. Runs cost real provider calls.
+  // API-key service connectors (src/noxil/connectors/registry.ts). Tokens live in the key manager under
+  // the connector's keyProvider id; these methods only verify + track connection state per scope.
+  "noxil.connectors.catalog": async ({ respond, client }) => {
+    const scope = memoryScopeForClient(client);
+    const states = getNoxilConnectorState().all(scope);
+    respond(true, {
+      connectors: NOXIL_API_CONNECTORS.map((c) => ({
+        ...c,
+        connection: states.find((s) => s.id === c.id) ?? null,
+      })),
+    });
+  },
+  "noxil.connectors.connect": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const id = typeof p.id === "string" ? p.id : "";
+    const connector = getApiConnector(id);
+    if (!connector) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "unknown connector", { details: { code: "not_found" } }));
+    try {
+      const token = await resolveProviderKey(connector.keyProvider);
+      if (token === null) {
+        throw new NoxilConnectorError("auth", `no key saved under "${connector.keyProvider}" - save the token first (noxil.keys.save)`);
+      }
+      const extra = (p.extra ?? undefined) as Record<string, string> | undefined;
+      const result = await verifyConnector(connector, token, extra);
+      const scope = memoryScopeForClient(client);
+      if (result.ok) {
+        const state = { id, status: "connected" as const, verifiedAt: new Date().toISOString(), detail: result.detail, ...(extra ? { extra } : {}) };
+        getNoxilConnectorState().set(scope, state);
+        respond(true, { connected: true, connection: state, experimental: connector.experimental === true });
+      } else {
+        getNoxilConnectorState().set(scope, { id, status: "error", verifiedAt: new Date().toISOString(), detail: result.detail });
+        respond(true, { connected: false, error: result.detail });
+      }
+    } catch (e) { connectorFail(respond, e); }
+  },
+  "noxil.connectors.disconnect": async ({ params, respond, client }) => {
+    const id = str(params, "id");
+    if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id required"));
+    respond(true, { ok: getNoxilConnectorState().remove(memoryScopeForClient(client), id) });
+  },
+  "noxil.connectors.status": async ({ respond, client }) => {
+    respond(true, { connections: getNoxilConnectorState().all(memoryScopeForClient(client)) });
+  },
+  "noxil.connectors.test": async ({ params, respond, client }) => {
+    const id = str(params, "id");
+    const connector = id ? getApiConnector(id) : null;
+    if (!connector) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "unknown connector", { details: { code: "not_found" } }));
+    try {
+      const scope = memoryScopeForClient(client);
+      const saved = getNoxilConnectorState().get(scope, id);
+      const token = await resolveProviderKey(connector.keyProvider);
+      if (token === null) throw new NoxilConnectorError("auth", `no key saved under "${connector.keyProvider}"`);
+      const result = await verifyConnector(connector, token, saved?.extra);
+      respond(true, result);
+    } catch (e) { connectorFail(respond, e); }
+  },
   "noxil.evals.addSuite": async ({ params, respond, client }) => {
     try {
       const suite = getNoxilEvalStore().addSuite(memoryScopeForClient(client), params ?? {});
@@ -511,6 +570,14 @@ function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e:
     return respond(false, undefined, errorShape(code, `router: ${e.message}`, { details: { code: e.code, ...(e.attempts ? { attempts: e.attempts } : {}) } }));
   }
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "router: failed"));
+}
+
+function connectorFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilConnectorError) {
+    const code = e.code === "network" ? ErrorCodes.UNAVAILABLE : ErrorCodes.INVALID_REQUEST;
+    return respond(false, undefined, errorShape(code, `connector: ${e.message}`, { details: { code: e.code } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "connector: failed"));
 }
 
 function evalFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
