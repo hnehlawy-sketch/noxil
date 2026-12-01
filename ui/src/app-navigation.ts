@@ -418,6 +418,7 @@ const NAVIGATION_PRESENTATION: Record<NavigationRouteId, NavigationPresentation>
   chat: navigationPresentation("messageSquare", "chat"),
   terminal: ["terminal", "terminal.title", "terminal.open"],
   workspace: navigationPresentation("layoutDashboard", "workspace"),
+  connectors: navigationPresentation("plug", "connectors"),
   dashboard: navigationPresentation("layoutDashboard", "chat"),
   dashboards: navigationPresentation("dashboards", "dashboards"),
   custodian: navigationPresentation("shieldCheck", "custodian"),

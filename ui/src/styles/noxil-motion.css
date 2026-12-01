@@ -1,0 +1,28 @@
+/* Noxil global motion layer: one shared route-enter + stagger for every page.
+   Off for reduced motion and for weak devices (html[data-noxil-lite]). */
+@keyframes nx-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nx-item-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-noxil-lite]) main.content > noxil-router-outlet > * {
+    animation: nx-page-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* Stagger the first rows/cards of list-like pages (settings sections, cards, rows). */
+  html:not([data-noxil-lite]) main.content :is(.settings-section, .settings-card, .card, .settings-row-group):nth-child(-n + 8) {
+    animation: nx-item-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  html:not([data-noxil-lite]) main.content :is(.settings-section, .settings-card, .card, .settings-row-group):nth-child(2) { animation-delay: 40ms; }
+  html:not([data-noxil-lite]) main.content :is(.settings-section, .settings-card, .card, .settings-row-group):nth-child(3) { animation-delay: 80ms; }
+  html:not([data-noxil-lite]) main.content :is(.settings-section, .settings-card, .card, .settings-row-group):nth-child(4) { animation-delay: 120ms; }
+  html:not([data-noxil-lite]) main.content :is(.settings-section, .settings-card, .card, .settings-row-group):nth-child(n + 5) { animation-delay: 160ms; }
+  /* Press feedback on every button in the content area. */
+  html:not([data-noxil-lite]) main.content button:not(:disabled):active {
+    transform: scale(0.97);
+    transition: transform 80ms ease;
+  }
+}

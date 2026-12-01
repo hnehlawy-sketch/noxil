@@ -29,6 +29,7 @@ const enRouteSubtitles = {
     templates: "Explore and add official Templates.",
     cloudWorkers: "Manage repository snapshots and cloud devices.",
     workspace: "Chat with your agent, edit files and preview the result.",
+    connectors: "Link services and manage the API keys Noxil uses.",
     chat: "Gateway chat for quick interventions.",
     dashboards: "Tasks with saved dashboards.",
     custodian: "System setup and care.",
