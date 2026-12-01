@@ -25,6 +25,8 @@ import { completeWithFallback, generateWithFallback, routeCandidates, NoxilRoute
 import { detectLocalProviders, embedTexts, listModels, NoxilDriverError, type NoxilChatMessage } from "../../noxil/router/drivers.js";
 import { getNoxilRagStore, freeEmbedFn, freeQueryEmbed } from "../../noxil/rag/service.js";
 import { NoxilRagError, type NoxilRagEmbedFn } from "../../noxil/rag/store.js";
+import { cacheKey } from "../../noxil/cache/store.js";
+import { getNoxilCacheStore } from "../../noxil/cache/service.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -317,17 +319,47 @@ export const noxilHandlers: GatewayRequestHandlers = {
       }),
     });
   },
-  "noxil.router.complete": async ({ params, respond }) => {
+  "noxil.router.complete": async ({ params, respond, client }) => {
     const p = (params ?? {}) as Record<string, unknown>;
     try {
-      const result = await completeWithFallback(routerDeps(), {
-        messages: (p.messages ?? (typeof p.prompt === "string" ? [{ role: "user", content: p.prompt }] : [])) as NoxilChatMessage[],
+      const messages = (p.messages ?? (typeof p.prompt === "string" ? [{ role: "user", content: p.prompt }] : [])) as NoxilChatMessage[];
+      const routeOpts = {
         ...(typeof p.provider === "string" ? { provider: p.provider } : {}),
         ...(typeof p.maxCostTier === "number" ? { maxCostTier: p.maxCostTier } : {}),
+      };
+      const useCache = p.cache !== false;
+      const scope = memoryScopeForClient(client);
+      // Cache key covers the capability, the ordered candidate set and the request payload: a config
+      // change (providers/models edited) changes the candidate list and therefore the key.
+      const candidates = routeCandidates(getNoxilProviderRegistry(), "text", routeOpts);
+      const key = useCache && candidates.length > 0
+        ? cacheKey({ capability: "text", candidates: candidates.map((c) => `${c.providerId}:${c.model}`), request: { messages, maxTokens: p.maxTokens ?? null } })
+        : null;
+      if (key) {
+        const hit = getNoxilCacheStore().get(scope, key);
+        if (hit) {
+          respond(true, { content: hit.content, model: hit.model, providerId: hit.providerId, ...(hit.usage ? { usage: hit.usage } : {}), cached: true, attempts: [] });
+          return;
+        }
+      }
+      const result = await completeWithFallback(routerDeps(), {
+        messages,
+        ...routeOpts,
         ...(typeof p.maxTokens === "number" ? { maxTokens: p.maxTokens } : {}),
       });
+      if (key && typeof result.content === "string" && result.content) {
+        getNoxilCacheStore().set(scope, { key, content: result.content, providerId: result.providerId, model: result.model, ...(result.usage ? { usage: result.usage } : {}) });
+      }
       respond(true, result);
     } catch (e) { routerFail(respond, e); }
+  },
+  // Response cache (src/noxil/cache/): prompt+model keyed, TTL + LRU, per user scope. Read-mostly introspection.
+  "noxil.cache.stats": async ({ respond, client }) => {
+    respond(true, getNoxilCacheStore().stats(memoryScopeForClient(client)));
+  },
+  "noxil.cache.clear": async ({ respond, client }) => {
+    const removed = getNoxilCacheStore().clear(memoryScopeForClient(client));
+    respond(true, { ok: true, removed });
   },
   // RAG over the user's own files/text (src/noxil/rag/). Free path: local hashing embeddings (offline, zero cost).
   // BYOK path: an enabled provider with capability "embed" supplies embeddings (same key system as the router).

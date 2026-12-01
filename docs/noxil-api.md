@@ -126,5 +126,13 @@ Retrieval over user-provided documents, per scope (user), fully local by default
 - Embedder mixing: vectors from different embedders are never compared. Query only searches chunks whose embedder tag matches the active one; a source indexed with a different embedder than the current query path is invisible (returns `embedder` in stats so the UI can show it).
 - `noxil.rag.addSource {title, text?, path?, origin?}` -> `{source}` (admin). Text max 2 MB. Errors: `INVALID_REQUEST` details.code `invalid_params|too_large|embed_failed`, `UNAVAILABLE` for unreadable files.
 - `noxil.rag.listSources` -> `{sources}` (read). `noxil.rag.removeSource {id}` -> `{ok}` (admin; removes chunks too).
-- `noxil.rag.query {query, limit?, sourceIds?}` -> `{hits:[{score, source:{id,title}, chunk:{id,index,text}}]}` (read). limit default 8, max 50. Vectors never leave the store. Empty result if the scope has no chunks under the active embedder.
+- `noxil.rag.query {query, limit?, sourceId?}` -> `{hits:[{score, source:{id,title}, chunk:{id,index,text}}]}` (read). limit default 8, max 50. Vectors never leave the store. Empty result if the scope has no chunks under the active embedder.
 - `noxil.rag.stats` -> `{sources, chunks, bytes, embedders:["hash"|"<provider>:<model>"]}` (read).
+
+## 10. Response cache (IMPLEMENTED: src/noxil/cache/store.ts; wired into noxil.router.complete)
+Transparent completion cache, per user scope, keyed on sha256(capability + ordered candidate provider:model list + normalized request). A provider/model config change changes the candidate list and therefore the key, so stale answers across config edits cannot collide.
+- `noxil.router.complete` gains optional param `cache` (default true). `cache:false` skips both lookup and store. Cache hits return `{content, model, providerId, usage?, cached:true, attempts:[]}` (no provider calls made).
+- Only successful non-empty text completions are stored. Oversized responses (>200 KB) are never cached.
+- TTL + LRU: NOXIL_CACHE_LIMITS env `{"maxEntries":1000,"ttlSeconds":86400,"maxResponseChars":200000}`. Expired entries are dropped lazily on read; eviction drops least-recently-used.
+- `noxil.cache.stats` -> `{entries, totalHits, bytes, ttlSeconds, maxEntries}` (read).
+- `noxil.cache.clear` -> `{ok, removed}` (admin; clears the caller scope).
