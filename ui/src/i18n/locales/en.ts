@@ -1039,6 +1039,7 @@ const startupEnglish = {
     cloudWorkers: "Cloud environments",
     workspace: "Workspace",
     connectors: "Connectors",
+    providers: "AI providers",
     chat: "Chat",
     dashboards: "Dashboards",
     custodian: "Noxil",

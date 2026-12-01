@@ -15,7 +15,8 @@ registerEnglishCatalog(registerConnectorsEnglish);
 type KeyRow = { provider: string; hint: string };
 type Detected = "ready" | "needs-setup" | "unknown";
 
-export function ConnectorsPage() {
+export function ConnectorsPage(props: { mode?: "providers" | "connectors" }) {
+  const mode = () => props.mode ?? "connectors";
   const context = useApplication();
   const gateway = projectGateway(context.gateway);
   const snapshot = () => gateway.read().snapshot;
@@ -172,8 +173,8 @@ export function ConnectorsPage() {
       <div class="cn-wrap">
         <header class="cn-head">
           <div>
-            <h1>{t("connectors.title")}</h1>
-            <p>{t("connectors.intro")}</p>
+            <h1>{mode() === "providers" ? t("connectors.providersTitle") : t("connectors.title")}</h1>
+            <p>{mode() === "providers" ? t("connectors.providersIntro") : t("connectors.connectorsIntro")}</p>
           </div>
           <button class="cn-btn" onClick={() => void load()} disabled={loading()}>
             <Icon name="refresh" />
@@ -190,9 +191,8 @@ export function ConnectorsPage() {
           <p class="cn-ok" role="status">{notice()}</p>
         </Show>
 
+        <Show when={mode() === "providers"}>
         <section class="cn-section">
-          <h2>{t("connectors.providersTitle")}</h2>
-          <p class="cn-note">{t("connectors.providersIntro")}</p>
           <div class="cn-tiles">
             <For each={AI_PROVIDERS}>
               {(p) => (
@@ -229,9 +229,10 @@ export function ConnectorsPage() {
           <p class="cn-note">{t("connectors.billing")}</p>
         </section>
 
+
+        </Show>
+        <Show when={mode() === "connectors"}>
         <section class="cn-section">
-          <h2>{t("connectors.connectorsTitle")}</h2>
-          <p class="cn-note">{t("connectors.connectorsIntro")}</p>
           <div class="cn-grid">
             <For each={CONNECTORS}>
               {(c) => {
@@ -240,7 +241,8 @@ export function ConnectorsPage() {
                   <article class="cn-card">
                     <div class="cn-card__top">
                       <span
-                        class="cn-logo cn-logo--brand"
+                        class={c.icon ? "cn-logo cn-logo--brand" : "cn-logo cn-logo--brand cn-logo--letter"}
+                        data-letter={c.label.slice(0, 1)}
                         style={{
                           "--cn-color": c.color,
                           "--cn-mask": `url("${inferControlUiPublicAssetPath(`connector-icons/${c.icon}.svg`)}")`,
@@ -285,6 +287,7 @@ export function ConnectorsPage() {
             </For>
           </div>
         </section>
+        </Show>
       </div>
     </noxil-connectors-page>
   );

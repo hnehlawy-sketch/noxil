@@ -52,6 +52,8 @@ export const CONNECTORS: readonly ConnectorEntry[] = [
     steps: ["Create an access token in your Supabase account.", "Paste the token here and save."] },
   { id: "linear", label: "Linear", what: "Issues and projects.", icon: "linear", color: "#5E6AD2", auth: "token", tokenUrl: "https://linear.app/settings/account/security",
     steps: ["Create a personal API key in Linear settings.", "Paste the key here and save."] },
-  { id: "whatsapp", label: "WhatsApp", what: "Chat with Noxil in WhatsApp.", icon: "whatsapp", color: "#25D366", auth: "oauth", experimental: true,
-    steps: ["Experimental: pairs by scanning a QR code.", "The pairing flow needs backend support and is not available yet."] },
+  { id: "vercel", label: "Vercel", what: "Deploy and manage Vercel projects.", icon: "vercel", color: "#000000", auth: "token", tokenUrl: "https://vercel.com/account/tokens",
+    steps: ["Create an access token in your Vercel account settings.", "Paste the token here and save."] },
+  { id: "higgsfield", label: "Higgsfield", what: "Generate images and video with Higgsfield.", icon: "", color: "#6D4AFF", auth: "token",
+    steps: ["Create an API key in your Higgsfield account.", "Paste the key here and save."] },
 ];
