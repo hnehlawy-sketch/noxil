@@ -263,6 +263,94 @@ export function ConnectorsPage() {
           <p class="cn-ok" role="status">{notice()}</p>
         </Show>
 
+        <Show when={openConnector()}>
+          {(() => {
+            const c = () => CONNECTORS.find((x) => x.id === openConnector())!;
+            return (
+              <section class="cn-setup-screen">
+                <button class="cn-btn cn-back" type="button" onClick={() => setOpenConnector(null)}>
+                  <span aria-hidden="true">←</span> {t("connectors.back")}
+                </button>
+                <header class="cn-setup-head">
+                  <span class={c().icon ? "cn-logo cn-logo--brand cn-logo--lg" : "cn-logo cn-logo--brand cn-logo--letter cn-logo--lg"} data-letter={c().label.slice(0, 1)} style={{ "--cn-color": c().color, "--cn-mask": `url("${inferControlUiPublicAssetPath(`connector-icons/${c().icon}.svg`)}")` }} aria-hidden="true" />
+                  <div>
+                    <h1>{c().label}</h1>
+                    <p>{t(`connectors.cat_${i18nId(c().id)}_what`)}</p>
+                  </div>
+                  <span class={`cn-chip cn-chip--${status(c()).tone}`}><i />{status(c()).label}</span>
+                </header>
+                <div class="cn-flow cn-flow--screen">
+                        <ol class="cn-steps">
+                          <For each={c().steps}>{(_step, n) => <li>{t(`connectors.cat_${i18nId(c().id)}_s${n()}`)}</li>}</For>
+                        </ol>
+                        <div class="cn-panel">
+                          <Show when={backend()[c().id]?.connection?.detail}>
+                            <p class="cn-note">{backend()[c().id]?.connection?.detail}</p>
+                          </Show>
+                          <Show when={backend()[c().id]?.notes}>
+                            <p class="cn-note">{backend()[c().id]?.notes}</p>
+                          </Show>
+                          <form
+                            class="cn-form cn-form--col"
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void verify(c());
+                            }}
+                          >
+                            <For each={extraFieldsOf(backend()[c().id])}>
+                              {(f) => (
+                                <input
+                                  class="cn-input"
+                                  aria-label={f.label}
+                                  placeholder={f.label}
+                                  value={extra()[`${c().id}:${f.key}`] ?? ""}
+                                  onInput={(e) => setExtra({ ...extra(), [`${c().id}:${f.key}`]: e.currentTarget.value })}
+                                />
+                              )}
+                            </For>
+                            <input
+                              class="cn-input"
+                              type="password"
+                              autocomplete="off"
+                              placeholder={keyFor(keyId(c(), backend()[c().id])) ? t("connectors.replaceKey") : t("connectors.pasteKey", { name: c().label })}
+                              aria-label={t("connectors.pasteKey", { name: c().label })}
+                              value={secret()}
+                              onInput={(e) => setSecret(e.currentTarget.value)}
+                            />
+                            <div class="cn-actions">
+                              <button
+                                class="cn-btn cn-btn--primary"
+                                type="submit"
+                                disabled={(!secret() && !keyFor(keyId(c(), backend()[c().id]))) || busy() === `verify:${c().id}`}
+                              >
+                                {busy() === `verify:${c().id}` ? t("connectors.verifying") : t("connectors.verify")}
+                              </button>
+                              <Show when={backend()[c().id]?.connection}>
+                                <button class="cn-btn" type="button" onClick={() => void retest(c())}>{t("connectors.retest")}</button>
+                                <button class="cn-btn cn-btn--danger" type="button" onClick={() => void disconnect(c())}>{t("connectors.disconnect")}</button>
+                              </Show>
+                              <span class="cn-result">{msg()[c().id] ?? ""}</span>
+                            </div>
+                          </form>
+                          <Show when={c().id === "telegram" && tg()}>
+                            <div class="cn-actions">
+                              <label class="cn-switch">
+                                <input type="checkbox" role="switch" checked={Boolean(tg()?.enabled)} disabled={busy() === "channel:telegram" || (!tg()?.enabled && !tg()?.keySaved)} onChange={() => void toggleTelegram()} />
+                                <span>{tg()?.enabled ? t("connectors.botOn") : t("connectors.botOff")}</span>
+                              </label>
+                              <span class="cn-result">{tgNote() || (!tg()?.keySaved ? t("connectors.botNeedsKey") : "")}</span>
+                            </div>
+                          </Show>
+                          <Show when={c().tokenUrl}>
+                            <a class="cn-link" href={c().tokenUrl} target="_blank" rel="noopener noreferrer">{t("connectors.getKey", { name: c().label })}</a>
+                          </Show>
+                        </div>
+                </div>
+              </section>
+            );
+          })()}
+        </Show>
+        <Show when={!openConnector()}>
         <div class="cn-only">
         <section class="cn-section">
           <div class="cn-grid">
@@ -295,80 +383,10 @@ export function ConnectorsPage() {
                     <p class="cn-setup">{t(`connectors.cat_${i18nId(c.id)}_what`)}</p>
                     <button
                       class={{ "cn-btn": true, "cn-btn--primary": s().tone !== "ok" }}
-                      aria-expanded={openConnector() === c.id}
-                      onClick={() => toggleConnector(c)}
+                                            onClick={() => toggleConnector(c)}
                     >
                       {s().tone === "ok" ? t("connectors.manage") : t("connectors.connect")}
                     </button>
-                    <Show when={openConnector() === c.id}>
-                      <div class="cn-flow">
-                        <ol class="cn-steps">
-                          <For each={c.steps}>{(_step, n) => <li>{t(`connectors.cat_${i18nId(c.id)}_s${n()}`)}</li>}</For>
-                        </ol>
-                        <div class="cn-panel">
-                          <Show when={backend()[c.id]?.connection?.detail}>
-                            <p class="cn-note">{backend()[c.id]?.connection?.detail}</p>
-                          </Show>
-                          <Show when={backend()[c.id]?.notes}>
-                            <p class="cn-note">{backend()[c.id]?.notes}</p>
-                          </Show>
-                          <form
-                            class="cn-form cn-form--col"
-                            onSubmit={(e) => {
-                              e.preventDefault();
-                              void verify(c);
-                            }}
-                          >
-                            <For each={extraFieldsOf(backend()[c.id])}>
-                              {(f) => (
-                                <input
-                                  class="cn-input"
-                                  aria-label={f.label}
-                                  placeholder={f.label}
-                                  value={extra()[`${c.id}:${f.key}`] ?? ""}
-                                  onInput={(e) => setExtra({ ...extra(), [`${c.id}:${f.key}`]: e.currentTarget.value })}
-                                />
-                              )}
-                            </For>
-                            <input
-                              class="cn-input"
-                              type="password"
-                              autocomplete="off"
-                              placeholder={keyFor(keyId(c, backend()[c.id])) ? t("connectors.replaceKey") : t("connectors.pasteKey", { name: c.label })}
-                              aria-label={t("connectors.pasteKey", { name: c.label })}
-                              value={secret()}
-                              onInput={(e) => setSecret(e.currentTarget.value)}
-                            />
-                            <div class="cn-actions">
-                              <button
-                                class="cn-btn cn-btn--primary"
-                                type="submit"
-                                disabled={(!secret() && !keyFor(keyId(c, backend()[c.id]))) || busy() === `verify:${c.id}`}
-                              >
-                                {busy() === `verify:${c.id}` ? t("connectors.verifying") : t("connectors.verify")}
-                              </button>
-                              <Show when={backend()[c.id]?.connection}>
-                                <button class="cn-btn" type="button" onClick={() => void retest(c)}>{t("connectors.retest")}</button>
-                                <button class="cn-btn cn-btn--danger" type="button" onClick={() => void disconnect(c)}>{t("connectors.disconnect")}</button>
-                              </Show>
-                              <span class="cn-result">{msg()[c.id] ?? ""}</span>
-                            </div>
-                          </form>
-                          <Show when={c.id === "telegram" && tg()}>
-                            <div class="cn-actions">
-                              <label class="cn-switch">
-                                <input type="checkbox" role="switch" checked={Boolean(tg()?.enabled)} disabled={busy() === "channel:telegram" || (!tg()?.enabled && !tg()?.keySaved)} onChange={() => void toggleTelegram()} />
-                                <span>{tg()?.enabled ? t("connectors.botOn") : t("connectors.botOff")}</span>
-                              </label>
-                              <span class="cn-result">{tgNote() || (!tg()?.keySaved ? t("connectors.botNeedsKey") : "")}</span>
-                            </div>
-                          </Show>
-                          <Show when={c.tokenUrl}>
-                            <a class="cn-link" href={c.tokenUrl} target="_blank" rel="noopener noreferrer">{t("connectors.getKey", { name: c.label })}</a>
-                          </Show>
-                        </div>
-                      </div>
-                    </Show>
                   </article>
                 );
               }}
@@ -376,6 +394,7 @@ export function ConnectorsPage() {
           </div>
         </section>
         </div>
+        </Show>
       </div>
     </noxil-connectors-page>
   );
