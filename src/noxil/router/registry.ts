@@ -8,7 +8,7 @@ import path from "node:path";
  * (src/noxil/keys/keystore.ts), same ids as noxil.keys.*.
  */
 
-export const NOXIL_CAPABILITIES = ["text", "image", "video", "audio"] as const;
+export const NOXIL_CAPABILITIES = ["text", "image", "video", "audio", "embed"] as const;
 export type NoxilCapability = (typeof NOXIL_CAPABILITIES)[number];
 
 export const NOXIL_PROVIDER_DRIVERS = [

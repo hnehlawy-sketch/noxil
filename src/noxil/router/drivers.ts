@@ -210,3 +210,44 @@ export async function detectLocalProviders(timeoutMs = 800): Promise<Array<{ dri
 export function capabilityOf(request: { capability?: NoxilCapability }): NoxilCapability {
   return request.capability ?? "text";
 }
+
+/** Embeddings: openai-compatible /v1/embeddings, ollama /api/embed. */
+export async function embedTexts(
+  provider: NoxilProviderRecord,
+  apiKey: string | null,
+  model: string,
+  texts: readonly string[],
+  timeoutMs = 60_000,
+): Promise<number[][]> {
+  if (texts.length === 0) return [];
+  if (provider.driver === "ollama") {
+    const json = await postJson(`${provider.baseUrl}/api/embed`, { model, input: [...texts] }, {}, timeoutMs) as { embeddings?: number[][] };
+    if (!Array.isArray(json.embeddings) || json.embeddings.length !== texts.length) throw new NoxilDriverError("bad_response", "ollama: bad embeddings response");
+    return json.embeddings;
+  }
+  if (provider.driver === "anthropic") throw new NoxilDriverError("not_implemented", "anthropic has no embeddings endpoint");
+  if (provider.driver === "gemini") {
+    if (!apiKey) throw new NoxilDriverError("auth", "gemini: API key required");
+    const out: number[][] = [];
+    for (const t of texts) {
+      const json = await postJson(
+        `${provider.baseUrl ?? "https://generativelanguage.googleapis.com"}/v1beta/models/${encodeURIComponent(model)}:embedContent?key=${encodeURIComponent(apiKey)}`,
+        { content: { parts: [{ text: t }] } },
+        {},
+        timeoutMs,
+      ) as { embedding?: { values?: number[] } };
+      if (!Array.isArray(json.embedding?.values)) throw new NoxilDriverError("bad_response", "gemini: bad embedding response");
+      out.push(json.embedding.values);
+    }
+    return out;
+  }
+  const json = await postJson(
+    `${provider.baseUrl}/v1/embeddings`,
+    { model, input: [...texts] },
+    authHeaders(provider, apiKey),
+    timeoutMs,
+  ) as { data?: Array<{ embedding?: number[] }> };
+  const data = json.data ?? [];
+  if (data.length !== texts.length || data.some((d) => !Array.isArray(d.embedding))) throw new NoxilDriverError("bad_response", "bad embeddings response");
+  return data.map((d) => d.embedding!);
+}
