@@ -32,6 +32,7 @@ const enRouteSubtitles = {
     connectors: "Link the services your agent works with.",
     metering: "Requests, tokens and approximate cost per provider.",
     modelStore: "Curated local models, ranked by fit for your hardware.",
+    engine: "Run a model on this device and tune the engine.",
     providers: "Choose AI providers, save keys and pick models.",
     chat: "Gateway chat for quick interventions.",
     dashboards: "Tasks with saved dashboards.",

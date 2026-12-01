@@ -51,6 +51,7 @@ const APP_ROUTE_DEFINITIONS = {
   connectors: { path: "/connectors" },
   metering: { path: "/metering" },
   "model-store": { path: "/models" },
+  engine: { path: "/engine" },
   providers: { path: "/providers" },
   dashboard: { path: "/dashboard" },
   dashboards: { path: "/dashboards" },

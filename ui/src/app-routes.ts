@@ -77,6 +77,7 @@ import { page as workspacePage } from "./pages/workspace/route.tsx";
 import { page as connectorsPage } from "./pages/connectors/route.tsx";
 import { page as meteringPage } from "./pages/metering/route.tsx";
 import { page as modelStorePage } from "./pages/model-store/route.tsx";
+import { page as enginePage } from "./pages/engine/route.tsx";
 import { page as providersPage } from "./pages/connectors/providers-route.tsx";
 import { page as usagePage } from "./pages/usage/route.tsx";
 import { resolveWorkboardRouteLocation } from "./pages/workboard/route-location.ts";
@@ -106,6 +107,7 @@ const APP_ROUTE_TREE = [
   workspacePage,
   connectorsPage,
   providersPage,
+  enginePage,
   modelStorePage,
   meteringPage,
   activityPage,
