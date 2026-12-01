@@ -79,6 +79,9 @@ import { registerPermissionPickerEnglish } from "../../ui/src/i18n/locales/en-pe
 import { registerPersonalInstructionsEnglish } from "../../ui/src/i18n/locales/en-personal-instructions.ts";
 import { registerPluginConsentEnglish } from "../../ui/src/i18n/locales/en-plugin-consent.ts";
 import { registerPluginManagementEnglish } from "../../ui/src/i18n/locales/en-plugin-management.ts";
+import { registerMeteringEnglish } from "../../ui/src/i18n/locales/en-metering.ts";
+import { registerModelStoreEnglish } from "../../ui/src/i18n/locales/en-model-store.ts";
+import { registerEngineEnglish } from "../../ui/src/i18n/locales/en-engine.ts";
 import { registerPortalsEnglish } from "../../ui/src/i18n/locales/en-portals.ts";
 import { registerConnectorsEnglish } from "../../ui/src/i18n/locales/en-connectors.ts";
 import { registerWorkspaceEnglish } from "../../ui/src/i18n/locales/en-workspace.ts";
@@ -231,6 +234,9 @@ const sourceFiles = [
   "en-plugin-consent.ts",
   "en-plugin-management.ts",
   "en-portals.ts",
+  "en-engine.ts",
+  "en-model-store.ts",
+  "en-metering.ts",
   "en-connectors.ts",
   "en-workspace.ts",
   "en-profile.ts",
@@ -792,6 +798,9 @@ export function loadControlUiSourceCatalog(): TranslationMap {
     registerPluginConsentEnglish.catalog,
     registerPluginManagementEnglish.catalog,
     registerPortalsEnglish.catalog,
+    registerEngineEnglish.catalog,
+    registerModelStoreEnglish.catalog,
+    registerMeteringEnglish.catalog,
     registerConnectorsEnglish.catalog,
     registerWorkspaceEnglish.catalog,
     registerProfileEnglish.catalog,
