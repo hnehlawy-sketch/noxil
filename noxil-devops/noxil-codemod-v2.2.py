@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""v2 (devops): keeps external @openclaw/* npm packages. Deterministic OpenClaw -> Noxil string/path codemod. Strings and file names only, no design.
+Usage: python3 noxil-codemod.py /path/to/repo [--dry-run]
+Idempotent: running twice changes nothing the second time.
+"""
+import os, subprocess, sys, re
+repo = os.path.abspath(sys.argv[1]); dry = '--dry-run' in sys.argv
+KEEP = {'LICENSE', 'THIRD_PARTY_NOTICES.md', 'NOTICE'}          # attribution kept verbatim (MIT)
+KEEP_PREFIX = ('CHANGELOG',)                                      # upstream history stays as is
+PRE = [  # specific first
+ ('github.com/openclaw/openclaw', 'github.com/hnehlawy-sketch/noxil'),
+ ('github.com/openclaw/', 'github.com/hnehlawy-sketch/'),
+ ('clawdbot', 'noxil'), ('Clawdbot', 'Noxil'), ('CLAWDBOT', 'NOXIL'),
+ ('moltbot', 'noxil'), ('Moltbot', 'Noxil'), ('MOLTBOT', 'NOXIL'),
+ ('ClawHub', 'NoxHub'), ('clawhub', 'noxhub'), ('CLAWHUB', 'NOXHUB'),
+ ('OpenClaw', 'Noxil'), ('Openclaw', 'Noxil'), ('openClaw', 'noxil'), ('clawHub', 'noxHub'), ('openclaw', 'noxil'), ('OPENCLAW', 'NOXIL'),
+ ('Noxil Foundation', 'Noxil'), ('noxil.bot', 'noxil.invalid'), ('my-noxil.fly.dev', 'my-noxil.example'), ('noxil.org', 'noxil.invalid'), ('noxil.ai', 'noxil.invalid'), ('noxhub.ai', 'noxhub.invalid'),
+ ('\U0001F99E', '\U0001F319'),   # lobster emoji -> crescent moon (placeholder, identity is frontend's call)
+]
+import json
+# v2: external npm packages under the upstream scopes keep their real names. Only workspace-local
+# packages (every package.json name found in this repo) are renamed.
+_files0 = subprocess.check_output(['git', '-C', repo, 'ls-files', '-z']).decode('utf-8', 'surrogateescape').split('\0')
+WS = set()
+for _f in _files0:
+    if _f.endswith('package.json'):
+        try: _n = json.load(open(os.path.join(repo, _f))).get('name', '')
+        except Exception: continue
+        _m = re.match(r'@(?:openclaw|noxil)/(.+)$', _n or '')
+        if _m: WS.add(_m.group(1))
+SCOPED = re.compile(r'@(openclaw|clawdbot|moltbot)(/|__)([A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)')
+URLHOST = re.compile(r'(https?://(?:[A-Za-z0-9-]+\.)*(?:noxil|noxhub))\.(?:bot|dev|ai|org|com|app|io|net|sh|xyz|cloud|chat|co)\b')
+def conv(s):
+    prot = []
+    def hold(m):
+        if m.group(1) == 'openclaw' and (m.group(3) in WS or m.group(3).split('.')[0] in WS):
+            return m.group(0)
+        prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
+    s = SCOPED.sub(hold, s)
+    for a, b in PRE: s = s.replace(a, b)
+    # v2.1: any URL host that ends in noxil/noxhub plus a real TLD becomes .invalid (we own none of them).
+    s = URLHOST.sub(lambda m: m.group(1) + '.invalid', s)
+    for i, t in enumerate(prot): s = s.replace('\x00%d\x00' % i, t)
+    return s
+def kept(path):
+    b = os.path.basename(path)
+    return b in KEEP or b.startswith(KEEP_PREFIX)
+files = subprocess.check_output(['git', '-C', repo, 'ls-files', '-z']).decode('utf-8', 'surrogateescape').split('\0')
+files = [f for f in files if f]
+changed = 0
+for f in files:
+    p = os.path.join(repo, f)
+    if kept(f) or not os.path.isfile(p) or os.path.islink(p): continue
+    try: raw = open(p, 'rb').read()
+    except OSError: continue
+    if b'\0' in raw[:8192]: continue
+    try: s = raw.decode('utf-8')
+    except UnicodeDecodeError: continue
+    n = conv(s)
+    if n != s:
+        changed += 1
+        if not dry: open(p, 'wb').write(n.encode('utf-8'))
+print('content files changed:', changed)
+# rename paths (deepest first)
+moves = 0
+files = subprocess.check_output(['git', '-C', repo, 'ls-files', '-z']).decode('utf-8', 'surrogateescape').split('\0')
+for f in sorted((x for x in files if x), key=lambda x: -x.count('/')):
+    if not os.path.lexists(os.path.join(repo, f)): continue
+    nf = '/'.join(conv(seg) for seg in f.split('/'))
+    if nf != f:
+        moves += 1
+        if not dry:
+            os.makedirs(os.path.dirname(os.path.join(repo, nf)) or repo, exist_ok=True)
+            os.rename(os.path.join(repo, f), os.path.join(repo, nf))
+if not dry: subprocess.check_call(['git','-C',repo,'add','-A'])
+print('paths renamed:', moves)
