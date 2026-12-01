@@ -155,7 +155,7 @@ Noxil is a pure runner: provider costs are always on the customer's own key/acco
 - Estimates come from a shipped price table (USD per 1M tokens, longest model-prefix match, source-dated 2026-12-02 — list prices drift, treat as approximate). Users correct any entry via `noxil.usage.setPrice`; overrides beat defaults.
 - `noxil.usage.counters` -> `{counters, totals:{requests,inputTokens,outputTokens,costUsd|null,providers}}` (read).
 - `noxil.usage.estimate {providerId, model, inputTokens, outputTokens}` -> `{costUsd, priced:true, price?}` or `{costUsd:null, priced:false}`; local providers -> `{costUsd:0, priced:true, free:true}` (read). Pre-flight check for the UI.
-- `noxil.usage.prices` -> `{tableDate, defaults, overrides}` (read). `noxil.usage.setPrice {providerId, modelPrefix, inputPer1M, outputPer1M}` -> `{ok}` (admin). `noxil.usage.reset` -> `{ok, removed}` (admin; clears counters, keeps price overrides).
+- `noxil.usage.prices` -> `{tableDate: "2026-12-02", defaults: ModelPrice[], overrides: ModelPrice[]}` where `ModelPrice = {providerId, modelPrefix, inputPer1M, outputPer1M, note?}` (USD per 1M tokens) (read). The price form prefills from `defaults`; entries the user set appear in `overrides` and win over defaults with the same providerId+modelPrefix. `noxil.usage.setPrice {providerId, modelPrefix, inputPer1M, outputPer1M}` -> `{ok}` (admin). `noxil.usage.reset` -> `{ok, removed}` (admin; clears counters, keeps price overrides).
 
 ## API stability
 This document is the public contract for first-party and third-party clients, including the future Noxil mobile app (46639340). Breaking changes to any method listed here are a real cost: they are called out explicitly in commit messages and this file keeps prior shapes until clients migrate.
