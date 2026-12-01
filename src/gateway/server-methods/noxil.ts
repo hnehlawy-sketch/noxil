@@ -27,6 +27,9 @@ import { getNoxilRagStore, freeEmbedFn, freeQueryEmbed } from "../../noxil/rag/s
 import { NoxilRagError, type NoxilRagEmbedFn } from "../../noxil/rag/store.js";
 import { cacheKey } from "../../noxil/cache/store.js";
 import { getNoxilCacheStore } from "../../noxil/cache/service.js";
+import { getNoxilEvalStore } from "../../noxil/evals/service.js";
+import { runSuite } from "../../noxil/evals/runner.js";
+import { NoxilEvalError } from "../../noxil/evals/store.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -361,6 +364,50 @@ export const noxilHandlers: GatewayRequestHandlers = {
     const removed = getNoxilCacheStore().clear(memoryScopeForClient(client));
     respond(true, { ok: true, removed });
   },
+  // Evals (src/noxil/evals/): user-defined suites run through the live router. Runs cost real provider calls.
+  "noxil.evals.addSuite": async ({ params, respond, client }) => {
+    try {
+      const suite = getNoxilEvalStore().addSuite(memoryScopeForClient(client), params ?? {});
+      respond(true, { suite });
+    } catch (e) { evalFail(respond, e); }
+  },
+  "noxil.evals.listSuites": async ({ respond, client }) => {
+    respond(true, { suites: getNoxilEvalStore().listSuites(memoryScopeForClient(client)) });
+  },
+  "noxil.evals.removeSuite": async ({ params, respond, client }) => {
+    const id = str(params, "suiteId") || str(params, "name");
+    if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "suiteId required"));
+    respond(true, { ok: getNoxilEvalStore().removeSuite(memoryScopeForClient(client), id) });
+  },
+  "noxil.evals.run": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const store = getNoxilEvalStore();
+    const scope = memoryScopeForClient(client);
+    const id = typeof p.suiteId === "string" ? p.suiteId : (typeof p.name === "string" ? p.name : "");
+    const suite = id ? store.getSuite(scope, id) : null;
+    if (!suite) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "suite not found", { details: { code: "not_found" } }));
+    const run = await runSuite(
+      (req) => completeWithFallback(routerDeps(), req),
+      suite,
+      {
+        ...(typeof p.provider === "string" ? { provider: p.provider } : {}),
+        ...(typeof p.maxCostTier === "number" ? { maxCostTier: p.maxCostTier } : {}),
+      },
+    );
+    store.recordRun(scope, run);
+    respond(true, { run });
+  },
+  "noxil.evals.listRuns": async ({ params, respond, client }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    respond(true, { runs: getNoxilEvalStore().listRuns(memoryScopeForClient(client), typeof p.suiteId === "string" ? p.suiteId : undefined) });
+  },
+  "noxil.evals.getRun": async ({ params, respond, client }) => {
+    const runId = str(params, "runId");
+    if (!runId) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "runId required"));
+    const run = getNoxilEvalStore().getRun(memoryScopeForClient(client), runId);
+    if (!run) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "run not found", { details: { code: "not_found" } }));
+    respond(true, { run });
+  },
   // RAG over the user's own files/text (src/noxil/rag/). Free path: local hashing embeddings (offline, zero cost).
   // BYOK path: an enabled provider with capability "embed" supplies embeddings (same key system as the router).
   "noxil.rag.addSource": async ({ params, respond, client }) => {
@@ -464,6 +511,14 @@ function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e:
     return respond(false, undefined, errorShape(code, `router: ${e.message}`, { details: { code: e.code, ...(e.attempts ? { attempts: e.attempts } : {}) } }));
   }
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "router: failed"));
+}
+
+function evalFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilEvalError) {
+    const code = e.code === "too_large" ? ErrorCodes.UNAVAILABLE : ErrorCodes.INVALID_REQUEST;
+    return respond(false, undefined, errorShape(code, `evals: ${e.message}`, { details: { code: e.code } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "evals: failed"));
 }
 
 async function resolveProviderKey(keyProvider: string): Promise<string | null> {

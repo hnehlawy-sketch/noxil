@@ -136,3 +136,13 @@ Transparent completion cache, per user scope, keyed on sha256(capability + order
 - TTL + LRU: NOXIL_CACHE_LIMITS env `{"maxEntries":1000,"ttlSeconds":86400,"maxResponseChars":200000}`. Expired entries are dropped lazily on read; eviction drops least-recently-used.
 - `noxil.cache.stats` -> `{entries, totalHits, bytes, ttlSeconds, maxEntries}` (read).
 - `noxil.cache.clear` -> `{ok, removed}` (admin; clears the caller scope).
+
+## 11. Evals (IMPLEMENTED: src/noxil/evals/store.ts, runner.ts; handlers in src/gateway/server-methods/noxil.ts)
+User-defined regression suites run through the live router. Every case is a real provider call (costs the user's keys/quota); the UI should say so on the Run button.
+- Suite: `{id, name, cases:[{id, name, input, expect:{contains?, notContains?, regex?}}]}`. `contains`/`notContains` are substring lists, `regex` is a JS regex source tested against the completion. A case with no expect block only checks that a completion arrives.
+- Same suite name replaces in place (like RAG sources). Limits: NOXIL_EVAL_LIMITS `{"maxSuites":50,"maxCases":100,"maxRunsKept":20,"maxInputChars":20000}`.
+- `noxil.evals.addSuite {name, cases}` -> `{suite}` (admin). Validation errors: `INVALID_REQUEST` details.code `invalid_params|too_large`.
+- `noxil.evals.listSuites` -> `{suites}` (read). `noxil.evals.removeSuite {suiteId|name}` -> `{ok}` (admin; also drops its run history).
+- `noxil.evals.run {suiteId|name, provider?, maxCostTier?}` -> `{run}` (admin). Runs the suite through `noxil.router.complete`'s routing (respects optional provider/cost pin; bypasses the response cache). A provider failure fails that case with `error` recorded and the run continues.
+- Run: `{id, suiteId, suiteName, providerId?, model?, passed, failed, total, passRate, results:[{caseId, name, pass, failures[], latencyMs, content (2000-char snip), error?}], startedAt, finishedAt}`. History kept per scope, newest first, capped at maxRunsKept.
+- `noxil.evals.listRuns {suiteId?}` -> `{runs}` (metadata only, no results arrays) (read). `noxil.evals.getRun {runId}` -> `{run}` (full results) (read).
