@@ -1,0 +1,27 @@
+{
+  "name": "@noxil/policy",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil policy doctor checks for workspace conformance",
+  "type": "module",
+  "dependencies": {
+    "json5": "2.2.3"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

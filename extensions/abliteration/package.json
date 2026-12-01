@@ -1,0 +1,35 @@
+{
+  "name": "@noxil/abliteration-provider",
+  "version": "2026.11.12",
+  "description": "Noxil Abliteration provider plugin.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/abliteration-provider",
+      "npmSpec": "@noxil/abliteration-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.10.6"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@noxil/xai-plugin",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil xAI plugin",
+  "type": "module",
+  "dependencies": {
+    "typebox": "1.4.3",
+    "ws": "8.22.0"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

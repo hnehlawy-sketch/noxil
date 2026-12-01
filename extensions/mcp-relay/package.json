@@ -1,0 +1,23 @@
+{
+  "name": "@noxil/mcp-relay",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil outbound MCP relay plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "controlUi": "./src/control-ui.ts",
+    "assetScripts": {
+      "build": "cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/mcp-relay",
+      "copy": "cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/mcp-relay --copy",
+      "buildOutputs": [
+        "dist/noxil.plugin.json"
+      ]
+    }
+  }
+}

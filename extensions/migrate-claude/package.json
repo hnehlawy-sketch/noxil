@@ -1,0 +1,27 @@
+{
+  "name": "@noxil/migrate-claude",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Claude to Noxil migration provider",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "dependencies": {
+    "@noxil/fs-safe": "0.28.2"
+  }
+}

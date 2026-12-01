@@ -1,0 +1,614 @@
+name: Noxil
+options:
+  preGenCommand: bash ../../scripts/ios-generate-test-tls-identity.sh && node ../../scripts/prepare-apple-mermaid.mjs
+  bundleIdPrefix: ai.noxilfoundation
+  deploymentTarget:
+    iOS: "26.2"
+  xcodeVersion: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+
+packages:
+  ESPProvision:
+    path: ThirdParty/ESPProvision
+  NoxilKit:
+    path: ../shared/NoxilKit
+  Swabble:
+    path: ../swabble
+  WebRTC:
+    url: https://github.com/stasel/WebRTC.git
+    exactVersion: 154.0.0
+  Sodium:
+    url: https://github.com/jedisct1/swift-sodium.git
+    revision: cfd195c76882aa9b997560ca7cb95d72fbf5db00
+
+schemes:
+  Noxil:
+    shared: true
+    build:
+      targets:
+        Noxil: all
+    test:
+      targets:
+        - NoxilTests
+        - NoxilLogicTests
+  NoxilLogicTests:
+    shared: true
+    build:
+      targets:
+        NoxilLogicTests: all
+    test:
+      targets:
+        - NoxilLogicTests
+  NoxilUITests:
+    shared: true
+    build:
+      targets:
+        NoxilUITests: all
+    test:
+      targets:
+        - NoxilUITests
+  NoxilWatchApp:
+    shared: true
+    build:
+      targets:
+        NoxilWatchApp: all
+    test:
+      targets:
+        - NoxilWatchTests
+
+targets:
+  Noxil:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    sources:
+      - path: Sources
+      - path: Resources/Licenses
+        type: folder
+        buildPhase: resources
+      - path: Sources/Fonts
+        buildPhase: resources
+      - path: Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - package: ESPProvision
+      - target: NoxilShareExtension
+        embed: true
+      - target: NoxilActivityWidget
+        embed: true
+      # A companion watch application belongs in the standard Watch bundle location.
+      # PlugIns is for extension products and breaks paired watch installation.
+      - target: NoxilWatchApp
+      - package: NoxilKit
+      - package: NoxilKit
+        product: NoxilChatUI
+      - package: NoxilKit
+        product: NoxilProtocol
+      - package: Swabble
+        product: SwabbleKit
+      - package: WebRTC
+      - package: Sodium
+      - sdk: AppIntents.framework
+      - sdk: HealthKit.framework
+    preBuildScripts:
+      - name: SwiftFormat (lint)
+        basedOnDependencyAnalysis: false
+        inputFileLists:
+          - $(SRCROOT)/SwiftSources.input.xcfilelist
+        script: |
+          set -euo pipefail
+          export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+          "$SRCROOT/../../scripts/check-swift-tools.sh" swiftformat
+          swiftformat --lint --config "$SRCROOT/../../config/swiftformat" \
+            --unexclude "$SRCROOT/Sources,$SRCROOT/ShareExtension,$SRCROOT/ActivityWidget,$SRCROOT/WatchApp,$SRCROOT/../shared/NoxilKit/Sources/NoxilChatUI,$SRCROOT/../shared/NoxilKit/Sources/NoxilKit,$SRCROOT/../shared/NoxilKit/Sources/NoxilNativeState,$SRCROOT/../shared/NoxilKit/Sources/NoxilProtocol,$SRCROOT/../swabble/Sources/SwabbleKit" \
+            --filelist "$SRCROOT/SwiftSources.input.xcfilelist"
+      - name: SwiftLint
+        basedOnDependencyAnalysis: false
+        inputFileLists:
+          - $(SRCROOT)/SwiftSources.input.xcfilelist
+        script: |
+          set -euo pipefail
+          export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+          "$SRCROOT/../../scripts/check-swift-tools.sh" swiftlint
+          node "$SRCROOT/../../scripts/run-swiftlint.mts" --strict --config "$SRCROOT/.swiftlint.yml" --use-script-input-file-lists
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_ENTITLEMENTS: "$(NOXIL_CODE_SIGN_ENTITLEMENTS)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        NOXIL_ACTIVE_APP_GROUP_ID: "$(NOXIL_APP_GROUP_ID)"
+        NOXIL_URL_SCHEME: noxil
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_APP_BUNDLE_ID)"
+        PROVISIONING_PROFILE_SPECIFIER: "$(NOXIL_APP_PROFILE)"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        SUPPORTS_LIVE_ACTIVITIES: YES
+        ENABLE_APPINTENTS_METADATA: YES
+        ENABLE_APP_INTENTS_METADATA_GENERATION: YES
+      configs:
+        Debug:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDebug
+          CODE_SIGN_STYLE: Automatic
+          NOXIL_ACTIVE_APP_GROUP_ID: "$(NOXIL_DEBUG_APP_GROUP_ID)"
+          NOXIL_CODE_SIGN_ENTITLEMENTS: Sources/Noxil.entitlements
+          NOXIL_APNS_ENTITLEMENT_ENVIRONMENT: development
+          NOXIL_URL_SCHEME: noxil-debug
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_APP_BUNDLE_ID)"
+          PROVISIONING_PROFILE_SPECIFIER: ""
+          NOXIL_PUSH_MODE: localSandbox
+          NOXIL_PUSH_RELAY_BASE_URL: ""
+        Release:
+          NOXIL_CODE_SIGN_ENTITLEMENTS: Sources/Noxil.entitlements
+          NOXIL_APNS_ENTITLEMENT_ENVIRONMENT: production
+          NOXIL_PUSH_MODE: localProduction
+          NOXIL_PUSH_RELAY_BASE_URL: ""
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Noxil
+        CFBundleIconName: "$(ASSETCATALOG_COMPILER_APPICON_NAME)"
+        CFBundleURLTypes:
+          - CFBundleURLName: ai.noxilfoundation.app
+            CFBundleURLSchemes:
+              - "$(NOXIL_URL_SCHEME)"
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        NoxilCanonicalVersion: "$(NOXIL_IOS_VERSION)"
+        NoxilGitCommit: "$(NOXIL_GIT_COMMIT)"
+        NoxilBuildTimestamp: "$(NOXIL_BUILD_TIMESTAMP)"
+        NoxilAppGroupIdentifier: "$(NOXIL_ACTIVE_APP_GROUP_ID)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes:
+          - audio
+          - fetch
+          - location
+          - remote-notification
+        BGTaskSchedulerPermittedIdentifiers:
+          - "$(PRODUCT_BUNDLE_IDENTIFIER).bgrefresh"
+        NSLocalNetworkUsageDescription: Noxil discovers and connects to your Noxil gateway on the local network.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+          NSAllowsLocalNetworking: true
+        NSBonjourServices:
+          - _noxil-gw._tcp
+        NSBluetoothAlwaysUsageDescription: Noxil uses Bluetooth to securely set up a nearby ESP device when you choose device setup.
+        NSCameraUsageDescription: Noxil uses the camera when you scan a Gateway or device setup QR code or ask your paired Gateway or assistant to capture a photo or short video from this iPhone, for example to connect to your Gateway or show your assistant a document, device screen, or workspace.
+        NSCalendarsUsageDescription: Noxil uses your calendars to show events and scheduling context when you enable calendar access.
+        NSCalendarsFullAccessUsageDescription: Noxil uses your calendars to show events and scheduling context when you enable calendar access.
+        NSCalendarsWriteOnlyAccessUsageDescription: Noxil uses your calendars to add events when you enable calendar access.
+        NSContactsUsageDescription: Noxil uses your contacts so you can search and reference people while using the assistant.
+        NSLocationWhenInUseUsageDescription: Noxil uses your location when you allow location sharing.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Noxil can share your location in the background when you enable Always.
+        NSMicrophoneUsageDescription: Noxil uses the microphone for realtime chat, voice wake, push-to-talk, and voice notes.
+        NSMotionUsageDescription: Noxil may use motion data to support device-aware interactions and automations.
+        NSHealthShareUsageDescription: Noxil reads your steps, sleep, resting heart rate, and workouts from the Apple Health app to create summaries you request and send them through your Gateway to your configured AI provider.
+        NSHealthUpdateUsageDescription: Noxil does not write to the Apple Health app. It uses read-only data to create summaries you request and send them through your Gateway to your configured AI provider.
+        NSPhotoLibraryUsageDescription: Noxil lets your assistant read photos you allow and lets you choose photos to share.
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        NSRemindersFullAccessUsageDescription: Noxil uses your reminders to list, add, and complete tasks when you enable reminders access.
+        NSSpeechRecognitionUsageDescription: Noxil uses on-device speech recognition for talk mode and voice wake.
+        NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
+        UIAppFonts:
+          - RedHatDisplay[wght].ttf
+          - Inter[opsz,wght].ttf
+          - Inter-Italic[opsz,wght].ttf
+          - JetBrainsMono-Regular.ttf
+          - JetBrainsMono-Medium.ttf
+          - JetBrainsMono-SemiBold.ttf
+        NoxilPushMode: "$(NOXIL_PUSH_MODE)"
+        NoxilPushRelayBaseURL: "$(NOXIL_PUSH_RELAY_BASE_URL)"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+  NoxilShareExtension:
+    type: app-extension
+    platform: iOS
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    sources:
+      - path: ShareExtension
+      - path: Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - package: NoxilKit
+      - package: NoxilKit
+        product: NoxilProtocol
+      - sdk: AppIntents.framework
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/NoxilShareExtension.entitlements
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        ENABLE_APPINTENTS_METADATA: NO
+        ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+        NOXIL_ACTIVE_APP_GROUP_ID: "$(NOXIL_APP_GROUP_ID)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_SHARE_BUNDLE_ID)"
+        PROVISIONING_PROFILE_SPECIFIER: "$(NOXIL_SHARE_PROFILE)"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          NOXIL_ACTIVE_APP_GROUP_ID: "$(NOXIL_DEBUG_APP_GROUP_ID)"
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_SHARE_BUNDLE_ID)"
+          PROVISIONING_PROFILE_SPECIFIER: ""
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Noxil Share
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        NoxilAppGroupIdentifier: "$(NOXIL_ACTIVE_APP_GROUP_ID)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).ShareViewController"
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              # Match ShareViewController.maxImageAttachments; videos are not sent yet.
+              NSExtensionActivationSupportsImageWithMaxCount: 3
+
+  NoxilActivityWidget:
+    type: app-extension
+    platform: iOS
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    sources:
+      - path: ActivityWidget
+      - path: Sources/LiveActivity/NoxilActivityAttributes.swift
+      # Shared continuous avatar waveform; dependency-free for widget isolation.
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/TalkWaveformView.swift
+        group: Shared
+      - path: Sources/Fonts
+        buildPhase: resources
+      - path: Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: ActivityKit.framework
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_ACTIVITY_WIDGET_BUNDLE_ID)"
+        PROVISIONING_PROFILE_SPECIFIER: "$(NOXIL_ACTIVITY_WIDGET_PROFILE)"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        SUPPORTS_LIVE_ACTIVITIES: YES
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_ACTIVITY_WIDGET_BUNDLE_ID)"
+          PROVISIONING_PROFILE_SPECIFIER: ""
+    info:
+      path: ActivityWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Noxil Activity
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+        NSSupportsLiveActivities: true
+        UIAppFonts:
+          - RedHatDisplay[wght].ttf
+          - Inter[opsz,wght].ttf
+          - Inter-Italic[opsz,wght].ttf
+          - JetBrainsMono-Regular.ttf
+          - JetBrainsMono-Medium.ttf
+          - JetBrainsMono-SemiBold.ttf
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  NoxilWatchApp:
+    type: application
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: WatchApp
+        excludes:
+          - Info.plist
+      - path: Sources/Services/WatchSessionActivationGate.swift
+        group: Sources/Services
+      - path: Sources/Services/ExactOpaqueIdentifier.swift
+        group: Sources/Services
+      - path: Sources/Permissions/PermissionRequestBridge.swift
+        group: Sources/Permissions
+      - path: Sources/Voice/TalkRealtimeClientSession.swift
+        group: Sources/Voice
+      - path: Resources/Licenses/str0m.txt
+        buildPhase: resources
+      # Universal talk waveform, compiled directly to keep the watch styling local.
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/TalkWaveformView.swift
+        group: Shared
+      # Universal mascot, compiled directly to keep the watch styling local.
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/NoxilMascotView.swift
+        group: Shared
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/NoxilMascotAnimator.swift
+        group: Shared
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/NoxilMascotCanvas+Accessories.swift
+        group: Shared
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/ChatTypography.swift
+        group: Shared
+      - path: Sources/Fonts
+        buildPhase: resources
+      - path: Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - package: NoxilKit
+        product: NoxilKit
+      - sdk: AppIntents.framework
+      - sdk: AVFAudio.framework
+      - sdk: Network.framework
+      - sdk: Security.framework
+      - sdk: WatchConnectivity.framework
+      - sdk: UserNotifications.framework
+    preBuildScripts:
+      - name: Build Watch WebRTC
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          export PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin"
+          "$SRCROOT/../shared/NoxilWatchRTC/build.sh" \
+            "$PLATFORM_NAME" "$DERIVED_FILE_DIR/WatchRTC" $ARCHS
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    attributes:
+      DevelopmentTeam: "$(NOXIL_DEVELOPMENT_TEAM)"
+      ProvisioningStyle: "$(NOXIL_CODE_SIGN_STYLE)"
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        ENABLE_APPINTENTS_METADATA: NO
+        ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+        NOXIL_COMPANION_APP_BUNDLE_ID: "$(NOXIL_APP_BUNDLE_ID)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_WATCH_APP_BUNDLE_ID)"
+        PROVISIONING_PROFILE_SPECIFIER: "$(NOXIL_WATCH_APP_PROFILE)"
+        SWIFT_STRICT_CONCURRENCY: complete
+        SWIFT_VERSION: "6.0"
+        SWIFT_INCLUDE_PATHS: "$(inherited) $(SRCROOT)/../shared/NoxilWatchRTC/include"
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/NoxilWatchRTC/include"
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(DERIVED_FILE_DIR)/WatchRTC"
+        OTHER_LDFLAGS: "$(inherited) -lnoxil_watch_rtc"
+      configs:
+        Debug:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDebug
+          CODE_SIGN_STYLE: Automatic
+          NOXIL_COMPANION_APP_BUNDLE_ID: "$(NOXIL_DEBUG_APP_BUNDLE_ID)"
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_WATCH_APP_BUNDLE_ID)"
+          PROVISIONING_PROFILE_SPECIFIER: ""
+    info:
+      path: WatchApp/Info.plist
+      properties:
+        CFBundleDisplayName: Noxil
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+        WKCompanionAppBundleIdentifier: "$(NOXIL_COMPANION_APP_BUNDLE_ID)"
+        WKApplication: true
+        WKPrefersNetworkUponForeground: true
+        NSLocalNetworkUsageDescription: Noxil connects this Apple Watch directly to your Gateway on trusted local networks.
+        NSMicrophoneUsageDescription: Noxil uses the microphone for voice conversations you start on Apple Watch.
+        UIBackgroundModes:
+          - audio
+        UIAppFonts:
+          - RedHatDisplay[wght].ttf
+          - Inter[opsz,wght].ttf
+          - Inter-Italic[opsz,wght].ttf
+          - JetBrainsMono-Regular.ttf
+          - JetBrainsMono-Medium.ttf
+          - JetBrainsMono-SemiBold.ttf
+
+  NoxilTests:
+    type: bundle.unit-test
+    platform: iOS
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    sources:
+      - path: Tests
+        excludes:
+          - Logic
+      - path: ThirdParty/ESPProvision/Tests/ESPProvisionTests
+        group: ESPProvisionTests
+      - path: ../macos/Tests/NoxilIPCTests/AsyncTestGate.swift
+        group: Tests
+      - path: ../macos/Tests/NoxilIPCTests/DashboardHTTPFixture.swift
+        group: Tests
+      - path: ../macos/Tests/NoxilIPCTests/TestWait.swift
+        group: Tests
+      - path: build/TestTLS/GatewayIngressIdentity.p12
+        buildPhase: resources
+      - path: ../macos/Tests/NoxilIPCTests/GatewayWebSocketTestSupport.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/NativeGatewayWebSocketFixture.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/DeepLinksSecurityTests.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ChatSessionsCodingTests.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ToolResultIngestionTransport.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ChatMermaidRenderModelTests.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ChatSelectableTextViewTests.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ChatComposerTextViewIOSTests.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ChatPasteboardTests.swift
+        group: Tests
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/ChatMediaImagePreviewTests.swift
+        group: Tests
+      - path: WatchApp/Sources/WatchDeferredPayloadOrdering.swift
+        group: WatchApp/Sources
+    dependencies:
+      - target: Noxil
+      - package: ESPProvision
+      - package: Swabble
+        product: SwabbleKit
+      - sdk: AppIntents.framework
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_APP_BUNDLE_ID).tests"
+        ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Noxil.app/Noxil"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) NOXIL_APP_TESTS"
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_APP_BUNDLE_ID).tests"
+    info:
+      path: Tests/Info.plist
+      properties:
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+
+  NoxilLogicTests:
+    type: bundle.unit-test
+    platform: iOS
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    sources:
+      - path: Tests/Logic
+      - path: ../shared/NoxilKit/Tests/NoxilKitTests/TalkConfigParsingTests.swift
+        group: Shared
+      - path: ShareExtension/ShareDraftComposer.swift
+        group: ShareExtension
+      - path: ShareExtension/ShareContentExtractor.swift
+        group: ShareExtension
+      - path: ShareExtension/ShareComposeState.swift
+        group: ShareExtension
+      - path: ShareExtension/ShareAttachmentSummary.swift
+        group: ShareExtension
+      - path: WatchApp/Sources/WatchVoiceTurnTracker.swift
+        group: WatchApp/Sources
+      - path: WatchApp/Sources/WatchInboxMessages.swift
+        group: WatchApp/Sources
+      - path: WatchApp/Sources/WatchMascot.swift
+        group: WatchApp/Sources
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/NoxilMascotView.swift
+        group: Shared
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/NoxilMascotAnimator.swift
+        group: Shared
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/NoxilMascotCanvas+Accessories.swift
+        group: Shared
+      - path: ../shared/NoxilKit/Sources/NoxilChatUI/ChatTypography.swift
+        group: Shared
+      - path: Sources/Services/ExactOpaqueIdentifier.swift
+        group: Sources/Services
+    dependencies:
+      - package: NoxilKit
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_APP_BUNDLE_ID).logic-tests"
+        ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+        SWIFT_EMIT_CONST_VALUE_PROTOCOLS: ""
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_APP_BUNDLE_ID).logic-tests"
+    info:
+      path: Tests/Info.plist
+      properties:
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+
+  NoxilUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Noxil
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_APP_BUNDLE_ID).ui-tests"
+        SDKROOT: iphoneos
+        SUPPORTED_PLATFORMS: "iphonesimulator iphoneos"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        TEST_TARGET_NAME: Noxil
+        SWIFT_VERSION: "5.0"
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_APP_BUNDLE_ID).ui-tests"
+    info:
+      path: UITests/Info.plist
+      properties:
+        CFBundleDisplayName: NoxilUITests
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"
+
+  NoxilWatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    deploymentTarget: "11.0"
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    sources:
+      - path: WatchTests
+    dependencies:
+      - target: NoxilWatchApp
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "$(NOXIL_CODE_SIGN_IDENTITY)"
+        CODE_SIGN_STYLE: "$(NOXIL_CODE_SIGN_STYLE)"
+        DEVELOPMENT_TEAM: "$(NOXIL_DEVELOPMENT_TEAM)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_WATCH_APP_BUNDLE_ID).tests"
+        ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/NoxilWatchApp.app/NoxilWatchApp"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        SWIFT_INCLUDE_PATHS: "$(inherited) $(SRCROOT)/../shared/NoxilWatchRTC/include"
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/NoxilWatchRTC/include"
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          PRODUCT_BUNDLE_IDENTIFIER: "$(NOXIL_DEBUG_WATCH_APP_BUNDLE_ID).tests"
+    info:
+      path: Tests/Info.plist
+      properties:
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        CFBundleShortVersionString: "$(NOXIL_MARKETING_VERSION)"
+        CFBundleVersion: "$(NOXIL_BUILD_VERSION)"

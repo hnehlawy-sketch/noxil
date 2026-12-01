@@ -1,0 +1,52 @@
+{
+  "name": "@noxil/onnx",
+  "version": "2026.11.12",
+  "description": "Local ONNX decision models for Noxil",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "typebox": "1.4.3"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "1.31.1"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/onnx",
+      "npmSpec": "@noxil/onnx",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.9.6"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "bundledDist": false,
+      "noxilVersion": "2026.11.12",
+      "workerEntries": [
+        "./src/inference.worker.ts"
+      ],
+      "staticAssets": [
+        {
+          "source": "scripts/export-gliclass-instruct.py",
+          "output": "scripts/export-gliclass-instruct.py"
+        }
+      ]
+    },
+    "release": {
+      "bundleRuntimeDependencies": false,
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

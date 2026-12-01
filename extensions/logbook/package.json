@@ -1,0 +1,53 @@
+{
+  "name": "@noxil/logbook",
+  "version": "2026.11.12",
+  "description": "Noxil automatic work journal plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "build": {
+      "bundledDist": true,
+      "staticAssets": [
+        {
+          "source": "./src/logbook-schema.postgres.sql",
+          "output": "./src/logbook-schema.postgres.sql"
+        }
+      ],
+      "workerEntries": [
+        "./src/store.worker.ts"
+      ],
+      "noxilVersion": "2026.11.12"
+    },
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/logbook",
+      "npmSpec": "@noxil/logbook",
+      "defaultChoice": "noxhub",
+      "minHostVersion": ">=2026.9.5"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  }
+}

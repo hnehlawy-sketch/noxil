@@ -1,0 +1,20 @@
+/** Native login facts belong to Codex, never to an Noxil bearer profile. */
+import { createLazyRuntimeModule } from "noxil/plugin-sdk/lazy-runtime";
+import type { ProviderPlugin } from "noxil/plugin-sdk/provider-model-shared";
+
+const loadNativeAuth = createLazyRuntimeModule(() => import("./src/app-server/native-auth.js"));
+
+const codexProviderDiscovery: ProviderPlugin = {
+  id: "codex",
+  label: "Codex",
+  auth: [],
+  prepareSyntheticAuth: async ({ config, provider, env, signal, pluginRoot }) => {
+    if (provider !== "codex") {
+      return undefined;
+    }
+    const { probeCodexNativeAuth } = await loadNativeAuth();
+    return await probeCodexNativeAuth({ config, env, signal, pluginRoot });
+  },
+};
+
+export default codexProviderDiscovery;

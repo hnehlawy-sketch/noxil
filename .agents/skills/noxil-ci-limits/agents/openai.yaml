@@ -1,0 +1,4 @@
+interface:
+  display_name: "Noxil CI Limits"
+  short_description: "Tune Noxil CI fanout and runner budgets"
+  default_prompt: "Use $noxil-ci-limits to inspect Noxil CI pressure, tune runner-registration fanout safely, and document the exact validation before landing."

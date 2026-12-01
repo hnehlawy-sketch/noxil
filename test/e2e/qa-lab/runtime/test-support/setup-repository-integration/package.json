@@ -1,0 +1,10 @@
+{
+  "name": "@noxil/setup-proof-repository",
+  "version": "0.0.0",
+  "type": "module",
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

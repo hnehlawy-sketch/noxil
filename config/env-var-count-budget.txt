@@ -1,0 +1,35 @@
+# Distinct NOXIL_* names in production source under src, packages, and extensions.
+# Ratchet: lower this number when cleanup removes names; never raise it without owner approval.
+# Worker bundle installation no longer injects NOXIL_STATE_DIR into a remote npm process.
+# The internal Node-version check no longer contributes a false NOXIL_* name.
+# The next-turn runtime-context preface constant no longer exists as an NOXIL_* name.
+# NOXIL_PACKAGE_BUN_LAUNCHER (#159431) is the updater-to-preinstall handoff for Bun-only installs.
+# fs-safe 0.23 moves five existing native/Python environment names into Noxil's compatibility owner.
+# NOXIL_PROMPT_CACHE_ASSERT (#163379) is the owner-approved prompt-cache assertion switch; the operator system-update
+# custom-type constant no longer counts as an NOXIL_* name.
+# Cleanup since the last restore (OAuth sidecar retirement #163186, browser deslop #163709) removed names net of additions.
+# NOXIL_NODE_EXEC_FALLBACK was removed by the core subsystem cleanup (#164153).
+# Codex computer-use derives the same environment keys from option names instead of repeating literals.
+# NOXIL_UPDATE_PARENT_RUNS_POST_ACTIVATION_INSPECTIONS (#168350) is the owner-approved updater-to-Doctor post-activation handoff.
+# GitHub Enterprise session proof (#173668) adds NOXIL_FACTORY_GITHUB_PROOF, NOXIL_FACTORY_ACTOR_ID, and NOXIL_FACTORY_SESSION_KEY.
+# NOXIL_UPDATE_DOCTOR_HISTORICAL_SCANS (#177933) is a Doctor/update process handoff.
+# Diagnostic codes NOXIL_SESSION_WATCHDOG (#176915), NOXIL_PACKAGE_PERMISSIONS_REPAIRED (#175423), and NOXIL_PLUGIN_NPM_ROOTS_FALLBACK (#176121) match the counted pattern.
+# The agent FTS schema list constant no longer counts as an NOXIL_* name.
+# NOXIL_DISABLE_CRON_HOST_EXECUTION (#177855) controls Gateway-local automation host execution.
+# NOXIL_DISABLE_GATEWAY_LOCAL_TERMINALS (#177855) controls Gateway-local terminals.
+# NOXIL_DEVICE_NAME_PREFIX was removed with unread Matrix device-health projections (#178345).
+# Retiring A2UI removes its four renderer build environment names.
+# NOXIL_CONFIG_READONLY_NOTICE (#187015) lets the deployment explain where to edit Gateway configuration.
+# Ordinary Git updates now consume the existing, documented source-build declaration flag.
+# NOXIL_DEV_RELOAD_BUNDLED_PLUGINS (#187962) is the owner-approved launch-only bundled plugin development reload opt-in.
+# Approved Gmail child-only push and hook credential environment sources.
+# NOXIL_GATEWAY_RESTART_RESUME_SCOPE is an opaque supervisor-chosen token that ends restart resume at the supervisor's boundary.
+# NOXIL_LAUNCHER_IPC marks a Gateway started by the release launcher; NOXIL_RELEASE_LAUNCHER_FORWARDED stops a converted install's entry from forwarding twice.
+# NOXIL_NATIVE_APP_ROOT and NOXIL_NATIVE_STAGED_ROOT (#197437) are the Windows packaging launcher's native-redirect roots, pinned from Gateway startup for the managed GitHub credential child.
+# NOXIL_NODE_TRUSTED_WRITABLE_ANCESTORS declares the operator-selected trusted ancestors.
+# NOXIL_INTERNAL_WORKER_TMPDIR directs the confined worker to its private temporary directory.
+# NOXIL_NODE_WORKER_EXECUTION carries launcher-selected settings to its dedicated worker.
+# NOXIL_WORKER_TOOL_DATA supplies node-selected public data to local tools.
+# NOXIL_GATEWAY_REQUIRE_NAMESPACE_PROOF lets a supervisor require verified Linux namespace recovery.
+# NOXIL_NODE_OPTIONS_READY was removed with the warning-only CLI respawn.
+469

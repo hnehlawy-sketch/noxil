@@ -1,0 +1,33 @@
+// Shared iOS signing defaults for local development + CI.
+#include "../build/Version.xcconfig"
+
+NOXIL_IOS_DEFAULT_TEAM = FWJYW4S8P8
+NOXIL_IOS_SELECTED_TEAM = $(NOXIL_IOS_DEFAULT_TEAM)
+NOXIL_DEVELOPMENT_TEAM = $(NOXIL_IOS_SELECTED_TEAM)
+NOXIL_CODE_SIGN_STYLE = Automatic
+NOXIL_CODE_SIGN_IDENTITY = Apple Development
+NOXIL_CODE_SIGN_ENTITLEMENTS = Sources/Noxil.entitlements
+NOXIL_APP_BUNDLE_ID = ai.noxilfoundation.app
+NOXIL_APP_GROUP_ID = group.ai.noxilfoundation.app.shared
+NOXIL_WATCH_APP_BUNDLE_ID = ai.noxilfoundation.app.watchkitapp
+NOXIL_ACTIVITY_WIDGET_BUNDLE_ID = ai.noxilfoundation.app.activitywidget
+NOXIL_ACTIVITY_WIDGET_PROFILE =
+NOXIL_WATCH_APP_PROFILE =
+
+// Local contributors can override this by running scripts/ios-configure-signing.sh.
+// Keep include after defaults: xcconfig is evaluated top-to-bottom.
+#include? "../.local-signing.xcconfig"
+#include? "../LocalSigning.xcconfig"
+
+// Debug products install alongside release products and keep their app-group data separate.
+NOXIL_DEBUG_APP_BUNDLE_ID = $(NOXIL_APP_BUNDLE_ID).debug
+NOXIL_DEBUG_ACTIVITY_WIDGET_BUNDLE_ID = $(NOXIL_DEBUG_APP_BUNDLE_ID).activitywidget
+NOXIL_DEBUG_WATCH_APP_BUNDLE_ID = $(NOXIL_DEBUG_APP_BUNDLE_ID).watchkitapp
+NOXIL_DEBUG_APP_GROUP_ID = $(NOXIL_APP_GROUP_ID).debug
+
+CODE_SIGN_STYLE = $(NOXIL_CODE_SIGN_STYLE)
+CODE_SIGN_IDENTITY = $(NOXIL_CODE_SIGN_IDENTITY)
+DEVELOPMENT_TEAM = $(NOXIL_DEVELOPMENT_TEAM)
+
+// Let Xcode manage provisioning for the selected local team unless a local override pins one.
+PROVISIONING_PROFILE_SPECIFIER =

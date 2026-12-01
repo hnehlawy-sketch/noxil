@@ -1,0 +1,38 @@
+{
+  "name": "@noxil/lobster",
+  "version": "2026.11.12",
+  "description": "Lobster workflow tool plugin for typed pipelines and resumable approvals.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "dependencies": {
+    "@noxil/lobster": "2026.10.1",
+    "typebox": "1.4.3"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/lobster",
+      "npmSpec": "@noxil/lobster",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.25"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

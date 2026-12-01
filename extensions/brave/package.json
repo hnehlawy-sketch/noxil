@@ -1,0 +1,35 @@
+{
+  "name": "@noxil/brave-plugin",
+  "version": "2026.11.12",
+  "description": "Noxil Brave Search provider plugin for web search.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/brave-plugin",
+      "npmSpec": "@noxil/brave-plugin",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.10",
+      "allowInvalidConfigRecovery": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

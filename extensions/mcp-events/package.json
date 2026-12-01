@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/mcp-events",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil MCP Events webhook source for event-driven automations",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

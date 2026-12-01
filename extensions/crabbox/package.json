@@ -1,0 +1,26 @@
+{
+  "name": "@noxil/crabbox-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil cloud worker provider backed by the Crabbox CLI",
+  "type": "module",
+  "exports": {
+    "./cli-runtime-api.js": "./cli-runtime-api.ts"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "staticAssets": [
+        {
+          "source": "./assets/noxil-worker-wallpaper.png",
+          "output": "assets/noxil-worker-wallpaper.png"
+        }
+      ]
+    }
+  }
+}

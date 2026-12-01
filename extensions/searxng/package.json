@@ -1,0 +1,36 @@
+{
+  "name": "@noxil/searxng-plugin",
+  "version": "2026.11.12",
+  "description": "Noxil SearXNG plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/searxng-plugin",
+      "npmSpec": "@noxil/searxng-plugin",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.9",
+      "allowInvalidConfigRecovery": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  }
+}

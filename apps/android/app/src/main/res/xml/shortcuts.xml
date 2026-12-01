@@ -1,0 +1,17 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <capability
+        android:name="custom.actions.intent.ASK_NOXIL"
+        app:queryPatterns="@array/ask_noxil_query_patterns">
+        <intent
+            android:action="ai.noxil.app.action.ASK_NOXIL"
+            android:targetPackage="ai.noxil.app"
+            android:targetClass="ai.noxil.app.MainActivity">
+            <parameter
+                android:name="prompt"
+                android:key="prompt"
+                android:mimeType="https://schema.org/Text"
+                android:required="true" />
+        </intent>
+    </capability>
+</shortcuts>

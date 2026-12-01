@@ -1,0 +1,37 @@
+{
+  "name": "@noxil/cloudflare",
+  "version": "2026.11.12",
+  "description": "Cloudflare R2 storage provider for Noxil.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1161.0"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/cloudflare",
+      "npmSpec": "@noxil/cloudflare",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.9.7"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

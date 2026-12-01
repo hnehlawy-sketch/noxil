@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/github-copilot-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil GitHub Copilot provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

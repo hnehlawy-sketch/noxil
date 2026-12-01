@@ -1,0 +1,4 @@
+/* Noxil source: "Noxil connects this Apple Watch directly to your Gateway on trusted local networks." */
+"NSLocalNetworkUsageDescription" = "Noxil این Apple Watch را در شبکه‌های محلی مورد اعتماد مستقیماً به Gateway شما متصل می‌کند.";
+/* Noxil source: "Noxil uses the microphone for voice conversations you start on Apple Watch." */
+"NSMicrophoneUsageDescription" = "Noxil برای گفت‌وگوهای صوتی که در Apple Watch آغاز می‌کنید، از میکروفون استفاده می‌کند.";

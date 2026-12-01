@@ -1,0 +1,5 @@
+[
+  { "path": "packages/ai", "name": "@noxil/ai", "dependency": "@noxil/ai" },
+  { "path": "packages/gateway-protocol", "name": "@noxil/gateway-protocol" },
+  { "path": "packages/gateway-client", "name": "@noxil/gateway-client" }
+]

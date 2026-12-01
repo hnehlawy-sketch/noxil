@@ -1,0 +1,44 @@
+{
+  "name": "@noxil/pixverse-provider",
+  "version": "2026.11.12",
+  "description": "Noxil PixVerse video generation provider plugin.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/pixverse-provider",
+      "npmSpec": "@noxil/pixverse-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.5.26"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

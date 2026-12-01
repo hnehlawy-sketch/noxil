@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="ask_noxil_query_patterns">
+        <item>ask Noxil $prompt</item>
+        <item>tell Noxil to $prompt</item>
+        <item>open Noxil and ask $prompt</item>
+    </string-array>
+</resources>

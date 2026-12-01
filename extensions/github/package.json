@@ -1,0 +1,24 @@
+{
+  "name": "@noxil/github",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil GitHub link reader plugin",
+  "type": "module",
+  "author": {
+    "name": "Noxil"
+  },
+  "homepage": "https://docs.noxil.invalid/plugins/github",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil",
+    "directory": "extensions/github"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

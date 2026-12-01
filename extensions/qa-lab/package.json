@@ -1,0 +1,55 @@
+{
+  "name": "@noxil/qa-lab",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil QA lab plugin with private debugger UI and scenario runner",
+  "type": "module",
+  "bundleDependencies": [
+    "@noxil/crabline"
+  ],
+  "dependencies": {
+    "@copilotkit/aimock": "1.47.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@noxil/crabline": "0.2.0",
+    "@noxil/fs-safe": "0.28.2",
+    "json5": "2.2.3",
+    "playwright-core": "1.64.1",
+    "semver": "7.8.5",
+    "ws": "8.22.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@noxil/crabbox-provider": "workspace:*",
+    "@noxil/discord": "workspace:*",
+    "@noxil/matrix": "workspace:*",
+    "@noxil/mattermost": "workspace:*",
+    "@noxil/plugin-sdk": "workspace:*",
+    "@noxil/slack": "workspace:*",
+    "@noxil/whatsapp": "workspace:*",
+    "noxil": "workspace:*",
+    "vite": "8.3.5"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "workerEntries": [
+        "./src/execution-identity-storage-inspection.worker.ts"
+      ]
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    }
+  }
+}

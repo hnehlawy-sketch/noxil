@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/copilot-proxy",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil Copilot Proxy provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

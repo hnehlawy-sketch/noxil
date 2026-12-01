@@ -1,0 +1,101 @@
+{
+  "name": "@noxil/buzz",
+  "version": "2026.11.12",
+  "description": "Connect Noxil agents to Buzz rooms",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "dependencies": {
+    "nostr-tools": "2.25.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "setupFeatures": {
+      "configPromotion": "preserve-root"
+    },
+    "channel": {
+      "id": "buzz",
+      "configuredState": {
+        "env": {
+          "allOf": [
+            "BUZZ_RELAY_URL",
+            "BUZZ_PRIVATE_KEY"
+          ]
+        }
+      },
+      "label": "Buzz",
+      "selectionLabel": "Buzz",
+      "docsPath": "/channels/buzz",
+      "docsLabel": "buzz",
+      "blurb": "Connect Noxil agents to Buzz team rooms.",
+      "markdownCapable": true,
+      "order": 56,
+      "setup": {
+        "fields": [
+          {
+            "key": "relayUrl",
+            "kind": "string",
+            "cli": {
+              "flags": "--relay-url <url>",
+              "description": "Buzz relay WebSocket URL"
+            }
+          },
+          {
+            "key": "privateKey",
+            "kind": "string",
+            "sensitive": true,
+            "cli": {
+              "flags": "--private-key <key>",
+              "description": "Buzz bot Nostr private key"
+            }
+          },
+          {
+            "key": "useEnv",
+            "kind": "boolean",
+            "cli": {
+              "flags": "--use-env",
+              "description": "Use BUZZ_PRIVATE_KEY with the supplied relay URL"
+            },
+            "envVars": [
+              "BUZZ_PRIVATE_KEY"
+            ]
+          }
+        ]
+      }
+    },
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/buzz",
+      "npmSpec": "@noxil/buzz",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.7.2"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

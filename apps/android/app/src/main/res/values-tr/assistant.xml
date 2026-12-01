@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="ask_noxil_query_patterns">
+        <item>"Noxil\'a sor %1$s"</item>
+        <item>"Noxil\'a %1$s komutunu ver"</item>
+        <item>"Noxil\'ı aç ve %1$s isteğini gönder"</item>
+    </string-array>
+</resources>

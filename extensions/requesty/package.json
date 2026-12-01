@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/requesty-provider",
+  "version": "2026.11.12",
+  "description": "Noxil Requesty provider plugin.",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "private": true
+}

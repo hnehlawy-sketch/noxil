@@ -1,0 +1,76 @@
+# Noxil backend API contract (v0.1, draft)
+
+Status legend: IMPLEMENTED = code exists in this repo with tests. PLANNED = contract only, frontend may rely on the shape.
+Backend only. The UI must not read keys or tokens directly. It calls gateway methods below.
+
+## 1. Entitlements (IMPLEMENTED: src/noxil/license/)
+**Everything is unlocked for everyone by default.** The single switch is env `NOXIL_FEATURE_GATING` (default unset = off = all features unlocked, no locks, no plans shown). `NOXIL_FEATURE_GATING=1` turns enforcement on for a future paid model; nothing else decides locking. UI must not show locks, plan names or upgrade prompts unless `noxil.license.status` returns `gating: true`.
+Feature ids (stable):
+`always-on-agent, scheduled-tasks, encrypted-sync, browser-agents, workflow-builder, multi-agent-teams, voice-packs, research-suite, connector-pack, priority-updates`.
+Monetization is decided later; when gating is on, the gated set is `features.ts` + `gate.ts`.
+
+Entitlement object (what the UI receives):
+```
+{ plan: "open"|"free"|"pro", status: "none"|"active"|"grace"|"expired",
+  gating: boolean,               // false = everything unlocked (plan "open", all features listed)
+  features: string[],            // unlocked feature ids
+  validUntil?: number }          // epoch seconds (end of period, or end of offline grace)
+```
+`grace` = paid period ended but the device is inside the offline grace (default 5 days, max 14). UI should show a soft "renew" notice.
+`expired` = back to free. `none` = never activated.
+
+License token: `nx1.<b64url payload>.<b64url Ed25519 signature>`. Payload `{v:1,kid,sub,plan,features[],iat,exp,graceDays?,deviceId?}`.
+The app holds only public keys (rotation by `kid`). A token cannot be forged by editing local files. Clock rollback guard included.
+Honest limit: a determined user can patch the local app. Real protection is server-side value (sync, updates, cloud connectors).
+
+## 2. Gateway methods for the UI (PLANNED, namespace `noxil.*`)
+- (IMPLEMENTED in src/gateway/server-methods/noxil.ts; refresh and portal return UNAVAILABLE until the server exists, not type-checked against the full repo)
+- `noxil.license.status` -> Entitlement
+- `noxil.license.activate {token}` -> Entitlement | error `{code: malformed|unknown-key|bad-signature|bad-payload|device-mismatch}`
+- `noxil.license.refresh` -> Entitlement (calls the license server, section 4)
+- `noxil.license.portal` -> `{url}` billing portal link
+- `noxil.keys.list` -> `[{provider, hint}]` hint is masked like `sk-...cdef`. Full keys are never returned.
+- `noxil.keys.save {provider, secret}` -> `{ok}`; provider id regex `^[a-z0-9][a-z0-9._-]{0,63}$`
+- `noxil.keys.test {provider}` -> `{ok, error?}` makes one minimal call to the provider with the stored key
+- `noxil.keys.remove {provider}` -> `{ok}`
+- Locked feature call without entitlement -> error `{code:"feature_locked", feature:"<id>"}` so the UI can show an upgrade prompt.
+UI copy requirement: show that API spend is billed by the provider to the user's own account.
+
+### Feature gate (IMPLEMENTED: src/noxil/gate.ts, hook in src/gateway/server-methods.ts)
+Locked write methods: `cron.add, cron.update, cron.run, cron.bind` (scheduled-tasks) and `computer.invoke` (browser-agents). Reads stay free.
+Locked call -> error `{code:"FORBIDDEN", details:{code:"feature_locked", feature:"<id>"}}`. Enforcement exists only when `NOXIL_FEATURE_GATING=1`; by default no method is ever locked.
+
+## 3. Key storage (IMPLEMENTED: src/noxil/keys/keystore.ts)
+Keys stay on the device. Backends: macOS Keychain (`security`), Linux libsecret (`secret-tool`, secret via stdin), Windows DPAPI (CurrentUser, via PowerShell stdin; logic tested with a fake runner, NOT run on real Windows), encrypted file fallback (AES-256-GCM, scrypt-derived key from a passphrase).
+Known limit: macOS adapter passes the secret on argv for a moment. A native addon would remove that.
+
+## 4. License / update server (IMPLEMENTED as reference: server/license-server/server.mjs, e2e.mjs)
+Reference build is in-memory and dependency-free (login codes only returned when NOXIL_DEV_CODES=1; no mail, DB or payment adapter yet). Extra endpoint `GET /v1/public-key` -> `{kid, pem}`. `/v1/billing/portal` returns 501 until a payment adapter is set; `/v1/update/check` returns `latest:null`.
+All JSON over HTTPS. Base URL is a config value `noxil.server.baseUrl` (placeholder, domain not owned yet).
+- `POST /v1/auth/login {email}` -> emails a one-time code; `POST /v1/auth/verify {email, code}` -> `{session}`
+- `POST /v1/license/refresh` (Bearer session, body `{deviceId}`) -> `{token}` signed `nx1` token (30 days + grace)
+- `GET  /v1/update/check?channel=stable|beta&version=X&platform=P` -> `{latest, url, sha256, notes, signed:{manifest, signature}}` or `{latest:null}`. Manifests are signed with a separate Ed25519 release key. The client MUST verify `signed` against its pinned release public key and the sha256 of the download before installing. Beta channel also sees stable. SemVer prerelease ordering (1.3.0-beta.1 < 1.3.0). Only https URLs.
+- `POST /v1/billing/checkout {successUrl?, cancelUrl?}` (Bearer) -> `{url}` hosted checkout; `POST /v1/billing/portal {returnUrl?}` (Bearer) -> `{url}`. 501 if no payment adapter is configured, 502 on provider error. Only https return URLs are accepted.
+- `POST /v1/billing/webhook/{adapter}` provider webhook (signature verified; sets plan and period end). Adapters: `stripe` (card, env STRIPE_SECRET_KEY / STRIPE_PRICE_ID / STRIPE_WEBHOOK_SECRET; not yet tried against live Stripe), `mock` (dev only). Crypto and regional adapters plug in via `registerAdapter`.
+- Pricing is USD ($19/month Pro). Default payment methods are global: card (Stripe-type provider) and crypto. Region-specific methods are optional pluggable adapters behind a `PaymentAdapter` interface on the server (`createCheckout`, `handleWebhook`, `portalUrl`). The server hides the provider behind the portal URL and webhook, so the app does not change. The concrete provider and legal entity are still the owner's open decision.
+
+## Language
+All API strings, error messages and docs are English. UI localization (Arabic MSA later) is the frontend's i18n layer; the backend only returns stable error codes and feature ids, never display text the UI must translate.
+Telemetry: none by default. Any future telemetry is opt-in.
+
+## 5. Sync (IMPLEMENTED reference: server/license-server/sync.mjs, client crypto src/noxil/sync/crypto.ts)
+Routes (Bearer session; with `NOXIL_FEATURE_GATING=1` also needs a paid plan, else 402 `pro_required`; by default any signed-in account): `GET /v1/sync` (list), `GET|PUT|DELETE /v1/sync/{collection}`. PUT needs `If-Match: <current version>` (0 to create); stale -> 409 `{version}`. Limits: 1 MB per blob, 50 collections, 20 MB per account. Client: AES-256-GCM, scrypt key from the user's passphrase, AAD binds (collection, version). Lost passphrase = unrecoverable by design. Original design note:
+End-to-end encrypted: client encrypts memory/settings with a key derived from the user's passphrase; server stores opaque blobs: `PUT/GET /v1/sync/{collection}` with `If-Match` versions. Server can't read content.
+
+## 6. Gateway methods added for the unlocked build (IMPLEMENTED in code; handler file only syntax-checked, see report)
+Config env: `NOXIL_SERVER_URL` (license/sync server, https or localhost), `NOXIL_RELEASE_PUBLIC_KEY_PEM` (pinned update key), `NOXIL_VERSION`.
+Sync credentials (session, passphrase) are stored in the device key manager under reserved ids `noxil-sync-*`; `noxil.keys.list` hides them and `noxil.keys.save` rejects that prefix.
+- `noxil.sync.status` -> `{signedIn, hasPassphrase, collections?:[{name,version,updatedAt}]}`
+- `noxil.sync.requestCode {email}` / `noxil.sync.verifyCode {email, code}` -> `{ok}` (passwordless email code)
+- `noxil.sync.setPassphrase {passphrase}` (min 8 chars) / `noxil.sync.signOut`
+- `noxil.sync.push {collection, data, baseVersion}` -> `{version}`; conflict -> error details `{code:"version_conflict", version}`
+- `noxil.sync.pull {collection}` -> `{version, data}` (`{version:0,data:null}` if none); wrong passphrase -> details code `wrong_passphrase_or_tampered`
+- `noxil.templates.list` -> `{templates:[{id,title,description,category,cron,vars:[{key,label,default}],prompt}]}`
+- `noxil.templates.instantiate {id, vars?, tz?, cron?}` -> `{cronAdd}`: params ready to pass to `cron.add` (isolated agentTurn on a cron schedule)
+- `noxil.connectors.list` -> `{connectors:[{id,title,services,kind,source,bin?,setup,detected:"ready"|"needs-setup"|"unknown"}]}` (only connectors shipped in this build; detection is a local CLI check, never contacts the service)
+- `noxil.update.check {channel?}` -> `{status:"up-to-date"}` | `{status:"available",version,url,sha256,notes}` | `{status:"unverified",reason}`. Only manifests that verify against the pinned key are ever reported; downgrades are refused. The app must check the artifact sha256 before installing.

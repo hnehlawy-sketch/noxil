@@ -1,0 +1,21 @@
+import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
+import { resolveAgentAvatar } from "../../agents/identity-avatar.js";
+import { resolveAgentIdentity } from "../../agents/identity.js";
+import type { NoxilConfig } from "../../config/types.noxil.js";
+import type { OutboundIdentity } from "./identity-types.js";
+
+export type { OutboundIdentity } from "./identity-types.js";
+
+/** Resolves an agent's configured identity into channel-safe outbound metadata. */
+export function resolveAgentOutboundIdentity(
+  cfg: NoxilConfig,
+  agentId: string,
+): OutboundIdentity | undefined {
+  const identity = resolveAgentIdentity(cfg, agentId);
+  const avatar = resolveAgentAvatar(cfg, agentId);
+  const name = normalizeOptionalString(identity?.name);
+  const avatarUrl = normalizeOptionalString(avatar.kind === "remote" ? avatar.url : undefined);
+  const emoji = normalizeOptionalString(identity?.emoji);
+  const theme = normalizeOptionalString(identity?.theme);
+  return name || avatarUrl || emoji || theme ? { name, avatarUrl, emoji, theme } : undefined;
+}

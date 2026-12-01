@@ -1,0 +1,65 @@
+{
+  "name": "@noxil/twitch",
+  "version": "2026.11.12",
+  "description": "Noxil Twitch channel plugin for chat and moderation workflows.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "dependencies": {
+    "@twurple/api-call": "8.2.0",
+    "@twurple/auth": "8.2.0",
+    "@twurple/chat": "8.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "setupFeatures": {
+      "configPromotion": true
+    },
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/twitch",
+      "npmSpec": "@noxil/twitch",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.10"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12"
+    },
+    "channel": {
+      "id": "twitch",
+      "configuredState": {
+        "env": {
+          "anyOf": [
+            "NOXIL_TWITCH_ACCESS_TOKEN"
+          ]
+        }
+      },
+      "label": "Twitch",
+      "selectionLabel": "Twitch (Chat)",
+      "docsPath": "/channels/twitch",
+      "blurb": "Twitch chat integration",
+      "aliases": [
+        "twitch-chat"
+      ],
+      "setup": {
+        "fields": []
+      }
+    },
+    "release": {
+      "bundleRuntimeDependencies": false,
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

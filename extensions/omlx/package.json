@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/omlx-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil oMLX provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

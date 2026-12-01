@@ -1,0 +1,13 @@
+{
+  "name": "@noxil/example-ai-chat",
+  "version": "0.0.0-private",
+  "private": true,
+  "description": "Minimal external-consumer example for @noxil/ai",
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@noxil/ai": "workspace:*"
+  }
+}

@@ -1,0 +1,3 @@
+[workspace]
+members = ["noxil-gateway-client", "noxil-node-host"]
+resolver = "2"

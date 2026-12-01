@@ -1,0 +1,350 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "noEmitOnError": true,
+    "noUncheckedSideEffectImports": true,
+    "outDir": "dist",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2023",
+    "types": ["node"],
+    "useDefineForClassFields": false,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "noxil/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
+      "@noxil/ai": ["./packages/ai/src/index.ts"],
+      "@noxil/ai/diagnostics": ["./packages/ai/src/utils/diagnostics.ts"],
+      "@noxil/ai/event-stream": ["./packages/ai/src/utils/event-stream.ts"],
+      "@noxil/ai/providers": ["./packages/ai/src/providers.ts"],
+      "@noxil/ai/provider-types": ["./packages/ai/src/provider-types.ts"],
+      "@noxil/ai/transports": ["./packages/ai/src/transports.ts"],
+      "@noxil/ai/types": ["./packages/ai/src/types.ts"],
+      "@noxil/ai/validation": ["./packages/ai/src/validation.ts"],
+      "@noxil/ai/internal/anthropic": ["./packages/ai/src/internal/anthropic.ts"],
+      "@noxil/ai/internal/google": ["./packages/ai/src/internal/google.ts"],
+      "@noxil/ai/internal/google-model-family": [
+        "./packages/ai/src/internal/google-model-family.ts"
+      ],
+      "@noxil/ai/internal/model-request-body": [
+        "./packages/ai/src/transports/model-request-body.ts"
+      ],
+      "@noxil/ai/internal/openai": ["./packages/ai/src/internal/openai.ts"],
+      "@noxil/ai/internal/openai-completions-compat": [
+        "./packages/ai/src/internal/openai-completions-compat.ts"
+      ],
+      "@noxil/ai/internal/openai-responses-payload-policy": [
+        "./packages/ai/src/internal/openai-responses-payload-policy.ts"
+      ],
+      "@noxil/ai/internal/retry-after": ["./packages/ai/src/internal/retry-after.ts"],
+      "@noxil/ai/internal/runtime": ["./packages/ai/src/internal/runtime.ts"],
+      "@noxil/ai/internal/session-resources": ["./packages/ai/src/session-resources.ts"],
+      "@noxil/ai/internal/shared": ["./packages/ai/src/internal/shared.ts"],
+      "@noxil/ai/internal/tool-schema": ["./packages/ai/src/internal/tool-schema.ts"],
+      "@noxil/agent-core": ["./packages/agent-core/src/index.ts"],
+      "@noxil/agent-core/*": ["./packages/agent-core/src/*"],
+      "@noxil/llm-core": ["./packages/llm-core/src/index.ts"],
+      "@noxil/llm-core/diagnostics": ["./packages/llm-core/src/utils/diagnostics.ts"],
+      "@noxil/llm-core/event-stream": ["./packages/llm-core/src/utils/event-stream.ts"],
+      "@noxil/llm-core/model-contracts/anthropic": ["./packages/llm-core/src/model-contracts/anthropic.ts"],
+      "@noxil/llm-core/types": ["./packages/llm-core/src/types.ts"],
+      "@noxil/llm-core/validation": ["./packages/llm-core/src/validation.ts"],
+      "@noxil/llm-core/*": ["./packages/llm-core/src/*"],
+      "@noxil/model-catalog-core": ["./packages/model-catalog-core/src/index.ts"],
+      "@noxil/model-catalog-core/configured-model-refs": [
+        "./packages/model-catalog-core/src/configured-model-refs.ts"
+      ],
+      "@noxil/model-catalog-core/model-catalog-normalize": [
+        "./packages/model-catalog-core/src/model-catalog-normalize.ts"
+      ],
+      "@noxil/model-catalog-core/model-catalog-pricing": [
+        "./packages/model-catalog-core/src/model-catalog-pricing.ts"
+      ],
+      "@noxil/model-catalog-core/model-catalog-refs": [
+        "./packages/model-catalog-core/src/model-catalog-refs.ts"
+      ],
+      "@noxil/model-catalog-core/model-catalog-types": [
+        "./packages/model-catalog-core/src/model-catalog-types.ts"
+      ],
+      "@noxil/model-catalog-core/model-inference-capabilities": [
+        "./packages/model-catalog-core/src/model-inference-capabilities.ts"
+      ],
+      "@noxil/model-catalog-core/provider-id": [
+        "./packages/model-catalog-core/src/provider-id.ts"
+      ],
+      "@noxil/model-catalog-core/provider-model-id-normalization": [
+        "./packages/model-catalog-core/src/provider-model-id-normalization.ts"
+      ],
+      "@noxil/model-catalog-core/provider-model-id-normalize": [
+        "./packages/model-catalog-core/src/provider-model-id-normalize.ts"
+      ],
+      "@noxil/model-catalog-core/*": ["./packages/model-catalog-core/src/*"],
+      "@noxil/gateway-client": ["./packages/gateway-client/src/index.ts"],
+      "@noxil/gateway-client/browser": ["./packages/gateway-client/src/browser.ts"],
+      "@noxil/gateway-client/scope-upgrade": [
+        "./packages/gateway-client/src/scope-upgrade.ts"
+      ],
+      "@noxil/gateway-client/websocket-data": [
+        "./packages/gateway-client/src/websocket-data.ts"
+      ],
+      "@noxil/gateway-client/*": ["./packages/gateway-client/src/*"],
+      "@noxil/gateway-protocol": ["./packages/gateway-protocol/src/index.ts"],
+      "@noxil/gateway-protocol/client-info": [
+        "./packages/gateway-protocol/src/client-info.ts"
+      ],
+      "@noxil/gateway-protocol/connect-error-details": [
+        "./packages/gateway-protocol/src/connect-error-details.ts"
+      ],
+      "@noxil/gateway-protocol/gateway-error-details": [
+        "./packages/gateway-protocol/src/gateway-error-details.ts"
+      ],
+      "@noxil/gateway-protocol/frame-guards": [
+        "./packages/gateway-protocol/src/frame-guards.ts"
+      ],
+      "@noxil/gateway-protocol/schema": ["./packages/gateway-protocol/src/schema.ts"],
+      "@noxil/gateway-protocol/session-row-deltas": ["./packages/gateway-protocol/src/session-row-deltas.ts"],
+      "@noxil/gateway-protocol/restart-unavailable": [
+        "./packages/gateway-protocol/src/restart-unavailable.ts"
+      ],
+      "@noxil/gateway-protocol/startup-unavailable": [
+        "./packages/gateway-protocol/src/startup-unavailable.ts"
+      ],
+      "@noxil/gateway-protocol/system-agent-context": ["./packages/gateway-protocol/src/system-agent-context.ts"],
+      "@noxil/gateway-protocol/version": ["./packages/gateway-protocol/src/version.ts"],
+      "@noxil/gateway-protocol/*": ["./packages/gateway-protocol/src/*"],
+      "@noxil/media-generation-core": ["./packages/media-generation-core/src/index.ts"],
+      "@noxil/media-generation-core/capability-model-ref": [
+        "./packages/media-generation-core/src/capability-model-ref.ts"
+      ],
+      "@noxil/media-generation-core/catalog": [
+        "./packages/media-generation-core/src/catalog.ts"
+      ],
+      "@noxil/media-generation-core/model-ref": [
+        "./packages/media-generation-core/src/model-ref.ts"
+      ],
+      "@noxil/media-generation-core/normalization": [
+        "./packages/media-generation-core/src/normalization.ts"
+      ],
+      "@noxil/media-generation-core/*": ["./packages/media-generation-core/src/*"],
+      "@noxil/media-core": ["./packages/media-core/src/index.ts"],
+      "@noxil/media-core/attachment-classify": [
+        "./packages/media-core/src/attachment-classify.ts"
+      ],
+      "@noxil/media-core/base64": ["./packages/media-core/src/base64.ts"],
+      "@noxil/media-core/constants": ["./packages/media-core/src/constants.ts"],
+      "@noxil/media-core/content-length": ["./packages/media-core/src/content-length.ts"],
+      "@noxil/media-core/file-name": ["./packages/media-core/src/file-name.ts"],
+      "@noxil/media-core/inbound-path-policy": [
+        "./packages/media-core/src/inbound-path-policy.ts"
+      ],
+      "@noxil/media-core/inline-image-data-url": [
+        "./packages/media-core/src/inline-image-data-url.ts"
+      ],
+      "@noxil/media-core/media-source-url": [
+        "./packages/media-core/src/media-source-url.ts"
+      ],
+      "@noxil/media-core/mime": ["./packages/media-core/src/mime.ts"],
+      "@noxil/media-core/read-byte-stream-with-limit": [
+        "./packages/media-core/src/read-byte-stream-with-limit.ts"
+      ],
+      "@noxil/media-core/*": ["./packages/media-core/src/*"],
+      "@noxil/media-understanding-common/*": [
+        "./packages/media-understanding-common/src/*"
+      ],
+      "@noxil/markdown-core": ["./packages/markdown-core/src/index.ts"],
+      "@noxil/markdown-core/code-spans": ["./packages/markdown-core/src/code-spans.ts"],
+      "@noxil/markdown-core/fences": ["./packages/markdown-core/src/fences.ts"],
+      "@noxil/markdown-core/frontmatter": ["./packages/markdown-core/src/frontmatter.ts"],
+      "@noxil/markdown-core/ir": ["./packages/markdown-core/src/ir.ts"],
+      "@noxil/markdown-core/render": ["./packages/markdown-core/src/render.ts"],
+      "@noxil/markdown-core/render-aware-chunking": [
+        "./packages/markdown-core/src/render-aware-chunking.ts"
+      ],
+      "@noxil/markdown-core/tables": ["./packages/markdown-core/src/tables.ts"],
+      "@noxil/markdown-core/types": ["./packages/markdown-core/src/types.ts"],
+      "@noxil/markdown-core/*": ["./packages/markdown-core/src/*"],
+      "@noxil/normalization-core": ["./packages/normalization-core/src/index.ts"],
+      "@noxil/normalization-core/agent-id": [
+        "./packages/normalization-core/src/agent-id.ts"
+      ],
+      "@noxil/normalization-core/agent-run-terminal-outcome": [
+        "./packages/normalization-core/src/agent-run-terminal-outcome.ts"
+      ],
+      "@noxil/normalization-core/boolean-coercion": [
+        "./packages/normalization-core/src/boolean-coercion.ts"
+      ],
+      "@noxil/normalization-core/cjk-chars": [
+        "./packages/normalization-core/src/cjk-chars.ts"
+      ],
+      "@noxil/normalization-core/code-points": [
+        "./packages/normalization-core/src/code-points.ts"
+      ],
+      "@noxil/normalization-core/error-coercion": [
+        "./packages/normalization-core/src/error-coercion.ts"
+      ],
+      "@noxil/normalization-core/expect": ["./packages/normalization-core/src/expect.ts"],
+      "@noxil/normalization-core/grapheme": ["./packages/normalization-core/src/grapheme.ts"],
+      "@noxil/normalization-core/json-coercion": [
+        "./packages/normalization-core/src/json-coercion.ts"
+      ],
+      "@noxil/normalization-core/json-schema": [
+        "./packages/normalization-core/src/json-schema.ts"
+      ],
+      "@noxil/normalization-core/json-schema-validator": [
+        "./packages/normalization-core/src/json-schema-validator.ts"
+      ],
+      "@noxil/normalization-core/markdown-plain-text": [
+        "./packages/normalization-core/src/markdown-plain-text.ts"
+      ],
+      "@noxil/normalization-core/mountinfo-path": [
+        "./packages/normalization-core/src/mountinfo-path.ts"
+      ],
+      "@noxil/normalization-core/node-crypto": [
+        "./packages/normalization-core/src/node-crypto.ts"
+      ],
+      "@noxil/normalization-core/number-coercion": [
+        "./packages/normalization-core/src/number-coercion.ts"
+      ],
+      "@noxil/normalization-core/phone-presentation": [
+        "./packages/normalization-core/src/phone-presentation.ts"
+      ],
+      "@noxil/normalization-core/promise-like": [
+        "./packages/normalization-core/src/promise-like.ts"
+      ],
+      "@noxil/normalization-core/record-coerce": [
+        "./packages/normalization-core/src/record-coerce.ts"
+      ],
+      "@noxil/normalization-core/result": [
+        "./packages/normalization-core/src/result.ts"
+      ],
+      "@noxil/normalization-core/session-key-comparison": [
+        "./packages/normalization-core/src/session-key-comparison.ts"
+      ],
+      "@noxil/normalization-core/stable-node-path": [
+        "./packages/normalization-core/src/stable-node-path.ts"
+      ],
+      "@noxil/normalization-core/stable-stringify": [
+        "./packages/normalization-core/src/stable-stringify.ts"
+      ],
+      "@noxil/normalization-core/string-coerce": [
+        "./packages/normalization-core/src/string-coerce.ts"
+      ],
+      "@noxil/normalization-core/string-normalization": [
+        "./packages/normalization-core/src/string-normalization.ts"
+      ],
+      "@noxil/normalization-core/stringified-error": [
+        "./packages/normalization-core/src/stringified-error.ts"
+      ],
+      "@noxil/normalization-core/utf16-slice": [
+        "./packages/normalization-core/src/utf16-slice.ts"
+      ],
+      "@noxil/normalization-core/uuid": ["./packages/normalization-core/src/uuid.ts"],
+      "@noxil/normalization-core/home-dir": [
+        "./packages/normalization-core/src/home-dir.ts"
+      ],
+      "@noxil/normalization-core/*": ["./packages/normalization-core/src/*"],
+      "@noxil/retry": ["./packages/retry/src/index.ts"],
+      "@noxil/worker-runtime": ["./packages/worker-runtime/src/index.ts"],
+      "@noxil/worker-runtime/worker": ["./packages/worker-runtime/src/worker.ts"],
+      "@noxil/worker-runtime/lifecycle": ["./packages/worker-runtime/src/lifecycle.ts"],
+      "@noxil/mermaid-renderer": ["./packages/mermaid-renderer/src/renderer.ts"],
+      "@noxil/session-url-contract": ["./packages/session-url-contract/src/index.ts"],
+      "@noxil/session-url-contract/parse": ["./packages/session-url-contract/src/parse.ts"],
+      "@noxil/session-url-contract/session-key-normalization": [
+        "./packages/session-url-contract/src/session-key-normalization.ts"
+      ],
+      "@noxil/session-url-contract/share-build": [
+        "./packages/session-url-contract/src/share-build.ts"
+      ],
+      "@noxil/session-url-contract/*": ["./packages/session-url-contract/src/*"],
+      "@noxil/workboard-contract": ["./packages/workboard-contract/src/index.ts"],
+      "@noxil/noxil-id-protocol": ["./packages/noxil-id-protocol/src/index.ts"],
+      "@noxil/noxil-id-protocol/testing": ["./packages/noxil-id-protocol/src/testing.ts"],
+      "@noxil/acp-core": ["./packages/acp-core/src/index.ts"],
+      "@noxil/acp-core/meta": ["./packages/acp-core/src/meta.ts"],
+      "@noxil/acp-core/session": ["./packages/acp-core/src/session.ts"],
+      "@noxil/acp-core/session-interaction-mode": [
+        "./packages/acp-core/src/session-interaction-mode.ts"
+      ],
+      "@noxil/acp-core/session-lineage-meta": [
+        "./packages/acp-core/src/session-lineage-meta.ts"
+      ],
+      "@noxil/acp-core/types": ["./packages/acp-core/src/types.ts"],
+      "@noxil/acp-core/runtime/error-text": [
+        "./packages/acp-core/src/runtime/error-text.ts"
+      ],
+      "@noxil/acp-core/runtime/errors": ["./packages/acp-core/src/runtime/errors.ts"],
+      "@noxil/acp-core/runtime/session-identifiers": [
+        "./packages/acp-core/src/runtime/session-identifiers.ts"
+      ],
+      "@noxil/acp-core/runtime/session-identity": [
+        "./packages/acp-core/src/runtime/session-identity.ts"
+      ],
+      "@noxil/acp-core/runtime/types": ["./packages/acp-core/src/runtime/types.ts"],
+      "@noxil/acp-core/*": ["./packages/acp-core/src/*"],
+      "@noxil/terminal-core": ["./packages/terminal-core/src/index.ts"],
+      "@noxil/terminal-core/ansi": ["./packages/terminal-core/src/ansi.ts"],
+      "@noxil/terminal-core/decorative-emoji": [
+        "./packages/terminal-core/src/decorative-emoji.ts"
+      ],
+      "@noxil/terminal-core/health-style": [
+        "./packages/terminal-core/src/health-style.ts"
+      ],
+      "@noxil/terminal-core/links": ["./packages/terminal-core/src/links.ts"],
+      "@noxil/terminal-core/note": ["./packages/terminal-core/src/note.ts"],
+      "@noxil/terminal-core/osc-progress": ["./packages/terminal-core/src/osc-progress.ts"],
+      "@noxil/terminal-core/palette": ["./packages/terminal-core/src/palette.ts"],
+      "@noxil/terminal-core/progress-line": [
+        "./packages/terminal-core/src/progress-line.ts"
+      ],
+      "@noxil/terminal-core/prompt-select-styled": [
+        "./packages/terminal-core/src/prompt-select-styled.ts"
+      ],
+      "@noxil/terminal-core/prompt-select-styled-params": [
+        "./packages/terminal-core/src/prompt-select-styled-params.ts"
+      ],
+      "@noxil/terminal-core/prompt-style": [
+        "./packages/terminal-core/src/prompt-style.ts"
+      ],
+      "@noxil/terminal-core/restore": ["./packages/terminal-core/src/restore.ts"],
+      "@noxil/terminal-core/safe-text": ["./packages/terminal-core/src/safe-text.ts"],
+      "@noxil/terminal-core/stream-writer": [
+        "./packages/terminal-core/src/stream-writer.ts"
+      ],
+      "@noxil/terminal-core/table": ["./packages/terminal-core/src/table.ts"],
+      "@noxil/terminal-core/terminal-link": [
+        "./packages/terminal-core/src/terminal-link.ts"
+      ],
+      "@noxil/terminal-core/theme": ["./packages/terminal-core/src/theme.ts"],
+      "@noxil/terminal-core/*": ["./packages/terminal-core/src/*"],
+      "@noxil/net-policy": ["./packages/net-policy/src/index.ts"],
+      "@noxil/net-policy/ip": ["./packages/net-policy/src/ip.ts"],
+      "@noxil/net-policy/ipv4": ["./packages/net-policy/src/ipv4.ts"],
+      "@noxil/net-policy/redact-sensitive-url": [
+        "./packages/net-policy/src/redact-sensitive-url.ts"
+      ],
+      "@noxil/net-policy/url-protocol": ["./packages/net-policy/src/url-protocol.ts"],
+      "@noxil/net-policy/url-userinfo": ["./packages/net-policy/src/url-userinfo.ts"],
+      "@noxil/net-policy/*": ["./packages/net-policy/src/*"],
+      "@noxil/sdk": ["./packages/sdk/src/index.ts"],
+      "@noxil/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
+      "noxil/plugin-sdk/account-id": ["./src/plugin-sdk/account-id.ts"],
+      "@noxil/*": ["./extensions/*"]
+    }
+  },
+  "include": ["src/**/*", "ui/**/*", "extensions/**/*", "packages/**/*"],
+  "exclude": ["node_modules", "dist", "**/dist/**", "**/*.test-compat.d.ts"]
+}

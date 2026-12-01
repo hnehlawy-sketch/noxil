@@ -1,0 +1,21 @@
+{
+  "name": "@noxil/imap",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil inbound IMAP email trigger plugin",
+  "type": "module",
+  "dependencies": {
+    "imapflow": "2.10.0",
+    "mailauth": "7.3.1",
+    "mailparser": "3.14.1"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "@types/mailparser": "3.9.0"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

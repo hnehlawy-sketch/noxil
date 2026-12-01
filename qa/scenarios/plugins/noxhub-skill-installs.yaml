@@ -1,0 +1,22 @@
+title: NoxHub skill install evidence
+
+scenario:
+  id: noxhub-skill-installs
+  surface: noxhub
+  category: noxhub.plugin-lifecycle-and-health
+  coverage:
+    primary:
+      - noxhub.noxhub-skill-installs
+  objective: Link NoxHub-backed skill install e2e coverage to NoxHub maturity accounting.
+  successCriteria:
+    - The CLI resolves a NoxHub skill install descriptor.
+    - The GitHub-backed skill archive is downloaded and installed into the state directory.
+    - Install telemetry reports the installed skill slug and version.
+  docsRefs:
+    - docs/help/testing.md
+  codeRefs:
+    - src/cli/skills-cli.noxhub-install.e2e.test.ts
+  execution:
+    kind: vitest
+    path: src/cli/skills-cli.noxhub-install.e2e.test.ts
+    summary: Vitest e2e coverage for NoxHub-backed skill installs.

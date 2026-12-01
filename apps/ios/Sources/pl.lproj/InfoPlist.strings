@@ -1,0 +1,32 @@
+/* Noxil source: "Noxil uses Bluetooth to securely set up a nearby ESP device when you choose device setup." */
+"NSBluetoothAlwaysUsageDescription" = "Noxil używa Bluetooth do bezpiecznej konfiguracji pobliskiego urządzenia ESP, gdy wybierzesz opcję konfiguracji urządzenia.";
+/* Noxil source: "Noxil uses your calendars to show events and scheduling context when you enable calendar access." */
+"NSCalendarsFullAccessUsageDescription" = "Noxil używa Twoich kalendarzy do wyświetlania wydarzeń i kontekstu harmonogramu, gdy włączysz dostęp do kalendarza.";
+/* Noxil source: "Noxil uses your calendars to show events and scheduling context when you enable calendar access." */
+"NSCalendarsUsageDescription" = "Noxil używa Twoich kalendarzy do wyświetlania wydarzeń i kontekstu harmonogramu, gdy włączysz dostęp do kalendarza.";
+/* Noxil source: "Noxil uses your calendars to add events when you enable calendar access." */
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Noxil używa Twoich kalendarzy do dodawania wydarzeń, gdy włączysz dostęp do kalendarza.";
+/* Noxil source: "Noxil uses the camera when you scan a Gateway or device setup QR code or ask your paired Gateway or assistant to capture a photo or short video from this iPhone, for example to connect to your Gateway or show your assistant a document, device screen, or workspace." */
+"NSCameraUsageDescription" = "Noxil używa aparatu, gdy skanujesz kod QR konfiguracji Gateway lub urządzenia albo prosisz sparowany Gateway lub asystenta o zrobienie zdjęcia lub nagranie krótkiego filmu tym iPhonem, na przykład aby połączyć się z Gateway lub pokazać asystentowi dokument, ekran urządzenia albo miejsce pracy.";
+/* Noxil source: "Noxil uses your contacts so you can search and reference people while using the assistant." */
+"NSContactsUsageDescription" = "Noxil używa Twoich kontaktów, aby umożliwić wyszukiwanie osób i odwoływanie się do nich podczas korzystania z asystenta.";
+/* Noxil source: "Noxil reads your steps, sleep, resting heart rate, and workouts from the Apple Health app to create summaries you request and send them through your Gateway to your configured AI provider." */
+"NSHealthShareUsageDescription" = "Noxil odczytuje dane o krokach, śnie, tętnie spoczynkowym i treningach z aplikacji Apple Health, aby tworzyć podsumowania na Twoje żądanie i wysyłać je przez Gateway do skonfigurowanego dostawcy AI.";
+/* Noxil source: "Noxil does not write to the Apple Health app. It uses read-only data to create summaries you request and send them through your Gateway to your configured AI provider." */
+"NSHealthUpdateUsageDescription" = "Noxil nie zapisuje danych w aplikacji Apple Health. Korzysta z danych tylko do odczytu, aby tworzyć podsumowania, o które prosisz, i wysyłać je za pośrednictwem Gateway do skonfigurowanego dostawcy AI.";
+/* Noxil source: "Noxil discovers and connects to your Noxil gateway on the local network." */
+"NSLocalNetworkUsageDescription" = "Noxil wykrywa Twój gateway Noxil w sieci lokalnej i łączy się z nim.";
+/* Noxil source: "Noxil can share your location in the background when you enable Always." */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Noxil może udostępniać Twoje położenie w tle, gdy włączysz opcję Zawsze.";
+/* Noxil source: "Noxil uses your location when you allow location sharing." */
+"NSLocationWhenInUseUsageDescription" = "Noxil używa Twojej lokalizacji, gdy zezwolisz na jej udostępnianie.";
+/* Noxil source: "Noxil uses the microphone for realtime chat, voice wake, push-to-talk, and voice notes." */
+"NSMicrophoneUsageDescription" = "Noxil używa mikrofonu do czatu w czasie rzeczywistym, aktywacji głosowej, funkcji „naciśnij, aby mówić” i notatek głosowych.";
+/* Noxil source: "Noxil may use motion data to support device-aware interactions and automations." */
+"NSMotionUsageDescription" = "Noxil może używać danych o ruchu do obsługi interakcji i automatyzacji uwzględniających urządzenie.";
+/* Noxil source: "Noxil lets your assistant read photos you allow and lets you choose photos to share." */
+"NSPhotoLibraryUsageDescription" = "Noxil umożliwia asystentowi odczytywanie zdjęć, na które zezwolisz, oraz pozwala wybierać zdjęcia do udostępnienia.";
+/* Noxil source: "Noxil uses your reminders to list, add, and complete tasks when you enable reminders access." */
+"NSRemindersFullAccessUsageDescription" = "Noxil używa Twoich przypomnień do wyświetlania, dodawania i oznaczania zadań jako ukończone, gdy włączysz dostęp do przypomnień.";
+/* Noxil source: "Noxil uses on-device speech recognition for talk mode and voice wake." */
+"NSSpeechRecognitionUsageDescription" = "Noxil używa rozpoznawania mowy na urządzeniu w trybie rozmowy i do aktywacji głosowej.";

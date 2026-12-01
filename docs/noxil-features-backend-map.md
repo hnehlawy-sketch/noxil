@@ -1,0 +1,56 @@
+# Noxil: feature to backend method map (verified against the method registry)
+
+Rule used here: a method is listed only if its name exists in `src/gateway/methods/core-descriptors*.ts` or is registered by a bundled extension. Names are checked by `src/noxil/features-map.test.ts`. Parameter shapes live in `packages/gateway-protocol/src/schema/*` (file named per row). "Existing" = already in the repo from upstream. "Noxil" = added by the Noxil backend. Nothing here needs a paid service. None of it has been run against a live gateway (the full build does not fit the 2 GB build box); see the report for what was run.
+
+## Chat features
+| Feature | Backend | Source of truth |
+|---|---|---|
+| Send / abort / history | `chat.send`, `chat.abort`, `chat.history`, `chat.message.get` | schema/logs-chat.ts |
+| Live streaming of answers | event stream with states `status`, `delta` (`deltaText`, `replace`), `final`, `aborted`, `error` | ChatEventSchema in schema/logs-chat.ts |
+| Thinking / reasoning level | `sessions.patch` fields `thinkingLevel`, `reasoningLevel`, `verboseLevel`, `traceLevel` | schema/sessions-patch.ts |
+| Tool-call display | activity items (`phase` start/update/end, `title`, `status`, `toolCallId`, `error`, `summary`) and `chat.toolTitles` for readable titles | schema/logs-chat.ts |
+| Model picker per chat | `models.list`, then `sessions.patch` field `model` (null = follow routing); `sessions.create` also takes `model` | schema/sessions-patch.ts, sessions-create.ts |
+| Model fallback chain (per agent) | `agents.list` (returns `model.primary` and `model.fallbacks`), `agents.update` with `model: {primary, fallbacks[]}` | schema/agents-models-skills.ts |
+| Provider keys | `noxil.keys.list/save/test/remove`, `models.authSetApiKey`, `models.authStatus`, `models.probe` | schema/models-auth.ts |
+| Usage and cost | `usage.status`, `usage.cost` | |
+
+## Agents, goals, autopilot
+| Feature | Backend | Notes |
+|---|---|---|
+| Agents CRUD | `agents.list`, `agents.create`, `agents.update`, `agents.delete`, `agents.files.list/get/set` | schema/agents-create.ts |
+| Goal (autopilot) control | `sessions.goal.update` (actions replace, edit, pause, resume, complete, block), `sessions.goal.clear` | Goals are STARTED by the `/goal` chat command (src/auto-reply/reply/commands-goal.ts). There is no start method. Statuses: active, paused, blocked, usage_limited, budget_limited, complete. schema/sessions-goal.ts |
+| Scheduled automations | `cron.add`, `cron.update`, `cron.run`, `cron.bind` | schema/cron.ts |
+| Workflow templates | `noxil.templates.list`, `noxil.templates.instantiate` (Noxil) | returns ready `cron.add` params |
+| Task suggestions | `taskSuggestions.list`, `taskSuggestions.create`, `taskSuggestions.accept`, `taskSuggestions.dismiss` | |
+
+## Memory
+`memory.search`, `memory.get`, `memory.status`, `memory.search.owner`, `doctor.memory.status`, `doctor.memory.dreamDiary`. Bundled engines: extensions/memory-core, memory-lancedb, memory-wiki.
+
+## Deep research
+Bundled plugin `deep-research` (default on). Gateway view methods registered by the plugin: `deep-research.view.v1.list`, `deep-research.view.v1.read`, `deep-research.view.v1.start`, `deep-research.view.v1.cancel`, `deep-research.view.v1.resume`. They need `operator.write`, an admitted chat session, and the opaque incarnation returned by `list` for start/cancel/resume (see extensions/deep-research/README.md). Uses the user's own model keys and `web_search`/`web_fetch`.
+
+## Browser agent and computer use
+`computer.status`, `computer.invoke` (commands `screen.snapshot`, `computer.act`; needs `generation` and `idempotencyKey`), `desktop.observe`, `desktop.launch`, `desktop.release`. Plugins: extensions/browser, cua-computer. schema/computer.ts.
+
+## Voice and meetings
+Voice assistant: `talk.client.create`, `talk.client.say`, `talk.client.transcript`, `talk.client.steer`, `talk.client.close`, `talk.session.create`, `talk.session.appendAudio`, `talk.session.close`, `talk.speak`, `talk.catalog`, `talk.config`, `talk.mode`, `talk.voice.get`, `talk.voice.set`, `voicewake.get`, `voicewake.set`. Text to speech: `tts.status`, `tts.providers`, `tts.convert`, `tts.speak`, `tts.setProvider`, `tts.setPersona`, `tts.enable`, `tts.disable`. Meetings and transcripts: `transcripts.list`, `transcripts.get`, `transcripts.summarize`, `transcripts.export`, `transcripts.status`. Meeting plugins: extensions/google-meet, zoom-meetings, teams-meetings. Local speech options exist (extensions/tts-local-cli, onnx, llama-cpp, ollama).
+
+## Sandbox
+Per-agent sandbox settings live in config (`config.get`, `config.patch`, `config.schema.lookup`; agent defaults key `sandbox`, schema src/config/zod-schema.agent-runtime.ts). Approvals: `exec.approvals.get`, `exec.approvals.set`, `exec.approval.list`, `exec.approval.resolve`. Terminal tells you if a shell is confined (`confined` in `terminal.list`). Isolated environments: `environments.list`, `environments.create`, `environments.status`, `environments.destroy`, `environments.session.exec`.
+
+## Channels
+`channels.status`, `channels.start`, `channels.stop`, `channels.logout`, `channels.pairing.list`, `channels.pairing.approve`, `channels.pairing.dismiss`. schema/channel-pairing.ts. Channel plugins: whatsapp, telegram, slack, discord, imessage, signal, imap and more under extensions/.
+
+## Logs, settings, status
+`logs.tail` (cursor, limit, maxBytes; returns lines, cursor, truncated, reset), `diagnostics.stability`, `health`, `status`, `system.info`, `config.get`, `config.patch`, `config.schema`.
+
+## Coding workspace (file tree, editor, terminal, preview, agent chat)
+| Part | Backend | Notes |
+|---|---|---|
+| Agent chat that edits code | `sessions.create`, `chat.send`, event stream above | the agent works in its workspace directory |
+| File tree | `noxil.workspace.tree` (Noxil, depth up to 8, skips node_modules contents), also `sessions.files.list`, `agents.workspace.list` | |
+| Open / edit file | `noxil.workspace.read` returns `{content, hash}`; save with `noxil.workspace.write` `{path, content, expectedHash}`; conflict error `details.code = "conflict"` with `currentHash` | |
+| New file / folder / rename / delete | `noxil.workspace.write` WITHOUT expectedHash (creates, fails if it exists), `noxil.workspace.mkdir`, `noxil.workspace.rename`, `noxil.workspace.delete` | upstream `sessions.files.set` can only overwrite existing files, which is why these were added |
+| Search in files | `noxil.workspace.search` | plain text, case-insensitive |
+| Terminal | `terminal.open` (cols, rows, optional agentId/sessionKey), `terminal.input`, `terminal.resize`, `terminal.attach`, `terminal.list`, `terminal.close` | output arrives as events; schema/terminal.ts |
+| Live preview | static HTML: `sessions.files.preview` + `sessions.files.assets`; a running dev server: `portal.open` (port) and `portal.list` | re-request preview when files change |

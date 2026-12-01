@@ -1,0 +1,32 @@
+import type { NoxilStateDatabaseOptions } from "../state/noxil-state-db.js";
+import {
+  withNoxilStateLeaseAsync,
+  type NoxilStateAsyncLeaseContext,
+} from "../state/noxil-state-lease.js";
+import { captureNoxilStateWorkerContext } from "../state/noxil-state-worker-context.js";
+
+const MCP_LIFECYCLE_LEASE_SCOPE = "core:claw-mcp-lifecycle";
+const MCP_LIFECYCLE_LEASE_MS = 5 * 60_000;
+const MCP_LIFECYCLE_WAIT_MS = 10 * 60_000;
+
+type McpLifecycleLeaseOptions = Pick<NoxilStateDatabaseOptions, "env" | "path">;
+
+/** Serialize ownership decisions and global config mutations for one MCP server. */
+export async function withMcpLifecycleLease<T>(
+  name: string,
+  options: McpLifecycleLeaseOptions,
+  run: (lease: NoxilStateAsyncLeaseContext) => Promise<T>,
+): Promise<T> {
+  return await withNoxilStateLeaseAsync(
+    {
+      scope: MCP_LIFECYCLE_LEASE_SCOPE,
+      key: name.trim(),
+      leaseMs: MCP_LIFECYCLE_LEASE_MS,
+      waitMs: MCP_LIFECYCLE_WAIT_MS,
+      leaseLabel: "Template MCP lifecycle lease",
+      operationLabel: "templates.mcp.lifecycle.lease",
+    },
+    captureNoxilStateWorkerContext(options),
+    run,
+  );
+}

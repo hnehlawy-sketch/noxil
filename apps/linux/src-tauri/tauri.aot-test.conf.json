@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Noxil-Tauri AOT",
+  "identifier": "ai.noxil.tauri.aot",
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["noxil-aot"]
+      }
+    },
+    "updater": {
+      "endpoints": []
+    }
+  },
+  "bundle": {
+    "createUpdaterArtifacts": false,
+    "macOS": {
+      "minimumSystemVersion": "26.2",
+      "entitlements": "aot-test.entitlements.plist"
+    }
+  }
+}

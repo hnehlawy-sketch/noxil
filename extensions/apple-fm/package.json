@@ -1,0 +1,27 @@
+{
+  "name": "@noxil/apple-fm-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil on-device Apple Foundation Models provider",
+  "type": "module",
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "noxilVersion": "2026.11.12",
+      "staticAssets": [
+        {
+          "source": "./assets/AppleFoundationModels.swift",
+          "output": "assets/AppleFoundationModels.swift"
+        }
+      ]
+    }
+  }
+}

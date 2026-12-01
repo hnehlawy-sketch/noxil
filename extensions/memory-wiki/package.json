@@ -1,0 +1,54 @@
+{
+  "name": "@noxil/memory-wiki",
+  "version": "2026.11.12",
+  "description": "Noxil persistent wiki plugin",
+  "type": "module",
+  "dependencies": {
+    "mdast-util-from-markdown": "2.1.0",
+    "typebox": "1.4.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@noxil/memory-core": "workspace:*",
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/memory-wiki",
+      "npmSpec": "@noxil/memory-wiki",
+      "defaultChoice": "noxhub",
+      "minHostVersion": ">=2026.9.4"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "bundledDist": true,
+      "noxilVersion": "2026.11.12",
+      "workerEntries": [
+        "./src/query-reader.worker.ts"
+      ]
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: noxil
+    runtime: docker
+    plan: starter
+    # The image CMD has no --allow-unconfigured, so a fresh disk with no
+    # noxil.json exits before binding. Render has no shell before the first
+    # boot, so the flag has to come from the blueprint.
+    dockerCommand: node noxil.mjs gateway --allow-unconfigured
+    healthCheckPath: /startupz
+    envVars:
+      - key: NOXIL_GATEWAY_PORT
+        value: "8080"
+      - key: NOXIL_STATE_DIR
+        value: /data/.noxil
+      - key: NOXIL_WORKSPACE_DIR
+        value: /data/workspace
+      - key: NOXIL_GATEWAY_TOKEN
+        generateValue: true
+    disk:
+      name: noxil-data
+      mountPath: /data
+      sizeGB: 1

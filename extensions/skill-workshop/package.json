@@ -1,0 +1,19 @@
+{
+  "name": "@noxil/skill-workshop",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil Skill Workshop plugin",
+  "type": "module",
+  "dependencies": {
+    "@noxil/gateway-protocol": "workspace:*",
+    "typebox": "1.4.3"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

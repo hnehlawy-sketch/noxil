@@ -1,0 +1,12 @@
+{
+  "name": "@noxil/lmstudio-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil LM Studio provider plugin",
+  "type": "module",
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "signingRepo": "git@github.com:noxil/apps-signing.git",
+  "signingBranch": "main",
+  "assetPath": "android/noxil",
+  "uploadKeystoreEncryptedFile": "upload-keystore.jks.enc",
+  "gradlePropertiesEncryptedFile": "gradle.properties.enc",
+  "apkCertificateSha256": "80dbc62315ea216dd6e8a7060735a866ddc464a48ed50fef29ff0550468b9a63",
+  "materializedRoot": "apps/android/build/release-signing",
+  "gradlePropertyNames": [
+    "NOXIL_ANDROID_STORE_FILE",
+    "NOXIL_ANDROID_STORE_PASSWORD",
+    "NOXIL_ANDROID_KEY_ALIAS",
+    "NOXIL_ANDROID_KEY_PASSWORD"
+  ]
+}

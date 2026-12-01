@@ -1,0 +1,53 @@
+{
+  "name": "@noxil/memory-lancedb",
+  "version": "2026.11.12",
+  "description": "Noxil LanceDB-backed long-term memory plugin with auto-recall, auto-capture, and vector search.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "dependencies": {
+    "apache-arrow": "21.2.0",
+    "openai": "7.47.0",
+    "typebox": "1.4.3"
+  },
+  "devDependencies": {
+    "@lancedb/lancedb": "0.41.0",
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "optionalDependencies": {
+    "@lancedb/lancedb-darwin-arm64": "0.41.0",
+    "@lancedb/lancedb-linux-arm64-gnu": "0.41.0",
+    "@lancedb/lancedb-linux-arm64-musl": "0.41.0",
+    "@lancedb/lancedb-linux-x64-gnu": "0.41.0",
+    "@lancedb/lancedb-linux-x64-musl": "0.41.0",
+    "@lancedb/lancedb-win32-arm64-msvc": "0.41.0",
+    "@lancedb/lancedb-win32-x64-msvc": "0.41.0"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/memory-lancedb",
+      "npmSpec": "@noxil/memory-lancedb",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.5.31"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12",
+      "workerEntries": [
+        "./memory-stats.worker.ts"
+      ]
+    },
+    "release": {
+      "bundleRuntimeDependencies": false,
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

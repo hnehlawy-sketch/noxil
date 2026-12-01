@@ -1,0 +1,34 @@
+// Default signing values for shared/repo builds.
+// Auto-selected local team overrides live in .local-signing.xcconfig (git-ignored).
+// Manual local overrides can go in LocalSigning.xcconfig (git-ignored).
+
+#include "build/Version.xcconfig"
+
+NOXIL_CODE_SIGN_STYLE = Manual
+NOXIL_CODE_SIGN_IDENTITY = Apple Development
+NOXIL_CODE_SIGN_ENTITLEMENTS = Sources/Noxil.entitlements
+NOXIL_DEVELOPMENT_TEAM = FWJYW4S8P8
+
+NOXIL_APP_BUNDLE_ID = ai.noxilfoundation.app
+NOXIL_SHARE_BUNDLE_ID = ai.noxilfoundation.app.share
+NOXIL_APP_GROUP_ID = group.ai.noxilfoundation.app.shared
+NOXIL_WATCH_APP_BUNDLE_ID = ai.noxilfoundation.app.watchkitapp
+NOXIL_ACTIVITY_WIDGET_BUNDLE_ID = ai.noxilfoundation.app.activitywidget
+NOXIL_APNS_ENTITLEMENT_ENVIRONMENT = development
+
+NOXIL_APP_PROFILE = ai.noxilfoundation.app Development
+NOXIL_SHARE_PROFILE = ai.noxilfoundation.app.share Development
+NOXIL_ACTIVITY_WIDGET_PROFILE =
+NOXIL_WATCH_APP_PROFILE =
+
+// Keep local includes after defaults: xcconfig is evaluated top-to-bottom,
+// so later assignments in local files override the defaults above.
+#include? ".local-signing.xcconfig"
+#include? "LocalSigning.xcconfig"
+
+// Debug products install alongside release products and keep their app-group data separate.
+NOXIL_DEBUG_APP_BUNDLE_ID = $(NOXIL_APP_BUNDLE_ID).debug
+NOXIL_DEBUG_SHARE_BUNDLE_ID = $(NOXIL_DEBUG_APP_BUNDLE_ID).share
+NOXIL_DEBUG_ACTIVITY_WIDGET_BUNDLE_ID = $(NOXIL_DEBUG_APP_BUNDLE_ID).activitywidget
+NOXIL_DEBUG_WATCH_APP_BUNDLE_ID = $(NOXIL_DEBUG_APP_BUNDLE_ID).watchkitapp
+NOXIL_DEBUG_APP_GROUP_ID = $(NOXIL_APP_GROUP_ID).debug

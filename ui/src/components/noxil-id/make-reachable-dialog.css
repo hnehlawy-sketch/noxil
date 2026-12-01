@@ -1,0 +1,408 @@
+noxil-modal-dialog.noxil-id-setup-dialog {
+  --noxil-modal-height-limit: calc(100dvh - min(128px, 16dvh) - 24px);
+}
+
+/* Keep the title in place as the name, kit, and progress bodies change height. */
+.noxil-id-setup-dialog > .oc-modal-dialog {
+  margin-block: min(128px, 16dvh) auto;
+}
+
+.noxil-id-setup > .oc-dialog__body {
+  padding-top: 14px;
+}
+
+.noxil-id-setup noxil-modal-actions {
+  margin-top: -4px;
+}
+
+.noxil-id-setup p {
+  margin: 0;
+}
+
+.noxil-id-setup__field {
+  display: grid;
+  gap: 6px;
+}
+
+.noxil-id-setup__field > label {
+  color: var(--text-strong);
+  font-weight: 500;
+  font-size: var(--control-ui-text-sm);
+}
+
+.noxil-id-setup__field + .noxil-id-setup__field {
+  margin-top: 2px;
+}
+
+.noxil-id-setup__inline {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.noxil-id-setup__inline input {
+  flex: 1;
+  min-width: 0;
+}
+
+.noxil-id-setup__inline a {
+  flex-shrink: 0;
+  height: auto;
+  min-height: 0;
+  padding-block: 0;
+}
+
+.noxil-id-setup__status {
+  min-height: 18px;
+  color: var(--muted);
+  font-size: var(--control-ui-text-xs);
+  line-height: 18px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.noxil-id-setup__address {
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.noxil-id-setup__status details {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.noxil-id-setup__status summary {
+  width: max-content;
+  cursor: var(--cursor-action);
+}
+
+.noxil-id-setup__status.is-error {
+  color: var(--danger);
+}
+
+.noxil-id-kit__lead {
+  display: grid;
+  gap: 2px;
+  font-size: var(--control-ui-text-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.noxil-id-kit__lead > :first-child {
+  color: var(--text-strong);
+  font-size: var(--control-ui-text-md);
+  line-height: 20px;
+}
+
+.noxil-id-kit__lead strong {
+  font-weight: 600;
+}
+
+.noxil-id-setup #noxil-recovery-kit {
+  display: grid;
+  gap: 12px;
+}
+
+.noxil-id-kit {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+}
+
+.noxil-id-kit .field {
+  gap: 6px;
+}
+
+.noxil-id-kit .field > label {
+  color: var(--text-strong);
+  font-size: var(--control-ui-text-sm);
+  font-weight: 500;
+}
+
+.noxil-id-kit__secret {
+  letter-spacing: 0.04em;
+}
+
+.noxil-id-kit .row {
+  gap: 8px;
+  align-items: stretch;
+}
+
+.noxil-id-kit .row > .btn {
+  padding-block: 0;
+}
+
+.noxil-id-kit .muted {
+  font-size: var(--control-ui-text-xs);
+  line-height: 16px;
+}
+
+.noxil-id-kit .oc-dialog__row {
+  min-height: 26px;
+}
+
+.noxil-id-kit .oc-dialog__row > :last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.noxil-id-kit .oc-dialog__rows {
+  gap: 0;
+}
+
+.noxil-id-kit__account {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.noxil-id-kit__warning {
+  font-size: var(--control-ui-text-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.noxil-id-kit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.noxil-id-kit__saved.field.checkbox {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: var(--control-ui-text-sm);
+  cursor: var(--cursor-action);
+}
+
+#noxil-recovery-kit > .noxil-id-setup__status {
+  margin-top: -4px;
+}
+
+#noxil-recovery-kit > .noxil-id-setup__status:empty {
+  display: none;
+}
+
+.noxil-id-kit__exported {
+  color: var(--ok);
+}
+
+.noxil-id-kit__exported svg {
+  width: 14px;
+  height: 14px;
+}
+
+.noxil-id-kit__saved input.oc-checkbox {
+  margin: 0;
+  border-radius: var(--radius-sm);
+}
+
+.noxil-id-linking__title {
+  font-size: var(--control-ui-text-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.noxil-id-linking__title.is-error {
+  color: var(--danger);
+}
+
+.noxil-id-steps {
+  display: grid;
+  margin: 14px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.noxil-id-steps__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 38px;
+  padding: 0 8px 0 14px;
+  color: var(--text);
+  font-size: var(--control-ui-text-sm);
+  line-height: 18px;
+}
+
+.noxil-id-steps__item[data-state="waiting"] {
+  color: var(--muted);
+}
+
+.noxil-id-steps__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.noxil-id-steps__mark,
+.noxil-id-steps__info {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+}
+
+.noxil-id-steps__item[data-state="waiting"] .noxil-id-steps__mark {
+  opacity: 0.55;
+}
+
+.noxil-id-steps__mark svg,
+.noxil-id-setup__spinner {
+  width: 15px;
+  height: 15px;
+}
+
+.noxil-id-steps__item[data-state="done"] .noxil-id-steps__mark {
+  color: var(--ok);
+}
+
+.noxil-id-steps__item[data-state="running"] .noxil-id-steps__mark {
+  color: var(--text);
+}
+
+.noxil-id-setup .btn > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.noxil-id-steps__item[data-state="warning"] .noxil-id-steps__mark {
+  color: var(--warn);
+}
+
+.noxil-id-steps__info {
+  color: inherit;
+  cursor: var(--cursor-action);
+  transition: background 140ms ease;
+}
+
+.noxil-id-steps__info:hover,
+.noxil-id-steps__info:focus-visible,
+.noxil-id-steps__tooltip[open] .noxil-id-steps__info {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.noxil-id-steps__info:focus-visible {
+  outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+  outline-offset: 1px;
+}
+
+.noxil-id-steps__tooltip {
+  --noxil-tooltip-max-width: min(292px, calc(100dvw - 16px));
+  --noxil-tooltip-padding: 8px 10px;
+  --noxil-tooltip-border-radius: 10px;
+  --noxil-tooltip-background-color: var(--popover);
+  --noxil-tooltip-shadow: 0 0 0 1px var(--border), 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.noxil-id-steps__tip {
+  display: grid;
+  gap: 5px;
+  color: var(--text);
+  font-size: var(--control-ui-text-xs);
+  font-weight: 400;
+  line-height: 17px;
+  text-wrap: pretty;
+}
+
+.noxil-id-steps__tip code {
+  display: block;
+  max-height: 112px;
+  padding: 0;
+  overflow: auto;
+  background: none;
+  color: var(--muted);
+  font: 11px/16px var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  scrollbar-width: thin;
+}
+
+.noxil-id-setup__spinner {
+  animation: noxil-id-setup-spin 0.9s linear infinite;
+}
+
+@keyframes noxil-id-setup-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noxil-id-setup__spinner {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+.noxil-id-steps__item[data-state="failed"] .noxil-id-steps__mark {
+  color: var(--danger);
+}
+
+.noxil-id-setup .oc-dialog__close {
+  transition: opacity 140ms ease;
+}
+
+.noxil-id-setup[data-noclose] .oc-dialog__close {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.noxil-id-setup__enter {
+  animation: noxil-id-setup-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.noxil-id-setup__status.is-in > * {
+  animation: noxil-id-setup-in 200ms ease both;
+}
+
+.noxil-id-steps__mark.chg {
+  animation: noxil-id-setup-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes noxil-id-setup-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@keyframes noxil-id-setup-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noxil-id-setup .oc-dialog__close {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0.01ms !important;
+  }
+
+  .noxil-id-setup__enter,
+  .noxil-id-setup__status.is-in > *,
+  .noxil-id-steps__mark.chg {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0.01ms !important;
+  }
+}

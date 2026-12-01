@@ -1,0 +1,100 @@
+{
+  "name": "@noxil/facetime",
+  "version": "2026.11.12",
+  "description": "Experimental FaceTime realtime voice carrier for Noxil agents",
+  "license": "MIT",
+  "author": "Noxil contributors",
+  "homepage": "https://docs.noxil.invalid/plugins/facetime",
+  "bugs": {
+    "url": "https://github.com/hnehlawy-sketch/noxil/issues"
+  },
+  "keywords": [
+    "facetime",
+    "noxil",
+    "noxil-plugin",
+    "realtime-voice"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil",
+    "directory": "extensions/facetime"
+  },
+  "files": [
+    "assets/icon.png",
+    "assets/activity.svg",
+    "doctor-contract-api.ts",
+    "index.ts",
+    "runtime-api.ts",
+    "src",
+    "docs/phase1-verification.md",
+    "helper-endpoint.json",
+    "scripts/commit-driver-transaction.sh",
+    "scripts/ensure-helper-ipc-key.sh",
+    "scripts/inject-helper-terminal.sh",
+    "scripts/inject-helper.sh",
+    "scripts/install-driver-root.sh",
+    "scripts/install-driver.applescript",
+    "scripts/install-driver.sh",
+    "scripts/remove-user-artifacts.sh",
+    "scripts/stage-helper.sh",
+    "scripts/verify-native-helper.sh",
+    "scripts/verify-xcode-trust.sh",
+    "skills/facetime/SKILL.md",
+    "skills/facetime/agents/openai.yaml",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "noxil.plugin.json"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "type": "module",
+  "scripts": {
+    "install:driver": "bash scripts/install-driver.sh",
+    "uninstall:driver": "bash scripts/install-driver.sh --uninstall",
+    "inject:helper": "bash scripts/inject-helper.sh",
+    "inject:helper:terminal": "bash scripts/inject-helper-terminal.sh"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "noxil": "workspace:*"
+  },
+  "peerDependencies": {
+    "noxil": ">=2026.11.12"
+  },
+  "peerDependenciesMeta": {
+    "noxil": {
+      "optional": true
+    }
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/facetime",
+      "npmSpec": "@noxil/facetime",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.10.3",
+      "allowInvalidConfigRecovery": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "bundledDist": false,
+      "noxilVersion": "2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

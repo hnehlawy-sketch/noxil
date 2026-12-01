@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="ask_noxil_query_patterns">
+        <item>"اسأل Noxil %1$s"</item>
+        <item>"اطلب من Noxil أن %1$s"</item>
+        <item>"افتح Noxil واطرح %1$s"</item>
+    </string-array>
+</resources>

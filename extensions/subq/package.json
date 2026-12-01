@@ -1,0 +1,35 @@
+{
+  "name": "@noxil/subq",
+  "version": "2026.11.12",
+  "description": "Noxil SubQ Snap decision provider",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "npmSpec": "@noxil/subq",
+      "noxhubSpec": "noxhub:@noxil/subq",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.10.3"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "bundledDist": false,
+      "noxilVersion": "2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@noxil/mxc-sandbox",
+  "version": "2026.11.12",
+  "description": "Noxil MXC sandbox execution plugin for MXC-capable hosts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "dependencies": {
+    "@microsoft/mxc-sdk": "0.9.0",
+    "zod": "4.6.7"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/mxc-sandbox",
+      "npmSpec": "@noxil/mxc-sandbox",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.11"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "build": {
+      "noxilVersion": "2026.11.12",
+      "bundledDist": false,
+      "staticAssets": [
+        {
+          "source": "./src/mxc-spawn-launcher.mjs",
+          "output": "mxc-spawn-launcher.mjs"
+        }
+      ]
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  }
+}

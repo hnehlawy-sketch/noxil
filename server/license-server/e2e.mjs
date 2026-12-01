@@ -1,0 +1,24 @@
+// End-to-end check: server mints a token, the client-side verifier accepts it. Run: node --experimental-strip-types server/license-server/e2e.mjs
+import assert from "node:assert/strict";
+process.env.NOXIL_DEV_CODES = "1";
+const { createLicenseServer, setPlan, publicKeyPem } = await import("./server.mjs");
+const { verifyNoxilToken, resolveNoxilEntitlement } = await import(process.env.NOXIL_TOKEN_TS ?? "../../src/noxil/license/token.ts");
+const srv = createLicenseServer().listen(0, "127.0.0.1"); await new Promise((r) => srv.once("listening", r));
+const base = `http://127.0.0.1:${srv.address().port}`;
+const post = async (p, b, h = {}) => (await fetch(base + p, { method: "POST", headers: { "content-type": "application/json", ...h }, body: JSON.stringify(b) })).json();
+const login = await post("/v1/auth/login", { email: "a@b.co" });
+assert.ok(login.devCode);
+assert.equal((await post("/v1/auth/verify", { email: "a@b.co", code: "000000" })).error, "invalid_code");
+const { session } = await post("/v1/auth/verify", { email: "a@b.co", code: login.devCode });
+const keys = { k1: publicKeyPem };
+let { token } = await post("/v1/license/refresh", { deviceId: "d1" }, { authorization: `Bearer ${session}` });
+let v = verifyNoxilToken(token, keys, { deviceId: "d1" }); assert.ok(v.ok);
+assert.equal(resolveNoxilEntitlement(v.payload, Math.floor(Date.now() / 1000)).plan, "free");
+setPlan("a@b.co", "pro", Math.floor(Date.now() / 1000) + 10 * 86400);
+({ token } = await post("/v1/license/refresh", { deviceId: "d1" }, { authorization: `Bearer ${session}` }));
+v = verifyNoxilToken(token, keys, { deviceId: "d1" }); assert.ok(v.ok);
+const ent = resolveNoxilEntitlement(v.payload, Math.floor(Date.now() / 1000));
+assert.equal(ent.plan, "pro"); assert.equal(ent.features.size, 10);
+assert.equal(verifyNoxilToken(token, keys, { deviceId: "other" }).error, "device-mismatch");
+assert.equal((await post("/v1/license/refresh", {}, {})).error, "unauthorized");
+srv.close(); console.log("e2e ok");

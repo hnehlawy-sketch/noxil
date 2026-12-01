@@ -1,0 +1,23 @@
+{
+  "name": "noxil-inline-incident-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "controlUi": "./control-ui.ts"
+  },
+  "scripts": {
+    "build": "noxil plugins build --root .",
+    "validate": "noxil plugins validate --root ."
+  },
+  "peerDependencies": {
+    "noxil": "*"
+  },
+  "devDependencies": {
+    "noxil": "workspace:*",
+    "esbuild": "0.28.2"
+  }
+}

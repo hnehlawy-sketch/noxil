@@ -1,0 +1,10 @@
+{
+  "name": "@noxil/image-generation-core",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil image generation runtime package",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  }
+}

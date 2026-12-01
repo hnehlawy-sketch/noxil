@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/together-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil Together provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

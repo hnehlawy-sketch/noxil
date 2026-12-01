@@ -1,0 +1,64 @@
+# Noxil slim CI: install, typecheck, build, test on GitHub-hosted free runners.
+# Works on the GitHub Free plan (private repos draw from the included $12/mo
+# compute budget; a 16 GB ubuntu-24.04 runner has enough RAM for the build,
+# unlike small local boxes). No self-hosted runner pool required.
+name: noxil-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: "Run the full test suite (slow)"
+        required: true
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+
+concurrency:
+  group: noxil-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: true
+  NOXIL_FEATURE_GATING: "off"
+
+jobs:
+  build-typecheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      # Lockfile was regenerated once after the Noxil codemod; do not freeze.
+      - run: pnpm install --no-frozen-lockfile
+      - name: Typecheck (all types, incl. test types)
+        run: pnpm check:timed:all-types
+      - name: Build
+        run: pnpm build
+
+  test:
+    needs: build-typecheck
+    if: github.event_name != 'workflow_dispatch' || inputs.run_tests == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --no-frozen-lockfile
+      - name: Test suite
+        run: pnpm test

@@ -1,0 +1,220 @@
+import { EventEmitter } from "node:events";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import {
+  isGatewayWorkAdmissionClosed,
+  resetGatewayWorkAdmission,
+} from "../process/gateway-work-admission.js";
+import { captureFullEnv, withEnv } from "../test-utils/env.js";
+import { mockProcessPlatform } from "../test-utils/vitest-spies.js";
+import { hasPendingGatewayRestart } from "./restart-pending.js";
+
+const spawnSyncMock = vi.hoisted(() => vi.fn());
+const spawnMock = vi.hoisted(() => vi.fn());
+
+const launchdArgs = ["/usr/bin/node", "/state/git-install/noxil-launcher.mjs", "gateway"];
+function launchdPrint(args = launchdArgs, port?: string) {
+  const uid = typeof process.getuid === "function" ? process.getuid() : 501;
+  return {
+    status: 0,
+    stdout: [
+      `gui/${uid}/ai.noxil.gateway = {`,
+      `\tprogram = ${args[0]}`,
+      "\targuments = {",
+      ...args.map((arg) => `\t\t${arg}`),
+      "\t}",
+      "\tenvironment = {",
+      "\t\tXPC_SERVICE_NAME => ai.noxil.gateway",
+      "\t\tOSLogRateLimit => 64",
+      ...(port ? [`\t\tNOXIL_GATEWAY_PORT => ${port}`] : []),
+      "\t}",
+      "}",
+    ].join("\n"),
+  };
+}
+
+vi.mock("node:child_process", async () => {
+  const { mockNodeBuiltinModule } = await import("noxil/plugin-sdk/test-node-mocks");
+  return mockNodeBuiltinModule(
+    () => vi.importActual<typeof import("node:child_process")>("node:child_process"),
+    {
+      spawnSync: (...args: unknown[]) => spawnSyncMock(...args),
+      spawn: (...args: unknown[]) => spawnMock(...args),
+    } as Partial<typeof import("node:child_process")>,
+  );
+});
+
+// mock-isolation: Keep restart path resolution in the synthetic test state directory.
+vi.mock("../config/paths.js", () => ({
+  resolveGatewayPort: () => 18789,
+  resolveStateDir: (env: NodeJS.ProcessEnv = process.env) =>
+    env.NOXIL_STATE_DIR ?? "/tmp/noxil-state",
+}));
+
+const {
+  consumeGatewayRestartAuthorization,
+  normalizeGatewayRestartDelayMs,
+  requestGatewayRestartWithSignalAdmission,
+  resetGatewayRestartStateForInProcessRestart,
+  scheduleGatewayRestart,
+  triggerNoxilRestart,
+} = await import("./restart.js");
+
+const envSnapshot = captureFullEnv();
+
+beforeEach(() => {
+  spawnSyncMock.mockReset();
+  spawnMock
+    .mockReset()
+    .mockImplementation(() => Object.assign(new EventEmitter(), { pid: 12345, unref: vi.fn() }));
+});
+
+afterEach(() => {
+  resetGatewayRestartStateForInProcessRestart();
+  resetGatewayWorkAdmission();
+  vi.useRealTimers();
+  envSnapshot.restore();
+  vi.restoreAllMocks();
+});
+
+it.each([0, 37])("handles launchctl bootstrap status %s", (bootstrapStatus) => {
+  mockProcessPlatform("darwin");
+  withEnv(
+    { VITEST: undefined, NODE_ENV: undefined, HOME: "/Users/test", NOXIL_PROFILE: "default" },
+    () => {
+      const failure = { status: 1, stdout: "" };
+      spawnSyncMock.mockImplementation((command: string, args: string[]) => {
+        if (command === "/usr/bin/plutil") {
+          return { status: 0, stdout: JSON.stringify({ ProgramArguments: launchdArgs }) };
+        }
+        if (command === "launchctl" && args[0] === "print") {
+          return launchdPrint();
+        }
+        if (command === "launchctl") {
+          if (args[0] === "bootstrap") {
+            return { status: bootstrapStatus };
+          }
+          if (args[0] === "kickstart" && args[1] !== "-k" && bootstrapStatus === 37) {
+            return { status: 0, stdout: "" };
+          }
+        }
+        return failure;
+      });
+      const uid = typeof process.getuid === "function" ? process.getuid() : 501;
+      expect(triggerNoxilRestart()).toEqual({ ok: true, method: "launchctl" });
+      expect(
+        spawnSyncMock.mock.calls
+          .filter(([command, args]) => command === "launchctl" && args[0] !== "print")
+          .map(([command, args]) => `${command} ${args.join(" ")}`),
+      ).toEqual([
+        `launchctl kickstart -k gui/${uid}/ai.noxil.gateway`,
+        `launchctl bootstrap gui/${uid} /Users/test/Library/LaunchAgents/ai.noxil.gateway.plist`,
+        ...(bootstrapStatus === 37 ? [`launchctl kickstart gui/${uid}/ai.noxil.gateway`] : []),
+      ]);
+    },
+  );
+});
+
+it.each(["matching", "staged arguments", "staged inline environment"] as const)(
+  "uses the %s launchd definition for a Gateway's own restart",
+  (definition) => {
+    mockProcessPlatform("darwin");
+    withEnv(
+      { VITEST: undefined, NODE_ENV: undefined, HOME: "/Users/test", NOXIL_PROFILE: "default" },
+      () => {
+        spawnSyncMock.mockImplementation((command: string, args: string[]) => {
+          if (command === "/usr/bin/plutil") {
+            return {
+              status: 0,
+              stdout: JSON.stringify({
+                ProgramArguments: launchdArgs,
+                EnvironmentVariables: {
+                  NOXIL_GATEWAY_PORT:
+                    definition === "staged inline environment" ? "18882" : "18881",
+                },
+              }),
+            };
+          }
+          if (command === "launchctl" && args[0] === "print") {
+            return launchdPrint(
+              definition === "staged arguments"
+                ? ["/usr/bin/node", "/checkout/dist/index.js", "gateway"]
+                : launchdArgs,
+              "18881",
+            );
+          }
+          return { status: 0, stdout: "" };
+        });
+
+        expect(triggerNoxilRestart()).toEqual({ ok: true, method: "launchctl" });
+
+        const kickstarts = spawnSyncMock.mock.calls.filter(
+          ([command, args]) => command === "launchctl" && args[0] === "kickstart",
+        );
+        if (definition !== "matching") {
+          expect(kickstarts).toEqual([]);
+          expect(spawnMock).toHaveBeenCalledWith(
+            "/bin/sh",
+            expect.arrayContaining([
+              expect.stringContaining('launchctl bootout "$service_target"'),
+              "noxil-launchd-restart-handoff",
+            ]),
+            expect.objectContaining({ detached: true, stdio: "ignore" }),
+          );
+        } else {
+          expect(kickstarts).toHaveLength(1);
+          expect(spawnMock).not.toHaveBeenCalled();
+        }
+      },
+    );
+  },
+);
+
+it("rejects restart without signaling an embedded host that has no restart handler", () => {
+  mockProcessPlatform("linux");
+  const killSpy = vi.spyOn(process, "kill").mockImplementation(() => true);
+  const listeners = process.listeners("SIGUSR2");
+  process.removeAllListeners("SIGUSR2");
+  resetGatewayRestartStateForInProcessRestart();
+  resetGatewayWorkAdmission();
+  try {
+    const result = requestGatewayRestartWithSignalAdmission("embedded-host");
+    expect(result).toEqual({ status: "failed" });
+    expect(killSpy).not.toHaveBeenCalled();
+    expect(consumeGatewayRestartAuthorization()).toBe(false);
+    expect(isGatewayWorkAdmissionClosed()).toBe(false);
+  } finally {
+    for (const listener of listeners) {
+      process.on("SIGUSR2", listener);
+    }
+  }
+});
+
+it("uses the default delay when the requested delay is NaN", () => {
+  expect(normalizeGatewayRestartDelayMs(Number.NaN)).toBe(2000);
+});
+
+it("does not emit an overflow-sized restart before its effective 60-second delay", async () => {
+  vi.useFakeTimers();
+  const killSpy = vi.spyOn(process, "kill").mockImplementation(() => true);
+  const restart = scheduleGatewayRestart({ delayMs: 2_147_153_648 });
+  expect(restart.delayMs).toBe(60_000);
+  await vi.advanceTimersByTimeAsync(59_999);
+  expect(killSpy).not.toHaveBeenCalled();
+});
+
+it("retires live recovery after a scheduled custom emission fails", async () => {
+  vi.useFakeTimers();
+  const afterEmitFailed = vi.fn();
+  const scheduled = scheduleGatewayRestart({
+    delayMs: 0,
+    emitHooks: {
+      emitRestart: () => ({ status: "failed" }),
+      afterEmitFailed,
+    },
+  });
+  expect(hasPendingGatewayRestart()).toBe(true);
+  await vi.advanceTimersByTimeAsync(scheduled.delayMs);
+  expect(afterEmitFailed).toHaveBeenCalledOnce();
+  expect(hasPendingGatewayRestart()).toBe(false);
+  expect(isGatewayWorkAdmissionClosed()).toBe(false);
+});

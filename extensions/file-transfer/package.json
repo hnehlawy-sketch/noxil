@@ -1,0 +1,25 @@
+{
+  "name": "@noxil/file-transfer",
+  "version": "2026.11.12",
+  "description": "Noxil file transfer plugin (file_fetch, dir_list, dir_fetch, file_write)",
+  "type": "module",
+  "dependencies": {
+    "@noxil/fs-safe": "0.28.2",
+    "minimatch": "10.2.6",
+    "typebox": "1.4.3"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "workerEntries": [
+        "./src/node-host/dir-fetch-archive.worker.ts",
+        "./src/node-host/dir-list.worker.ts"
+      ]
+    }
+  }
+}

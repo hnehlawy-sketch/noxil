@@ -1,0 +1,18 @@
+// Copy to LocalSigning.xcconfig for personal local signing overrides.
+// This file is only an example and should stay committed.
+
+NOXIL_CODE_SIGN_STYLE = Automatic
+NOXIL_CODE_SIGN_IDENTITY = Apple Development
+NOXIL_DEVELOPMENT_TEAM = YOUR_TEAM_ID
+
+NOXIL_APP_BUNDLE_ID = ai.noxilfoundation.app
+NOXIL_SHARE_BUNDLE_ID = ai.noxilfoundation.app.share
+NOXIL_APP_GROUP_ID = group.ai.noxilfoundation.app.shared
+NOXIL_ACTIVITY_WIDGET_BUNDLE_ID = ai.noxilfoundation.app.activitywidget
+NOXIL_WATCH_APP_BUNDLE_ID = ai.noxilfoundation.app.watchkitapp
+
+// Leave empty with automatic signing.
+NOXIL_APP_PROFILE =
+NOXIL_SHARE_PROFILE =
+NOXIL_ACTIVITY_WIDGET_PROFILE =
+NOXIL_WATCH_APP_PROFILE =

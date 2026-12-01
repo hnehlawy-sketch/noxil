@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/elevenlabs-speech",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil ElevenLabs speech plugin",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

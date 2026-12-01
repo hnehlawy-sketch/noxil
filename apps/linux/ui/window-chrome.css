@@ -1,0 +1,109 @@
+html.noxil-native-desktop {
+  --noxil-native-titlebar-height: 52px;
+  --noxil-native-window-controls-width: 138px;
+  --noxil-native-controls-inset: 12px;
+}
+
+html.noxil-native-desktop[data-native-platform="macos"] {
+  --noxil-native-window-controls-width: 0px;
+  --noxil-native-controls-inset: 92px;
+}
+
+.noxil-window-controls {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  height: var(--noxil-native-titlebar-height);
+  color: var(--text, #f6f7fb);
+}
+
+.noxil-window-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: default;
+}
+
+.noxil-window-controls button:hover {
+  background: var(--bg-hover, #272a33);
+}
+
+.noxil-window-controls button[data-action="close"]:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.noxil-window-controls button:focus-visible {
+  outline: 2px solid var(--accent, #ff5c5c);
+  outline-offset: -3px;
+}
+
+.noxil-window-controls svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.noxil-window-controls .restore,
+.noxil-window-controls[hidden],
+.noxil-window-controls [data-maximized="true"] .maximize {
+  display: none;
+}
+
+.noxil-window-controls [data-maximized="true"] .restore {
+  display: initial;
+}
+
+.noxil-window-unfocused .noxil-window-controls {
+  color: var(--muted, #a1a1aa);
+}
+
+.noxil-window-drag-edge {
+  position: fixed;
+  /* Leave the native resize border above this passive drag strip. */
+  inset: 6px var(--noxil-native-window-controls-width) auto var(--noxil-native-controls-inset);
+  z-index: 60;
+  height: 6px;
+  user-select: none;
+}
+
+html.noxil-native-desktop.noxil-window-fullscreen {
+  --noxil-native-window-controls-width: 0px;
+}
+
+.noxil-window-fullscreen .noxil-window-controls,
+.noxil-window-fullscreen .noxil-window-drag-edge {
+  display: none;
+}
+
+.noxil-companion-chrome .shell {
+  padding-top: 62px;
+}
+
+.noxil-companion-chrome .brand {
+  user-select: none;
+}
+
+.noxil-window-error {
+  position: fixed;
+  top: 56px;
+  right: 12px;
+  z-index: 1000;
+  max-width: min(360px, 90vw);
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg, #0e1015);
+  color: var(--text, #f6f7fb);
+  box-shadow: var(--shadow-dialog, 0 2px 12px #0004);
+  font: 13px/1.5 var(--font-body, system-ui, sans-serif);
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@noxil/noxil-id-access",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil ID remote access page for the Control UI",
+  "type": "module",
+  "dependencies": {
+    "@noxil/noxil-id-protocol": "workspace:*",
+    "@solidjs/web": "2.0.0-rc.18",
+    "solid-js": "2.0.0-rc.18"
+  },
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*",
+    "@solidjs/compiler": "2.0.0-rc.18",
+    "esbuild": "0.28.2",
+    "noxil": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "controlUi": "./browser/index.tsx",
+    "assetScripts": {
+      "build": "cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/noxil-id-access",
+      "copy": "cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/noxil-id-access --copy",
+      "buildOutputs": [
+        "dist/noxil.plugin.json"
+      ]
+    }
+  }
+}

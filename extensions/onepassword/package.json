@@ -1,0 +1,49 @@
+{
+  "name": "@noxil/onepassword",
+  "version": "2026.11.12",
+  "description": "1Password SecretRef resolver and audited agent secrets broker for Noxil",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "bundledDist": true,
+      "staticAssets": [
+        {
+          "source": "./onepassword-op-path.js",
+          "output": "onepassword-op-path.js"
+        },
+        {
+          "source": "./onepassword-secret-ref-resolver.js",
+          "output": "onepassword-secret-ref-resolver.js"
+        },
+        {
+          "source": "./onepassword-secret-id.js",
+          "output": "onepassword-secret-id.js"
+        }
+      ],
+      "noxilVersion": "2026.11.12"
+    },
+    "install": {
+      "noxhubSpec": "noxhub:@noxil/onepassword",
+      "npmSpec": "@noxil/onepassword",
+      "defaultChoice": "noxhub",
+      "minHostVersion": ">=2026.9.4"
+    },
+    "compat": {
+      "pluginApi": ">=2026.11.12"
+    },
+    "release": {
+      "publishToNoxHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnehlawy-sketch/noxil"
+  }
+}

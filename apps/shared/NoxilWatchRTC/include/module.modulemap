@@ -1,0 +1,4 @@
+module NoxilWatchRTC {
+    header "NoxilWatchRTC.h"
+    export *
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@noxil/senseaudio-provider",
+  "version": "2026.11.12",
+  "private": true,
+  "description": "Noxil SenseAudio media-understanding provider",
+  "type": "module",
+  "devDependencies": {
+    "@noxil/plugin-sdk": "workspace:*"
+  },
+  "noxil": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

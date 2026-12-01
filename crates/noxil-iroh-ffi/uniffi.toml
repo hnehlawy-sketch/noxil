@@ -1,0 +1,7 @@
+[bindings.swift]
+module_name = "NoxilIroh"
+ffi_module_name = "NoxilIrohFFI"
+
+[bindings.kotlin]
+package_name = "ai.noxil.iroh"
+cdylib_name = "noxil_iroh_ffi"
