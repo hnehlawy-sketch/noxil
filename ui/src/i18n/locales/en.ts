@@ -36,6 +36,7 @@ type EnglishCatalog = TranslationMap & {
   mcpApp: TranslationMap;
   workspace: TranslationMap;
   connectors: TranslationMap;
+  metering: TranslationMap;
   linkReader: TranslationMap;
   noxilId: TranslationMap;
   agentTools: TranslationMap;
@@ -507,6 +508,7 @@ const startupEnglish = {
   mcpApp: {},
   workspace: {},
   connectors: {},
+  metering: {},
   sessionHovercard: {
     ariaLabel: "Session information",
     linkedChannel: "Linked to {channel}",
@@ -1040,6 +1042,7 @@ const startupEnglish = {
     workspace: "Workspace",
     connectors: "Connectors",
     providers: "AI providers",
+    metering: "Usage and cost",
     chat: "Chat",
     dashboards: "Dashboards",
     custodian: "Noxil",

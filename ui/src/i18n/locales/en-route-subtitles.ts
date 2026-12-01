@@ -30,6 +30,7 @@ const enRouteSubtitles = {
     cloudWorkers: "Manage repository snapshots and cloud devices.",
     workspace: "Chat with your agent, edit files and preview the result.",
     connectors: "Link the services your agent works with.",
+    metering: "Requests, tokens and approximate cost per provider.",
     providers: "Choose AI providers, save keys and pick models.",
     chat: "Gateway chat for quick interventions.",
     dashboards: "Tasks with saved dashboards.",

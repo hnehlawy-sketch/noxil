@@ -49,6 +49,7 @@ const APP_ROUTE_DEFINITIONS = {
   terminal: { path: "/terminal" },
   workspace: { path: "/workspace" },
   connectors: { path: "/connectors" },
+  metering: { path: "/metering" },
   providers: { path: "/providers" },
   dashboard: { path: "/dashboard" },
   dashboards: { path: "/dashboards" },
