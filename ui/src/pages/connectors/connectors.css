@@ -70,15 +70,23 @@ noxil-connectors-page { display: block; height: 100%; overflow: auto; }
 @media (prefers-reduced-motion: reduce) { .cn-switch i, .cn-switch i::after { transition: none; } }
 .cn-cap { font-weight: 600; color: var(--muted, #6b7799); margin-top: 4px; }
 .cn-switch{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem}
-.cn-setup-screen { display: grid; gap: 22px; max-width: 640px; animation: cn-in .22s ease-out; }
+.cn-modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgb(15 27 61 / 38%); animation: cn-fade .18s ease-out; }
+@keyframes cn-fade { from { opacity: 0; } to { opacity: 1; } }
+.cn-setup-screen { position: relative; display: grid; gap: 18px; width: min(480px, 100%); max-height: calc(100vh - 48px); overflow: auto; padding: 24px; background: var(--card, #fff); border-radius: 20px; box-shadow: 0 24px 64px rgb(15 27 61 / 28%); outline: none; animation: cn-in .22s ease-out; }
+.cn-modal-close { position: absolute; inset-block-start: 12px; inset-inline-end: 14px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; font-size: 22px; line-height: 1; color: var(--muted, #6b7799); cursor: pointer; }
+.cn-modal-close:hover { background: #f3f5fc; }
 @keyframes cn-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .cn-setup-screen { animation: none; } }
-html[data-noxil-lite] .cn-setup-screen { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cn-setup-screen, .cn-modal-backdrop { animation: none; } }
+html[data-noxil-lite] .cn-setup-screen, html[data-noxil-lite] .cn-modal-backdrop { animation: none; }
 .cn-back { justify-self: start; }
 .cn-setup-head { display: flex; align-items: center; gap: 16px; }
-.cn-setup-head h1 { margin: 0 0 2px; font-size: 24px; color: var(--text-strong, #0f1b3d); }
+.cn-setup-head h1 { margin: 0 0 2px; font-size: 20px; color: var(--text-strong, #0f1b3d); }
 .cn-setup-head p { margin: 0; font-size: 14px; color: var(--muted, #6b7799); }
-.cn-setup-head .cn-chip { margin-inline-start: auto; }
-.cn-logo--lg { width: 56px; height: 56px; border-radius: 16px; }
+.cn-setup-head { padding-inline-end: 28px; flex-wrap: wrap; }
+.cn-logo--lg { width: 48px; height: 48px; border-radius: 16px; }
 .cn-logo--lg::after { width: 30px; height: 30px; }
 .cn-flow--screen { display: grid; gap: 18px; }
+.cn-card--click { cursor: pointer; }
+.cn-card--click:hover { border-color: #1f56d6; transform: translateY(-2px); }
+.cn-card--click:active { transform: scale(.995); }
+.cn-card--click:focus-visible { outline: 2px solid #1f56d6; outline-offset: 2px; }

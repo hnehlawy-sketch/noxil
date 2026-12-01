@@ -267,10 +267,13 @@ export function ConnectorsPage() {
           {(() => {
             const c = () => CONNECTORS.find((x) => x.id === openConnector())!;
             return (
-              <section class="cn-setup-screen">
-                <button class="cn-btn cn-back" type="button" onClick={() => setOpenConnector(null)}>
-                  <span aria-hidden="true">←</span> {t("connectors.back")}
-                </button>
+              <div
+                class="cn-modal-backdrop"
+                onClick={(e) => { if (e.target === e.currentTarget) setOpenConnector(null); }}
+                onKeyDown={(e) => { if (e.key === "Escape") setOpenConnector(null); }}
+              >
+              <section class="cn-setup-screen" role="dialog" aria-modal="true" aria-label={c().label} tabindex="-1" ref={(el) => queueMicrotask(() => el.focus())}>
+                <button class="cn-modal-close" type="button" aria-label={t("connectors.close")} onClick={() => setOpenConnector(null)}>×</button>
                 <header class="cn-setup-head">
                   <span class={c().icon ? "cn-logo cn-logo--brand cn-logo--lg" : "cn-logo cn-logo--brand cn-logo--letter cn-logo--lg"} data-letter={c().label.slice(0, 1)} style={{ "--cn-color": c().color, "--cn-mask": `url("${inferControlUiPublicAssetPath(`connector-icons/${c().icon}.svg`)}")` }} aria-hidden="true" />
                   <div>
@@ -347,10 +350,10 @@ export function ConnectorsPage() {
                         </div>
                 </div>
               </section>
+              </div>
             );
           })()}
         </Show>
-        <Show when={!openConnector()}>
         <div class="cn-only">
         <section class="cn-section">
           <div class="cn-grid">
@@ -358,7 +361,19 @@ export function ConnectorsPage() {
               {(c) => {
                 const s = () => status(c);
                 return (
-                  <article class="cn-card">
+                  <article
+                    class="cn-card cn-card--click"
+                    tabindex="0"
+                    role="button"
+                    aria-label={c.label}
+                    onClick={() => toggleConnector(c)}
+                    onKeyDown={(e) => {
+                      if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                        e.preventDefault();
+                        toggleConnector(c);
+                      }
+                    }}
+                  >
                     <div class="cn-card__top">
                       <span
                         class={c.icon ? "cn-logo cn-logo--brand" : "cn-logo cn-logo--brand cn-logo--letter"}
@@ -383,7 +398,10 @@ export function ConnectorsPage() {
                     <p class="cn-setup">{t(`connectors.cat_${i18nId(c.id)}_what`)}</p>
                     <button
                       class={{ "cn-btn": true, "cn-btn--primary": s().tone !== "ok" }}
-                                            onClick={() => toggleConnector(c)}
+                                            onClick={(e) => {
+                        e.stopPropagation();
+                        toggleConnector(c);
+                      }}
                     >
                       {s().tone === "ok" ? t("connectors.manage") : t("connectors.connect")}
                     </button>
@@ -394,7 +412,6 @@ export function ConnectorsPage() {
           </div>
         </section>
         </div>
-        </Show>
       </div>
     </noxil-connectors-page>
   );
