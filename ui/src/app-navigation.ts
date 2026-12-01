@@ -38,6 +38,9 @@ export const SIDEBAR_NAV_ROUTES = [
   "meetings",
   "plugins",
   "portals",
+  "workspace",
+  "providers",
+  "connectors",
 ] as const satisfies readonly NavigationRouteId[];
 
 // Pages of the Customize section, listed in its sidebar. The rail highlights the
