@@ -1,4 +1,4 @@
-/** API-key service connectors (user spec 46578589/46605062): Telegram first-class, WhatsApp experimental-only. */
+/** API-key service connectors (user spec 46578589/46605062/46635463/46636170): Telegram is the only chat channel. Generation providers (Higgsfield) live on the providers side. */
 export type NoxilApiConnector = {
   id: string;
   title: string;
@@ -31,13 +31,8 @@ export const NOXIL_API_CONNECTORS: readonly NoxilApiConnector[] = [
     supports: ["GraphQL API", "viewer/team queries, issue mutations"] },
   { id: "vercel", title: "Vercel", services: ["Projects", "Deployments", "Env vars", "Domains"], keyProvider: "vercel",
     supports: ["REST API v2+", "scoped access tokens"] },
-  { id: "higgsfield", title: "Higgsfield", services: ["AI video", "AI image"], keyProvider: "higgsfield",
-    supports: ["video generation", "image generation"],
-    notes: "PAID API, no free tier seen (2026-12): video $0.038-$0.154/s, images from $0.063. Show pricing before use." },
   { id: "huggingface", title: "Hugging Face", services: ["Model hub", "Model downloads"], keyProvider: "huggingface",
     supports: ["model search/list", "public model downloads without a token", "gated models with token"] },
-  { id: "whatsapp", title: "WhatsApp", services: ["Messages"], keyProvider: "whatsapp", experimental: true,
-    supports: ["device link flow only"], notes: "EXPERIMENTAL: never promise it works. QR device-link, no guarantee of stability." },
 ];
 
 export function getApiConnector(id: string): NoxilApiConnector | null {

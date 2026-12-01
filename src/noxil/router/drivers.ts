@@ -251,3 +251,32 @@ export async function embedTexts(
   if (data.length !== texts.length || data.some((d) => !Array.isArray(d.embedding))) throw new NoxilDriverError("bad_response", "bad embeddings response");
   return data.map((d) => d.embedding!);
 }
+
+/** Higgsfield generation provider (video/image). Base https://api.higgsfield.ai, Authorization header.
+ *  Model-specific generation schemas ship in their OpenAPI; submissions return a request id to poll for status. */
+export async function higgsfieldGenerate(
+  apiKey: string,
+  capability: "image" | "video",
+  model: string,
+  prompt: string,
+): Promise<{ requestId: string; status: string }> {
+  if (!prompt.trim()) throw new NoxilDriverError("bad_response", "prompt required");
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15_000);
+  try {
+    const res = await fetch(`https://api.higgsfield.ai/v1/${capability === "image" ? "image" : "video"}/generations`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({ model, prompt }),
+      signal: ctrl.signal,
+    });
+    if (res.status === 401 || res.status === 403) throw new NoxilDriverError("auth", "Higgsfield rejected the key", res.status);
+    if (!res.ok) throw new NoxilDriverError("http", `Higgsfield HTTP ${res.status}`, res.status);
+    const j = (await res.json()) as Record<string, unknown>;
+    const requestId = typeof j.id === "string" ? j.id : (typeof j.request_id === "string" ? j.request_id : "");
+    if (!requestId) throw new NoxilDriverError("bad_response", "no request id in Higgsfield response");
+    return { requestId, status: typeof j.status === "string" ? j.status : "queued" };
+  } finally {
+    clearTimeout(timer);
+  }
+}

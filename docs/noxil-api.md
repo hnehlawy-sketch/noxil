@@ -115,6 +115,9 @@ Bring-your-own-keys model routing. Users register providers; each is classified 
 | ollama | ollama | http://127.0.0.1:11434 | (none) | text, embed |
 | lmstudio | lmstudio | http://127.0.0.1:1234 | (none) | text |
 | llamacpp | llamacpp | http://127.0.0.1:8080 | (none) | text |
+| higgsfield | higgsfield | https://api.higgsfield.ai | higgsfield | image, video |
+
+Higgsfield is a paid generation provider (video $0.038-$0.154/s, images from $0.063, price list https://open.higgsfield.ai/pricing). Pricing is shown as transparency info only: the customer pays their own provider on their own key (46635463). Driver submits a generation and returns `{requestId, status}` for polling.
 
 (The `models` lists are still chosen from the catalog per provider; capabilities column says what the driver can serve. Cost tiers: all local drivers default 0, hosted default 1.)
 
@@ -149,11 +152,11 @@ User-defined regression suites run through the live router. Every case is a real
 
 ## 12. API-key service connectors (IMPLEMENTED: src/noxil/connectors/registry.ts, state.ts, verify.ts; handlers in src/gateway/server-methods/noxil.ts)
 Pick-from-catalog connectors (46605062): the user only pastes a token (saved via `noxil.keys.save` under the connector's `keyProvider` id, same ids as the frontend tiles: telegram, github, google-drive, firebase, cloudflare, supabase, linear, vercel, higgsfield, huggingface, whatsapp). Connect verifies live and records per-scope state.
-- `noxil.connectors.catalog` -> `{connectors:[{id,title,services,keyProvider,experimental?,extraFields?,supports,notes?,connection}]}`. Catalog fields drive the UI: `experimental` (WhatsApp only — never promise it works), `extraFields` (Supabase needs projectUrl), `notes` (Higgsfield shows PAID pricing: video $0.038-$0.154/s, images from $0.063, no free tier). `connection` is `{status:"connected"|"error", verifiedAt, detail}` or null.
+- `noxil.connectors.catalog` -> `{connectors:[{id,title,services,keyProvider,extraFields?,supports,notes?,connection}]}`. Catalog fields drive the UI: `extraFields` (Supabase needs projectUrl), `notes` (neutral info such as Firebase's partial verification). `connection` is `{status:"connected"|"error", verifiedAt, detail}` or null. WhatsApp was removed entirely (46636170): Telegram is the only chat channel. Higgsfield is a generation PROVIDER (46635463), see the preset table in section 8.
 - `noxil.connectors.connect {id, extra?}` -> `{connected:true, connection}` or `{connected:false, error}` (admin). Reads the token from the key manager, runs one cheap live verify (Telegram getMe, GitHub /user, Drive about, Cloudflare token verify, Supabase auth health, Linear viewer query, Vercel /v2/user, HF whoami-v2). Errors: `INVALID_REQUEST` details.code `auth` (no key saved) / `invalid_params` / `not_found`; `UNAVAILABLE` on network failure. A failed verify still records status `error` with detail so the UI can show it.
 - `noxil.connectors.disconnect {id}` -> `{ok}` (admin). Clears connection state; the token stays in the key manager (remove it separately via keys).
 - `noxil.connectors.status` -> `{connections}` (read). `noxil.connectors.test {id}` -> `{ok, detail}` (read; re-verifies live using the saved key + stored extras).
-- Honesty gates: Firebase verify checks service-account JSON shape only (product access unverified, detail says so). Higgsfield/WhatsApp have no verify endpoint — connect returns `unsupported`; Higgsfield stores unverified, WhatsApp is the experimental QR device-link flow.
+- Honesty gates: Firebase verify checks service-account JSON shape only (product access unverified, detail says so).
 
 ## 13. Bounded autonomy (IMPLEMENTED: src/noxil/autonomy/cron.ts, store.ts; handlers in src/gateway/server-methods/noxil.ts)
 Standing tasks on cron with per-task permission levels and a mandatory approval gate (user spec 46589398). Trust-network/assistant-to-assistant is OUT.
@@ -163,3 +166,8 @@ Standing tasks on cron with per-task permission levels and a mandatory approval 
 - `noxil.autonomy.tick` -> `{ran:[names], awaitingApproval:[names]}`: the app calls this on a timer; it runs due read-only/act-local tasks through the router and queues approvals for act-external ones.
 - Approvals: `noxil.autonomy.requestApproval {taskId, action?, detail?}` -> `{approval}`; `listApprovals {status?}`; `approve {approvalId}` / `deny {approvalId}`. Errors: `INVALID_REQUEST` details.code `not_found|invalid_params|approval_required|too_large`.
 - Audit: `noxil.autonomy.audit {limit?}` -> `{events:[{ts, actor, taskId?, event, detail, approvalId?}]}` — append-only JSONL covering task lifecycle, approval flow and every run.
+
+## 14. Usage + cost metering (ROADMAP, approved 46632133; not yet implemented)
+Noxil is a pure runner: provider costs are always on the customer's own key/account. Metering is transparency, never billing.
+- Planned counters per provider+model: requests, input/output tokens (from router `usage`), estimated cost per request computed from each provider's published pricing table (USD per 1M tokens; local engines and free tiers marked `free`).
+- Planned methods: `noxil.usage.counters` (per provider+model totals), `noxil.usage.estimate {providerId, model, inputTokens, outputTokens}` (pre-flight estimate), `noxil.usage.reset`. Pricing tables ship as data and are marked with their source date.

@@ -11,12 +11,10 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "noxil-conn-test-"));
 describe("connector catalog", () => {
   it("covers the user-specified set with telegram first-class and whatsapp experimental", () => {
     const ids = NOXIL_API_CONNECTORS.map((c) => c.id);
-    for (const id of ["telegram", "github", "google-drive", "firebase", "cloudflare", "supabase", "linear", "vercel", "higgsfield", "huggingface", "whatsapp"]) {
+    for (const id of ["telegram", "github", "google-drive", "firebase", "cloudflare", "supabase", "linear", "vercel", "huggingface"]) {
       expect(ids).toContain(id);
     }
-    expect(getApiConnector("whatsapp")?.experimental).toBe(true);
     expect(getApiConnector("telegram")?.experimental).toBeUndefined();
-    expect(getApiConnector("higgsfield")?.notes).toMatch(/PAID/);
     expect(getApiConnector("supabase")?.extraFields?.[0]?.required).toBe(true);
     expect(getApiConnector("nope")).toBeNull();
   });
@@ -52,9 +50,9 @@ describe("verifyConnector offline branches", () => {
     const bad = await verifyConnector(c, "not json");
     expect(bad.ok).toBe(false);
   });
-  it("higgsfield and whatsapp are explicit unsupported verifies", async () => {
-    await expect(verifyConnector(getApiConnector("higgsfield")!, "k")).rejects.toMatchObject({ code: "unsupported" });
-    await expect(verifyConnector(getApiConnector("whatsapp")!, "k")).rejects.toMatchObject({ code: "unsupported" });
+  it("higgsfield and whatsapp are gone from the connector catalog", () => {
+    expect(getApiConnector("higgsfield")).toBeNull();
+    expect(getApiConnector("whatsapp")).toBeNull();
   });
   it("supabase requires a well-formed projectUrl", async () => {
     await expect(verifyConnector(getApiConnector("supabase")!, "k", { projectUrl: "http://evil.example" })).rejects.toMatchObject({ code: "invalid_params" });

@@ -101,10 +101,6 @@ export async function verifyConnector(
           }
         } catch { /* fall through */ }
         return { ok: false, detail: "expected a service-account JSON key" };
-      case "higgsfield":
-        throw new NoxilConnectorError("unsupported", "no public verify endpoint documented; connect stores the key and marks it unverified");
-      case "whatsapp":
-        throw new NoxilConnectorError("unsupported", "experimental: QR device-link flow, no token verify");
       default:
         throw new NoxilConnectorError("not_found", `unknown connector "${connector.id}"`);
     }
