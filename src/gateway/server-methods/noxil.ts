@@ -37,6 +37,12 @@ import { getNoxilAutonomyStore } from "../../noxil/autonomy/service.js";
 import { NoxilAutonomyError } from "../../noxil/autonomy/store.js";
 import { nextCronFire } from "../../noxil/autonomy/cron.js";
 import { getNoxilUsageStore } from "../../noxil/usage/service.js";
+import { probeHardware } from "../../noxil/engines/probe.js";
+import { NoxilEngineError, validateLlamaCppSettings } from "../../noxil/engines/settings.js";
+import { LLAMACPP_BASE_URL, llamaServerHealthy, llamaServerStatus, startLlamaServer, stopLlamaServer } from "../../noxil/engines/llamacpp.js";
+import { fitScore, hfResolveUrl, hfSearchModels, NOXIL_CURATED_MODELS } from "../../noxil/models/store.js";
+import { getNoxilModelInstalls } from "../../noxil/models/service.js";
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
@@ -376,6 +382,105 @@ export const noxilHandlers: GatewayRequestHandlers = {
   // API-key service connectors (src/noxil/connectors/registry.ts). Tokens live in the key manager under
   // the connector's keyProvider id; these methods only verify + track connection state per scope.
   // Usage metering (src/noxil/usage/, 46632133): transparency counters on the customer's own provider accounts.
+  // Local-model stack (46615669/46616652/46619622/46623683): hardware probe, bundled engines, model store.
+  "noxil.hardware.probe": async ({ respond }) => {
+    lastProbe = await probeHardware();
+    respond(true, lastProbe);
+  },
+  "noxil.hardware.status": async ({ respond }) => {
+    respond(true, lastProbe ?? await (async () => { lastProbe = await probeHardware(); return lastProbe; })());
+  },
+  "noxil.engines.status": async ({ respond }) => {
+    respond(true, { llamacpp: { ...llamaServerStatus(), healthy: await llamaServerHealthy(), baseUrl: LLAMACPP_BASE_URL } });
+  },
+  "noxil.engines.start": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    try {
+      let modelPath = typeof p.modelPath === "string" ? p.modelPath : "";
+      let modelId = typeof p.modelId === "string" ? p.modelId : "";
+      if (!modelPath && modelId) {
+        const inst = getNoxilModelInstalls().get(modelId);
+        if (!inst) throw new NoxilEngineError("not_found", `model "${modelId}" is not installed`);
+        modelPath = inst.path;
+      }
+      if (!modelPath) throw new NoxilEngineError("invalid_params", "modelPath or modelId required");
+      const settings = validateLlamaCppSettings(p.settings ?? {});
+      const st = await startLlamaServer(modelPath, settings);
+      // Register as a first-class router provider (46619622): same registry, costTier 0, routed identically.
+      const reg = getNoxilProviderRegistry();
+      const id = "llamacpp-local";
+      const name = modelId || st.modelPath?.split("/").pop() || "local model";
+      if (!reg.get(id)) {
+        reg.add({ id, label: `Local: ${name}`, driver: "llamacpp", baseUrl: LLAMACPP_BASE_URL, models: { text: [name] }, costTier: 0, enabled: true });
+      } else {
+        reg.update(id, { label: `Local: ${name}`, models: { text: [name] }, enabled: true });
+      }
+      respond(true, { engine: st, providerId: id });
+    } catch (e) { engineFail(respond, e); }
+  },
+  "noxil.engines.stop": async ({ respond }) => {
+    const r = await stopLlamaServer();
+    getNoxilProviderRegistry().update("llamacpp-local", { enabled: false });
+    respond(true, r);
+  },
+  "noxil.models.catalog": async ({ params, respond }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const cap = typeof p.capability === "string" ? p.capability : null;
+    const hw = lastProbe;
+    const entries = NOXIL_CURATED_MODELS
+      .filter((e) => !cap || e.capability === cap)
+      .map((e) => ({ ...e, fit: fitScore(e, hw), installed: getNoxilModelInstalls().get(e.id) !== null }))
+      .sort((a, b) => b.fit.score - a.fit.score || a.sizeBytes - b.sizeBytes);
+    respond(true, { models: entries, hardware: hw });
+  },
+  "noxil.models.search": async ({ params, respond }) => {
+    const q = str(params, "query");
+    if (!q) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "query required"));
+    try {
+      const token = await resolveProviderKey("huggingface");
+      const hw = lastProbe;
+      const results = (await hfSearchModels(q, token)).map((e) => ({ ...e, fit: fitScore(e, hw) }));
+      respond(true, { models: results });
+    } catch (e) { engineFail(respond, e); }
+  },
+  "noxil.models.install": async ({ params, respond }) => {
+    const id = str(params, "id");
+    const entry = NOXIL_CURATED_MODELS.find((e) => e.id === id);
+    if (!entry) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "unknown curated model id", { details: { code: "not_found" } }));
+    try {
+      const installs = getNoxilModelInstalls();
+      const existing = installs.get(id);
+      if (existing) return respond(true, { install: existing, alreadyInstalled: true });
+      const token = await resolveProviderKey("huggingface");
+      const dest = installs.destPath(entry);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30 * 60_000); // multi-GB downloads
+      try {
+        const res = await fetch(hfResolveUrl(entry), {
+          ...(token ? { headers: { authorization: `Bearer ${token}` } } : {}),
+          redirect: "follow",
+          signal: ctrl.signal,
+        });
+        if (!res.ok || !res.body) throw new NoxilEngineError("failed", `download HTTP ${res.status}`);
+        const out = fsSync.createWriteStream(dest);
+        for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+          out.write(chunk);
+        }
+        await new Promise<void>((resolve, reject) => { out.end(() => resolve()); out.on("error", reject); });
+      } finally {
+        clearTimeout(timer);
+      }
+      respond(true, { install: installs.add(entry, dest) });
+    } catch (e) { engineFail(respond, e); }
+  },
+  "noxil.models.listInstalls": async ({ respond }) => {
+    respond(true, { installs: getNoxilModelInstalls().list() });
+  },
+  "noxil.models.remove": async ({ params, respond }) => {
+    const id = str(params, "id");
+    if (!id) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "id required"));
+    respond(true, { ok: getNoxilModelInstalls().remove(id) });
+  },
   "noxil.usage.counters": async ({ respond, client }) => {
     const scope = memoryScopeForClient(client);
     respond(true, { counters: getNoxilUsageStore().counters(scope), totals: getNoxilUsageStore().totals(scope) });
@@ -739,6 +844,17 @@ function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e:
 }
 
 /** Record completion usage for metering (46632133). Local providers (costTier 0) count as free. */
+function engineFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+  if (e instanceof NoxilEngineError) {
+    const code = e.code === "not_available" || e.code === "failed" ? ErrorCodes.UNAVAILABLE : ErrorCodes.INVALID_REQUEST;
+    return respond(false, undefined, errorShape(code, `engine: ${e.message}`, { details: { code: e.code } }));
+  }
+  return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "engine: failed"));
+}
+
+/** Last hardware probe, refreshed on demand by noxil.hardware.probe. */
+let lastProbe: Awaited<ReturnType<typeof probeHardware>> | null = null;
+
 function recordUsage(scope: string, result: { providerId: string; model: string; usage?: { promptTokens?: number; completionTokens?: number } }): void {
   const local = getNoxilProviderRegistry().get(result.providerId)?.costTier === 0;
   getNoxilUsageStore().record(scope, {
