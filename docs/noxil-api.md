@@ -23,8 +23,8 @@ License token: `nx1.<b64url payload>.<b64url Ed25519 signature>`. Payload `{v:1,
 The app holds only public keys (rotation by `kid`). A token cannot be forged by editing local files. Clock rollback guard included.
 Honest limit: a determined user can patch the local app. Real protection is server-side value (sync, updates, cloud connectors).
 
-## 2. Gateway methods for the UI (PLANNED, namespace `noxil.*`)
-- (IMPLEMENTED in src/gateway/server-methods/noxil.ts; refresh and portal return UNAVAILABLE until the server exists, not type-checked against the full repo)
+## 2. Gateway methods for the UI (namespace `noxil.*`)
+- (IMPLEMENTED in src/gateway/server-methods/noxil.ts; refresh and portal return UNAVAILABLE until the server exists)
 - `noxil.license.status` -> Entitlement
 - `noxil.license.activate {token}` -> Entitlement | error `{code: malformed|unknown-key|bad-signature|bad-payload|device-mismatch}`
 - `noxil.license.refresh` -> Entitlement (calls the license server, section 4)
@@ -34,6 +34,9 @@ Honest limit: a determined user can patch the local app. Real protection is serv
 - `noxil.keys.test {provider}` -> `{ok, error?}` makes one minimal call to the provider with the stored key
 - `noxil.keys.remove {provider}` -> `{ok}`
 - Locked feature call without entitlement -> error `{code:"feature_locked", feature:"<id>"}` so the UI can show an upgrade prompt.
+
+### Setup assistant
+- `noxil.setup.options {kind}` -> guided first-run choices served by the system agent (`src/gateway/server-methods/system-agent.ts`).
 UI copy requirement: show that API spend is billed by the provider to the user's own account.
 
 ### Feature gate (IMPLEMENTED: src/noxil/gate.ts, hook in src/gateway/server-methods.ts)
@@ -144,9 +147,9 @@ Pick-from-catalog connectors (46605062): the user only pastes a token (saved via
 Standing tasks on cron with per-task permission levels and a mandatory approval gate (user spec 46589398). Trust-network/assistant-to-assistant is OUT.
 - Task: `{id, name, cron, prompt, level, enabled, createdAt, updatedAt, lastRunAt?, nextRunAt?, lastResult?}`. cron is 5-field local time (supports `* , - /`, numbers, JAN-DEC and SUN-SAT names; dom/dow both restricted = OR, standard cron semantics).
 - Levels: `read-only` (no actions), `act-local` (on-machine actions), `act-external` (anything off-machine or on an account — messages, posts, API writes, purchases). act-external NEVER runs without approval: `noxil.autonomy.runNow {id, approvalId}` consumes an approved one-shot approval (deleted on use, replay-proof); `noxil.autonomy.tick` skips act-external tasks and raises a pending approval instead.
-- `noxil.autonomy.addTask {name, cron, prompt, level}` -> `{task}` with computed nextRunAt. `listTasks` / `updateTask {id, patch}` / `removeTask {id}`. Limits: NOXIL_AUTONOMY_LIMITS `{"maxTasks":50,"maxPendingApprovals":100,"auditKeep":5000}`.
+- `noxil.autonomy.addTask {name, cron, prompt, level}` -> `{task}` with computed nextRunAt. `noxil.autonomy.listTasks` / `noxil.autonomy.updateTask {id, patch}` / `noxil.autonomy.removeTask {id}`. Limits: NOXIL_AUTONOMY_LIMITS `{"maxTasks":50,"maxPendingApprovals":100,"auditKeep":5000}`.
 - `noxil.autonomy.tick` -> `{ran:[names], awaitingApproval:[names]}`: the app calls this on a timer; it runs due read-only/act-local tasks through the router and queues approvals for act-external ones.
-- Approvals: `noxil.autonomy.requestApproval {taskId, action?, detail?}` -> `{approval}`; `listApprovals {status?}`; `approve {approvalId}` / `deny {approvalId}`. Errors: `INVALID_REQUEST` details.code `not_found|invalid_params|approval_required|too_large`.
+- Approvals: `noxil.autonomy.requestApproval {taskId, action?, detail?}` -> `{approval}`; `noxil.autonomy.listApprovals {status?}`; `noxil.autonomy.approve {approvalId}` / `noxil.autonomy.deny {approvalId}`. Errors: `INVALID_REQUEST` details.code `not_found|invalid_params|approval_required|too_large`.
 - Audit: `noxil.autonomy.audit {limit?}` -> `{events:[{ts, actor, taskId?, event, detail, approvalId?}]}` — append-only JSONL covering task lifecycle, approval flow and every run.
 
 ## 14. Usage + cost metering (IMPLEMENTED: src/noxil/usage/pricing.ts, store.ts; wired into noxil.router.complete)
@@ -181,3 +184,12 @@ Telegram is the only chat channel (46636170; WhatsApp removed). The upstream plu
 - `noxil.channels.status` -> `{telegram:{enabled, keyProvider, enabledAt?, keySaved}}` (read).
 - `noxil.channels.enable {channel?:"telegram", keyProvider?}` -> verifies the saved bot token live (getMe), then records the wiring -> `{telegram, bot, restartRequired:true}` (admin). `restartRequired` is literal: the desktop launcher resolves the key id and passes `TELEGRAM_BOT_TOKEN` when it spawns the gateway, so the channel goes live on next gateway start. Errors: `INVALID_REQUEST` details.code `auth` (no token saved / token rejected).
 - `noxil.channels.disable` -> `{ok, restartRequired:true}` (admin). The token stays in the key manager.
+
+## 18. Coding workspace file ops (IMPLEMENTED: src/noxil/workspace/ops.ts; handlers in src/gateway/server-methods/noxil.ts)
+Confined file operations inside one agent's workspace directory. Every path is relative POSIX-style; `..`, absolute paths and symlinked components are rejected. Root = the agent's workspace dir (`agentId` param, default = configured default agent).
+- `noxil.workspace.tree {agentId?, path?, depth?}` -> `{entries:[{path,name,kind,size?,updatedAtMs?}], truncated}` (read; max 5000 entries; node_modules and .git skipped).
+- `noxil.workspace.read {agentId?, path}` -> `{path, content, hash, size, updatedAtMs}` (read; text only, max 2 MB).
+- `noxil.workspace.search {agentId?, query, limit?}` -> `{hits:[{path,line,text}], truncated}` (read).
+- `noxil.workspace.write {agentId?, path, content, expectedHash?}` -> `{path, hash, size, created}` (admin; expectedHash mismatches fail with `conflict`, so an editor never overwrites agent changes).
+- `noxil.workspace.mkdir {path}` -> `{path}`; `noxil.workspace.rename {from, to}` -> `{from, to}`; `noxil.workspace.delete {path}` -> `{path, removed:"file"|"directory"}` (admin).
+- Errors: `INVALID_REQUEST` details.code `invalid_path|outside_root|not_found|exists|conflict|too_large|not_text|protected|bad_request`.
