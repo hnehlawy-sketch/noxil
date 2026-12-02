@@ -22,6 +22,6 @@
     ]
   },
   "dependencies": {
-    "@noxil/fs-safe": "0.28.2"
+    "@openclaw/fs-safe": "0.28.2"
   }
 }

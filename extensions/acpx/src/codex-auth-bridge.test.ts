@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import * as jsonReader from "@noxil/fs-safe/json";
+import * as jsonReader from "@openclaw/fs-safe/json";
 import { describe, expect, it, vi } from "vitest";
 import acpxPackage from "../package.json" with { type: "json" };
 import { GENERATED_ADAPTER_ORPHAN_SCENARIO } from "./adapter-wrapper-script.test-support.js";
@@ -11,8 +11,8 @@ import { useAuthBridgeFixture } from "./codex-auth-bridge.test-support.js";
 import { splitCommandParts, type AcpxAgentCommand } from "./command-line.js";
 import { NOXIL_ACPX_LEASE_ID_ARG, NOXIL_GATEWAY_INSTANCE_ID_ARG } from "./process-lease.js";
 
-vi.mock("@noxil/fs-safe/json", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/json")>()),
+vi.mock("@openclaw/fs-safe/json", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/json")>()),
 }));
 
 const execFileAsync = promisify(execFile);

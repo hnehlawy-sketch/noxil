@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@noxil/fs-safe/walk";
+import { walkDirectory } from "@openclaw/fs-safe/walk";
 import { extractErrorCode, formatErrorMessage } from "noxil/plugin-sdk/error-runtime";
 import { root as fsRoot } from "noxil/plugin-sdk/file-access-runtime";
 import { redactToolPayloadText } from "noxil/plugin-sdk/logging-core";

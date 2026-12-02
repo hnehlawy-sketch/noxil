@@ -1,4 +1,4 @@
-import { definePage, type RouteLoaderOptions } from "@noxil/uirouter";
+import { definePage, type RouteLoaderOptions } from "@openclaw/uirouter";
 import { routePageSpec } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { overwriteFileHandle } from "@noxil/fs-safe/advanced";
+import { overwriteFileHandle } from "@openclaw/fs-safe/advanced";
 import { sha256Hex } from "noxil/plugin-sdk/node-crypto-runtime";
 import {
   canonicalPathFromExistingAncestor,

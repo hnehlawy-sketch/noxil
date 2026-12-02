@@ -3,7 +3,7 @@ import http2 from "node:http2";
 import tls from "node:tls";
 import { decodeTextPrefix } from "@noxil/normalization-core";
 import { resolveTimerTimeoutMs } from "@noxil/normalization-core/number-coercion";
-import { openProxyConnectTunnel } from "@noxil/proxyline";
+import { openProxyConnectTunnel } from "@openclaw/proxyline";
 import { monotonicNow } from "../shared/monotonic-time.js";
 import { toErrorObject } from "./errors.js";
 import {

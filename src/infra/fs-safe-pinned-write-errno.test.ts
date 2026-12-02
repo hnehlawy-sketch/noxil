@@ -1,5 +1,5 @@
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { __setFsSafeTestHooksForTest } from "@noxil/fs-safe/test-hooks";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { __setFsSafeTestHooksForTest } from "@openclaw/fs-safe/test-hooks";
 import { writeFileWithinRoot } from "noxil/plugin-sdk/file-access-runtime";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { captureEnv, setTestEnvValue } from "../test-utils/env.js";

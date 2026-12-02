@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readRegularFile } from "@noxil/fs-safe/advanced";
+import { readRegularFile } from "@openclaw/fs-safe/advanced";
 import { normalizeTrimmedStringList } from "@noxil/normalization-core/string-normalization";
 import { MANIFEST_KEY } from "../compat/legacy-names.js";
 import {

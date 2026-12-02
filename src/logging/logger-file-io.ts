@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { appendRegularFileSync } from "@noxil/fs-safe/advanced";
+import { appendRegularFileSync } from "@openclaw/fs-safe/advanced";
 import { extractErrorCode } from "@noxil/normalization-core/error-coercion";
 import { resolvePreferredNoxilTmpDir } from "../infra/tmp-noxil-dir.js";
 import { LOG_PREFIX, LOG_SUFFIX } from "./log-file-shared.js";

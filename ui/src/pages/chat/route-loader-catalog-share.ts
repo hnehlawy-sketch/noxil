@@ -1,5 +1,5 @@
 import { matchControlUiCatalogSharePath } from "@noxil/session-url-contract/parse";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { INTERNAL_SESSION_PATH_PARAM } from "../../app-route-paths.ts";
 import type { SessionRouteContext as ApplicationContext } from "./route-loader-context.ts";
 import type { ChatRouteData } from "./session-route-data.ts";

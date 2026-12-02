@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { ProcSafeError } from "@noxil/proc-safe/errors";
-import { readProcessCommand } from "@noxil/proc-safe/inspect";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
+import { readProcessCommand } from "@openclaw/proc-safe/inspect";
 import { isBunRuntime, isNodeRuntime } from "../../daemon/runtime-binary.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import { isPidDefinitelyDead } from "../../shared/pid-alive.js";

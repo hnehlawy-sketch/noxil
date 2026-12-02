@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@noxil/uirouter";
+import type { RouteLoaderOptions } from "@openclaw/uirouter";
 // @vitest-environment node
 import { assert, expect, it, vi } from "vitest";
 import { SIDEBAR_SESSION_ROSTER_LIMIT } from "../../../../src/shared/session-list-limits.ts";

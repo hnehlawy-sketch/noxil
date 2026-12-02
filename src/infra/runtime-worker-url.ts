@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { readRootJsonObjectSync } from "@noxil/fs-safe/json";
+import { readRootJsonObjectSync } from "@openclaw/fs-safe/json";
 import { isEmbeddedStandaloneModule, resolveRuntimeScriptEnv } from "../../cli-invocation.mjs";
 import { resolveRuntimeProcessDistRoot } from "../../runtime-process-bootstrap.generated.mjs";
 import { isBunRuntime } from "../daemon/runtime-binary.js";

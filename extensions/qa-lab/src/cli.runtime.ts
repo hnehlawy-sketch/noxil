@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { NOXIL_CRABLINE_DEFAULT_CHANNEL } from "@noxil/crabline";
+import { NOXIL_CRABLINE_DEFAULT_CHANNEL } from "@openclaw/crabline";
 import { formatErrorMessage } from "noxil/plugin-sdk/error-runtime";
 import { parseBooleanValue, uniqueStrings } from "noxil/plugin-sdk/string-coerce-runtime";
 import { resolveQaParityPackScenarioIds } from "./agentic-parity.js";

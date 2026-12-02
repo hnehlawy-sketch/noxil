@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureFsSafeNative } from "@noxil/fs-safe/config";
+import { configureFsSafeNative } from "@openclaw/fs-safe/config";
 import { closeSkillsWatchers } from "../runtime/refresh.js";
 import { prepareSkillLibraryBundle, readSkillLibraryManifestTree } from "./bundle.js";
 

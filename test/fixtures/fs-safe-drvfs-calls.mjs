@@ -6,7 +6,7 @@ import { syncBuiltinESMExports } from "node:module";
 import path from "node:path";
 // Resolve the selected dependency, including its matching native binding.
 const load = (name) =>
-  import(new URL(`${name}.js`, import.meta.resolve("@noxil/fs-safe/atomic")));
+  import(new URL(`${name}.js`, import.meta.resolve("@openclaw/fs-safe/atomic")));
 const { getNativeBinding } = await load("native");
 const native = getNativeBinding();
 assert.equal(typeof native?.is9pFilesystem, "function", "built native probe is required");

@@ -13,7 +13,7 @@ import {
 } from "./windows-install-roots.js";
 
 const readProcessCommand = vi.hoisted(() => vi.fn());
-vi.mock("@noxil/proc-safe/inspect", () => ({ readProcessCommand }));
+vi.mock("@openclaw/proc-safe/inspect", () => ({ readProcessCommand }));
 
 const runCommandWithTimeoutMock = vi.hoisted(() => vi.fn());
 

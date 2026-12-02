@@ -1,5 +1,5 @@
 import fs, { type FileHandle } from "node:fs/promises";
-import { readFileWindowFully } from "@noxil/fs-safe/advanced";
+import { readFileWindowFully } from "@openclaw/fs-safe/advanced";
 import { resolveGatewayLogPaths, resolveGatewaySupervisorLogPaths } from "./restart-logs.js";
 
 const GATEWAY_OWNERSHIP_REFUSAL = /cannot verify Gateway ownership/i;

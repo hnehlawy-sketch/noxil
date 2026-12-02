@@ -1,6 +1,6 @@
 import { lstat, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { tempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace } from "@openclaw/fs-safe/temp";
 import { coerceErrorMessage, stableStringify } from "@noxil/normalization-core";
 import { createPluginInstallLogger } from "../cli/plugins-command-helpers.js";
 import { readConfigFileSnapshotForWrite } from "../config/config.js";

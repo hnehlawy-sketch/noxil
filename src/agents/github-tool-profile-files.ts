@@ -1,8 +1,8 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root as fsRoot } from "@noxil/fs-safe/root";
-import { readSecretFileSync } from "@noxil/fs-safe/secret";
+import { root as fsRoot } from "@openclaw/fs-safe/root";
+import { readSecretFileSync } from "@openclaw/fs-safe/secret";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { parseDocument, stringify as stringifyYaml } from "yaml";
 import { hasErrnoCode } from "../infra/errno.js";

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { replaceFileAtomicSync } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomicSync } from "@openclaw/fs-safe/atomic";
 import { expectDefined } from "@noxil/normalization-core";
 import { truncateUtf16Safe } from "@noxil/normalization-core/utf16-slice";
 import { resolveStateDir } from "../config/paths.js";

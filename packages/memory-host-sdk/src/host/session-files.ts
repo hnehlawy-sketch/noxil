@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { safeStatSync } from "@noxil/fs-safe/path";
+import { safeStatSync } from "@openclaw/fs-safe/path";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { normalizeComparablePath, readRegularFile, statRegularFile } from "./fs-utils.js";
 import { createSubsystemLogger } from "./noxil-runtime-io.js";

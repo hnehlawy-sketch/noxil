@@ -1,5 +1,5 @@
-import type { FsSafeNativeMode } from "@noxil/fs-safe/config";
-import type { FsSafeErrorCode, FsSafeErrorDetails } from "@noxil/fs-safe/errors";
+import type { FsSafeNativeMode } from "@openclaw/fs-safe/config";
+import type { FsSafeErrorCode, FsSafeErrorDetails } from "@openclaw/fs-safe/errors";
 import type { SandboxFsPreparation } from "../../agents/sandbox/fs-bridge.types.js";
 import type {
   resolveSandboxFsPreparation,

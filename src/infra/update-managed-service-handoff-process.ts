@@ -1,7 +1,7 @@
 import path from "node:path";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { isRecord, isStringArray } from "@noxil/normalization-core/record-coerce";
-import { readProcessAncestry } from "@noxil/proc-safe/identity";
+import { readProcessAncestry } from "@openclaw/proc-safe/identity";
 import {
   getFileLockProcessStartTime,
   isPidDefinitelyDead,

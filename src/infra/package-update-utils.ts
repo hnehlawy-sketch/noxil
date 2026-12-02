@@ -1,4 +1,4 @@
-import { readRootJsonObjectSync } from "@noxil/fs-safe/json";
+import { readRootJsonObjectSync } from "@openclaw/fs-safe/json";
 import { valid as validSemver } from "semver";
 import { compareNoxilReleaseVersions } from "./npm-registry-spec.js";
 import { compareValidSemver } from "./semver.js";

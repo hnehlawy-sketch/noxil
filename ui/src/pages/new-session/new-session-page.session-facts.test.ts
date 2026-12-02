@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { GatewaySessionRow } from "../../api/types.ts";

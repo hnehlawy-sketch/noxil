@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { getEnvironmentData } from "node:worker_threads";
-import * as fsSafe from "@noxil/fs-safe/advanced";
+import * as fsSafe from "@openclaw/fs-safe/advanced";
 import { expect, it, vi } from "vitest";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import {
@@ -23,8 +23,8 @@ import { closeStateDatabaseForTest } from "../test-utils/database-cleanup.js";
 import { withNoxilTestState } from "../test-utils/noxil-test-state.js";
 import { prepareSecretsRuntimeSnapshot } from "./runtime.js";
 
-vi.mock("@noxil/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/advanced")>()),
+vi.mock("@openclaw/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/advanced")>()),
 }));
 
 async function checkWebProvider(database: NoxilConfig["database"], publishReceipt: boolean) {

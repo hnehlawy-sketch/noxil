@@ -1,13 +1,13 @@
 import childProcess from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { probeTreeClone } from "@noxil/fs-safe/copy";
+import { probeTreeClone } from "@openclaw/fs-safe/copy";
 import { expect, it, vi } from "vitest";
 import { sqliteMaintenanceFixture } from "./sqlite-maintenance-fixture.test-support.js";
 
 const resources = sqliteMaintenanceFixture();
 
-vi.mock("@noxil/fs-safe/copy", { spy: true });
+vi.mock("@openclaw/fs-safe/copy", { spy: true });
 
 function mockDarwinMountMetadata(mount: () => string): void {
   vi.spyOn(process, "platform", "get").mockReturnValue("darwin");

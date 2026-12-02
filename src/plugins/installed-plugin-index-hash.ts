@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { safeStatSync } from "@noxil/fs-safe/path";
+import { safeStatSync } from "@openclaw/fs-safe/path";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { stableStringify } from "@noxil/normalization-core/stable-stringify";
 

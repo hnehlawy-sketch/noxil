@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, readlinkSync } from "node:fs";
 import fs from "node:fs/promises";
 import { extractErrorCode } from "@noxil/normalization-core/error-coercion";
-import { ProcSafeError } from "@noxil/proc-safe/errors";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
 import {
   isPidDefinitelyDead,
   isPidDefinitelyDeadAsync,

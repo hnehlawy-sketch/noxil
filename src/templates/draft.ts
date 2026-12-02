@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { tempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace } from "@openclaw/fs-safe/temp";
 import { stringify } from "yaml";
 import {
   type TemplateDraftDocument,

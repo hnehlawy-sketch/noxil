@@ -1,5 +1,5 @@
 import path from "node:path";
-import { root, type Root } from "@noxil/fs-safe";
+import { root, type Root } from "@openclaw/fs-safe";
 import { runNoxilStateWriteTransaction } from "../state/noxil-state-db.js";
 import {
   executeSqliteQuerySync,

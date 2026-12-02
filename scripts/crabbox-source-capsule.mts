@@ -19,9 +19,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { copyFileDescriptorSync } from "@noxil/fs-safe/advanced";
-import { sha256FileSync } from "@noxil/fs-safe/durability";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { copyFileDescriptorSync } from "@openclaw/fs-safe/advanced";
+import { sha256FileSync } from "@openclaw/fs-safe/durability";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { z } from "zod";
 import {
   mirrorStatStamp,

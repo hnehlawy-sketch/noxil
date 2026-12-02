@@ -1,4 +1,4 @@
-import type { WindowsAccessControlEntry } from "@noxil/fs-safe/permissions";
+import type { WindowsAccessControlEntry } from "@openclaw/fs-safe/permissions";
 
 export function createWindowsAllowEntry(
   sid: string,

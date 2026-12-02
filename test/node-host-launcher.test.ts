@@ -22,7 +22,7 @@ beforeAll(async () => {
     const built = await esbuild({
       bundle: true,
       entryPoints: [path.resolve(entry)],
-      external: ["@noxil/fs-safe", "@noxil/fs-safe/*"],
+      external: ["@openclaw/fs-safe", "@openclaw/fs-safe/*"],
       format: "esm",
       platform: "node",
       target: "node24",

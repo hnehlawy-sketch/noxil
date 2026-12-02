@@ -8,7 +8,7 @@ const native = vi.hoisted(() => ({
   inspectChildWaitState: vi.fn(() => ({ kind: "none" })),
   reapChild: vi.fn(),
 }));
-vi.mock("@noxil/proc-safe/reaper", () => native);
+vi.mock("@openclaw/proc-safe/reaper", () => native);
 vi.mock("node:fs", async (importOriginal) => ({
   ...(await importOriginal<typeof import("node:fs")>()),
   // A live process always has its main thread; a childless owner reads an

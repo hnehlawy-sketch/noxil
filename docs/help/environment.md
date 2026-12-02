@@ -173,7 +173,7 @@ Gateway. See
 ### Filesystem observation
 
 Config hot reload uses nonrecursive directory notifications to trigger guarded
-`@noxil/fs-safe/watch` reconciliation. Missing directories observe only their
+`@openclaw/fs-safe/watch` reconciliation. Missing directories observe only their
 next existing ancestor without recursion, and move inward when created. Personal
 skills watch their own directory; workspace skills retain their workspace watch
 on Windows. The existing `CHOKIDAR_*` variable

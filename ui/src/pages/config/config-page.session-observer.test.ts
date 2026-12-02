@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { expectDefined } from "@noxil/normalization-core";
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { createComponent } from "solid-js";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../../test/helpers/promise.js";

@@ -25,7 +25,7 @@ it("reports the executing AOT image and configured restrictions without probing 
     plugins: { embedded: ["codex"], omitted: [] },
     nativeModules: [
       {
-        name: "@noxil/fs-safe",
+        name: "@openclaw/fs-safe",
         version: "0.26.11",
         artifacts: ["native/fs-safe.node"],
         qualification: "unverified",
@@ -44,7 +44,7 @@ it("reports the executing AOT image and configured restrictions without probing 
     debugger: { state: "unavailable" },
   });
   expect(report.nativeCompatibility.modules).toEqual([
-    expect.objectContaining({ name: "@noxil/fs-safe", qualification: "unverified" }),
+    expect.objectContaining({ name: "@openclaw/fs-safe", qualification: "unverified" }),
   ]);
   expect(report.execution).toEqual({ profile: "embedded-aot", dynamicCode: "interpreted" });
   expect(formatRuntimeCapabilities(report)).toContain("flavor=aot");

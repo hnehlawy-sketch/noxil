@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { appendRegularFileSync } from "@noxil/fs-safe/advanced";
+import { appendRegularFileSync } from "@openclaw/fs-safe/advanced";
 import { coerceErrorMessage } from "@noxil/normalization-core/error-coercion";
 import { resolveStateDir } from "../config/state-dir.js";
 import { registerProcessExitCleanup } from "../infra/process-exit-cleanup.js";

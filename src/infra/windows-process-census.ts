@@ -1,7 +1,7 @@
-import { ProcSafeError } from "@noxil/proc-safe/errors";
-import { readProcessIdentity } from "@noxil/proc-safe/identity";
-import { listProcesses } from "@noxil/proc-safe/inspect";
-import { PinnedProcess } from "@noxil/proc-safe/windows-job";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
+import { readProcessIdentity } from "@openclaw/proc-safe/identity";
+import { listProcesses } from "@openclaw/proc-safe/inspect";
+import { PinnedProcess } from "@openclaw/proc-safe/windows-job";
 
 /** Missing fields never establish absence for same-user or unknown-owner work. */
 export function readWindowsProcessCensus(timeoutMs: number) {

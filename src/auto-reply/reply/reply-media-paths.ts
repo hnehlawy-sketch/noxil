@@ -1,5 +1,5 @@
 import path from "node:path";
-import { sanitizeUntrustedFileName } from "@noxil/fs-safe/advanced";
+import { sanitizeUntrustedFileName } from "@openclaw/fs-safe/advanced";
 import { mediaKindFromMime } from "@noxil/media-core/constants";
 import { basenameFromAnyPath } from "@noxil/media-core/file-name";
 import { isPassThroughRemoteMediaSource } from "@noxil/media-core/media-source-url";

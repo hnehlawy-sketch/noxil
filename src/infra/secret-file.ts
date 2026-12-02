@@ -1,5 +1,5 @@
 import path from "node:path";
-import { FsSafeError, type FsSafeErrorCode } from "@noxil/fs-safe";
+import { FsSafeError, type FsSafeErrorCode } from "@openclaw/fs-safe";
 import {
   createSecretFileAtomic as createSecretFileAtomicImpl,
   PRIVATE_SECRET_DIR_MODE,
@@ -7,7 +7,7 @@ import {
   tryReadSecretFileSync as tryReadSecretFileSyncImpl,
   writeSecretFileAtomic as writeSecretFileAtomicImpl,
   type SecretFileReadOptions as FsSafeSecretFileReadOptions,
-} from "@noxil/fs-safe/secret";
+} from "@openclaw/fs-safe/secret";
 import { resolveUserPath } from "../utils.js";
 import { tightenPrivateDirChain } from "./private-dir-mode.js";
 
@@ -17,7 +17,7 @@ export {
   PRIVATE_SECRET_FILE_MODE,
   readSecretFileSync,
   type SecretFileReadOptions,
-} from "@noxil/fs-safe/secret";
+} from "@openclaw/fs-safe/secret";
 
 /** Filesystem validation belongs to the external-file owner, outside the caller's event loop. */
 export async function readSecretFile(

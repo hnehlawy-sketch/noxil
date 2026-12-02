@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { isValidWorkboardBoardId } from "@noxil/workboard-contract";
 import {
   INTERNAL_WORKBOARD_PATH_PARAM,

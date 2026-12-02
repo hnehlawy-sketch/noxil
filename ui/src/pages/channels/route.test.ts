@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@noxil/uirouter";
+import type { RouteLoaderOptions } from "@openclaw/uirouter";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { ApplicationContext } from "../../app/context.ts";

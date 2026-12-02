@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { createComponent } from "solid-js";
 import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../../../test/helpers/promise.js";

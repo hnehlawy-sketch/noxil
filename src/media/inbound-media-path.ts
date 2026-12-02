@@ -1,5 +1,5 @@
 import path from "node:path";
-import { safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { resolveUserPath } from "../infra/home-dir.js";
 import { relativePathEscapesRoot } from "../infra/path-guards.js";
 import { parseInboundMediaUri } from "./inbound-media-uri.js";

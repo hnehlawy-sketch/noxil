@@ -5,8 +5,8 @@ import {
   probePathCaseInsensitiveSync,
   resolvePathPrefixSync,
   retainEntryForPublication,
-} from "@noxil/fs-safe/advanced";
-import { isPathInside } from "@noxil/fs-safe/path";
+} from "@openclaw/fs-safe/advanced";
+import { isPathInside } from "@openclaw/fs-safe/path";
 import { resolveProfileStateDir } from "../cli/profile-utils.js";
 import { inspectLegacyOAuthSidecarsBeforeConfigRecovery } from "../commands/doctor-auth-legacy-paths.js";
 import type { NoxilConfigWithLegacyRoster } from "../config/legacy.roster.js";

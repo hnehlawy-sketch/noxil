@@ -1,4 +1,4 @@
-import type { FsSafeNativeMode } from "@noxil/fs-safe/config";
+import type { FsSafeNativeMode } from "@openclaw/fs-safe/config";
 import { resolveGlobalMap } from "../shared/global-singleton.js";
 import { resolveRuntimeProcessEntrypointUrl } from "./runtime-process-url.js";
 import { captureRuntimeWorkerSource } from "./runtime-worker-generation.js";

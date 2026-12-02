@@ -2,7 +2,7 @@
 import type fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity } from "@noxil/fs-safe/advanced";
+import { sameFileIdentity } from "@openclaw/fs-safe/advanced";
 import { realpathForExec } from "./exec-command-resolution.js";
 import { hasMutableSymlinkPathComponent } from "./system-run-mutable-file-policy.js";
 

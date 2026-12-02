@@ -98,9 +98,9 @@ it("preserves the extended-stable immutable updater denial after activation", as
 });
 
 it.each([
-  'import { safePath as helper } from "@noxil/fs-safe/path"; export { helper };',
+  'import { safePath as helper } from "@openclaw/fs-safe/path"; export { helper };',
   'import helper from "external-package"; export { helper };',
-  'export { safePath as helper } from "@noxil/fs-safe/path";',
+  'export { safePath as helper } from "@openclaw/fs-safe/path";',
   'export * as helper from "external-package";',
   'import * as helper from "external-package"; export { helper };',
 ])("keeps published updater bridges usable beside %s", async (external) => {

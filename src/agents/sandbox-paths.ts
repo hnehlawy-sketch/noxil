@@ -15,8 +15,8 @@ import {
   resolvePathPrefixSync,
   safeFileURLToPath,
   type PathAliasPolicy,
-} from "@noxil/fs-safe/advanced";
-import { isWindowsDrivePath } from "@noxil/fs-safe/archive";
+} from "@openclaw/fs-safe/advanced";
+import { isWindowsDrivePath } from "@openclaw/fs-safe/archive";
 import { isPassThroughRemoteMediaSource } from "@noxil/media-core/media-source-url";
 import { respellUnderRoot } from "../infra/path-containment.js";
 import { isPathInside } from "../infra/path-guards.js";

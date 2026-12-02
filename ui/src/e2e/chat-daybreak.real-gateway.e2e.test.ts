@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { buffer } from "node:stream/consumers";
 import { zstdDecompressSync } from "node:zlib";
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import { asOptionalRecord } from "@noxil/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { reserveTestPortListener } from "../../../src/test-utils/port-claims.js";

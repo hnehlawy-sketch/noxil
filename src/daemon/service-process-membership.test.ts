@@ -14,8 +14,8 @@ vi.mock("node:fs", async (original) => ({
   readFileSync: native.read,
 }));
 
-vi.mock("@noxil/proc-safe/darwin", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/darwin")>()),
+vi.mock("@openclaw/proc-safe/darwin", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/darwin")>()),
   readProcessCoalition: native.coalition,
 }));
 

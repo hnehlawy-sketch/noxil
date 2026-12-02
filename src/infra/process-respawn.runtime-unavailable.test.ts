@@ -16,7 +16,7 @@ type ProbeResult = Pick<
 >;
 
 const io = vi.hoisted(() => ({
-  systemdSupported: vi.fn<typeof import("@noxil/proc-safe/systemd").isSupported>(),
+  systemdSupported: vi.fn<typeof import("@openclaw/proc-safe/systemd").isSupported>(),
   probe:
     vi.fn<
       (
@@ -36,7 +36,7 @@ const io = vi.hoisted(() => ({
 }));
 
 // mock-isolation: Observe capability preparation without loading the host's native helper.
-vi.mock("@noxil/proc-safe/systemd", () => ({ isSupported: io.systemdSupported }));
+vi.mock("@openclaw/proc-safe/systemd", () => ({ isSupported: io.systemdSupported }));
 vi.mock("node:child_process", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:child_process")>();
   return {

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ProcSafeError } from "@noxil/proc-safe/errors";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as pidAlive from "../shared/pid-alive.js";
@@ -20,10 +20,10 @@ import {
 
 const readProcessIdentity = vi.hoisted(() => vi.fn());
 const readProcessAncestry = vi.hoisted(() =>
-  vi.fn<typeof import("@noxil/proc-safe/identity").readProcessAncestry>(),
+  vi.fn<typeof import("@openclaw/proc-safe/identity").readProcessAncestry>(),
 );
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/identity")>()),
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/identity")>()),
   readProcessAncestry,
   readProcessIdentity,
 }));

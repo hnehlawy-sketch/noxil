@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { lstat, realpath } from "node:fs/promises";
 import path from "node:path";
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { maxBytesForKind, type MediaKind } from "@noxil/media-core/constants";
 import { basenameFromAnyPath, extnameFromAnyPath } from "@noxil/media-core/file-name";
 import {

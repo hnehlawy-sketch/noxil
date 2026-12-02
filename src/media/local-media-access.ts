@@ -1,7 +1,7 @@
 import type { ReadOptions, ReadOptionsWithBuffer, ReadPosition } from "node:fs";
 import type { FileReadResult } from "node:fs/promises";
 import path from "node:path";
-import { assertNoWindowsNetworkPath, readFileHandleBounded } from "@noxil/fs-safe/advanced";
+import { assertNoWindowsNetworkPath, readFileHandleBounded } from "@openclaw/fs-safe/advanced";
 import { resolveInboundPathRoot } from "@noxil/media-core/inbound-path-policy";
 import { FsSafeError, openLocalFileSafely } from "../infra/fs-safe.js";
 import {

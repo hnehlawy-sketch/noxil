@@ -3,7 +3,7 @@ import { channel } from "node:diagnostics_channel";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import type { ViteDevServer } from "vite";
 import { expect, it, vi } from "vitest";

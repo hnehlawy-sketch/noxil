@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { createAgentSelectionCapability } from "../../app/agent-selection.ts";

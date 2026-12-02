@@ -1,9 +1,9 @@
 // Playback transcode policy and lazy media-store cache ownership.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity, type ExactFileIdentity } from "@noxil/fs-safe/advanced";
-import { fileStore } from "@noxil/fs-safe/store";
-import { withTempWorkspace } from "@noxil/fs-safe/temp";
+import { sameFileIdentity, type ExactFileIdentity } from "@openclaw/fs-safe/advanced";
+import { fileStore } from "@openclaw/fs-safe/store";
+import { withTempWorkspace } from "@openclaw/fs-safe/temp";
 import { maxBytesForKind, type MediaKind } from "@noxil/media-core/constants";
 import { extensionForMime, normalizeMimeType } from "@noxil/media-core/mime";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";

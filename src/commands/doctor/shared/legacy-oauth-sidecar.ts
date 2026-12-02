@@ -5,7 +5,7 @@ import { createDecipheriv, hash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { isPathInside } from "@noxil/fs-safe/path";
+import { isPathInside } from "@openclaw/fs-safe/path";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { readNonBlankString as readNonEmptyString } from "@noxil/normalization-core/string-coerce";
 import {

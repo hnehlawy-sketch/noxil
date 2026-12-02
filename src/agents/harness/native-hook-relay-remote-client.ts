@@ -1,5 +1,5 @@
 import { Agent, request } from "node:https";
-import { readRegularFile } from "@noxil/fs-safe/advanced";
+import { readRegularFile } from "@openclaw/fs-safe/advanced";
 import type {
   InvokeNativeHookRelayParams,
   NativeHookRelayProcessResponse,

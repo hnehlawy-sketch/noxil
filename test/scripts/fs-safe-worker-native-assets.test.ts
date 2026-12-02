@@ -28,7 +28,7 @@ async function fixture() {
   const integrity = "sha512-" + createHash("sha512").update(bytes).digest("base64");
   const digest = createHash("sha256").update(integrity).digest("hex");
   const targets = ["darwin-arm64", "darwin-x64"];
-  const names = targets.map((target) => "@noxil/fs-safe-" + target);
+  const names = targets.map((target) => "@openclaw/fs-safe-" + target);
   const filenames = targets.map((target) => `${target}-1.2.3-${digest}.tgz`);
   const cache = path.join(root, ".artifacts/worker-native-assets");
   await fs.mkdir(cache, { recursive: true });

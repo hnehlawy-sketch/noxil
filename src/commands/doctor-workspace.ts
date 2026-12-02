@@ -1,9 +1,9 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
-import { readRegularFile } from "@noxil/fs-safe/advanced";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
-import { safeStatSync } from "@noxil/fs-safe/path";
+import { readRegularFile } from "@openclaw/fs-safe/advanced";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
+import { safeStatSync } from "@openclaw/fs-safe/path";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { DEFAULT_AGENTS_FILENAME } from "../agents/workspace.js";
 import { safeRealpathSync } from "../infra/boundary-path.js";

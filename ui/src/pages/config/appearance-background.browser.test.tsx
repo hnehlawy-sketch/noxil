@@ -1,4 +1,4 @@
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import {
   DEFAULT_BACKGROUND_PREFERENCE,

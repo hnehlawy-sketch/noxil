@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { INTERNAL_MEMORY_PATH_PARAM, pathForRoute } from "../../app-route-paths.ts";
 import type { AgentSelectionCapability } from "../../app/agent-selection.ts";
 

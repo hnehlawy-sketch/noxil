@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { retryAsync } from "../../packages/retry/src/index.js";
 import { sleepWithAbort } from "../infra/backoff.js";

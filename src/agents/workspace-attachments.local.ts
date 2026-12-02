@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readFileWindowFully } from "@noxil/fs-safe/advanced";
+import { readFileWindowFully } from "@openclaw/fs-safe/advanced";
 import { classifyAttachmentBytes } from "@noxil/media-core/attachment-classify";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import { openLocalFileSafely } from "../infra/fs-safe.js";

@@ -1,4 +1,4 @@
-import { notFound, type RouteLocation } from "@noxil/uirouter";
+import { notFound, type RouteLocation } from "@openclaw/uirouter";
 import {
   INTERNAL_TEMPLATES_PATH_PARAM,
   restoreBridgedRouteLocation,

@@ -19,7 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { compileFunction } from "node:vm";
-import { hasNodeErrorCode as hasErrnoCode } from "@noxil/fs-safe/path";
+import { hasNodeErrorCode as hasErrnoCode } from "@openclaw/fs-safe/path";
 import pMap from "p-map";
 
 const { values } = parseArgs({

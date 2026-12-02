@@ -84,7 +84,7 @@ describe("gateway startup import boundaries", () => {
       }
       expect(
         modules.flatMap((file) => graph.dependencies(file).map(({ specifier }) => specifier)),
-      ).not.toContain("@noxil/fs-safe/advanced");
+      ).not.toContain("@openclaw/fs-safe/advanced");
     },
   );
 

@@ -2,7 +2,7 @@ import {
   buildControlUiCatalogSharePath,
   isControlUiCatalogShareId,
 } from "@noxil/session-url-contract/share-build";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import type {
   SessionsCatalogListResult,
   SessionsCatalogResolveResult,

@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import type { SkillsLibraryListResult } from "@noxil/gateway-protocol";
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { createComponent, flush } from "solid-js";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../test/helpers/promise.js";

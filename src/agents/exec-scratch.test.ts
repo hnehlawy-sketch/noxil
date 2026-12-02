@@ -1,13 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import * as fsSafe from "@noxil/fs-safe/root";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import * as fsSafe from "@openclaw/fs-safe/root";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { prepareAgentExecScratch } from "./exec-scratch.js";
 
-vi.mock("@noxil/fs-safe/root", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/root")>();
+vi.mock("@openclaw/fs-safe/root", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/root")>();
   return { ...actual, root: vi.fn(actual.root) };
 });
 

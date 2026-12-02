@@ -1,4 +1,4 @@
-import type { GhosttyTerminalController } from "@noxil/libterminal/browser";
+import type { GhosttyTerminalController } from "@openclaw/libterminal/browser";
 import { vi } from "vitest";
 import { terminalFontFamily } from "../../app/terminal-font.ts";
 

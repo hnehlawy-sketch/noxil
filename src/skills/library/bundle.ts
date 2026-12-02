@@ -1,7 +1,7 @@
 import { isAscii } from "node:buffer";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import { containsAsciiControlCharacter } from "@noxil/normalization-core/string-normalization";
 import { Type } from "typebox";
 import { Value } from "typebox/value";

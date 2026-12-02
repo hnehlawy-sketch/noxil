@@ -34,7 +34,7 @@ type PackageJson = {
 };
 
 const EXPECTED_REPOSITORY_URL = "https://github.com/hnehlawy-sketch/noxil";
-const FS_SAFE_PACKAGE = "@noxil/fs-safe";
+const FS_SAFE_PACKAGE = "@openclaw/fs-safe";
 const REQUIRED_PACKED_PATHS = [
   PACKAGE_DIST_INVENTORY_RELATIVE_PATH,
   "dist/control-ui/index.html",

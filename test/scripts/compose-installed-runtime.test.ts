@@ -729,7 +729,7 @@ await assert.rejects(setup.loadPrivate(), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED
         fs.access(path.join(app, ".noxil-lifecycle-pending")),
       ).resolves.toBeUndefined();
       expect(await fs.readFile(path.join(app, "dist/stale.js"), "utf8")).toBe("obsolete");
-      for (const name of ["@noxil/fs-safe", "acorn", "semver"]) {
+      for (const name of ["@openclaw/fs-safe", "acorn", "semver"]) {
         const destination = path.join(app, "node_modules", name);
         await fs.mkdir(path.dirname(destination), { recursive: true });
         await fs.symlink(await fs.realpath(path.join(repo, "node_modules", name)), destination);

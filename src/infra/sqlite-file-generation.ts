@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import fs, { type BigIntStats } from "node:fs";
-import { sameFileIdentity, type FileIdentityStat } from "@noxil/fs-safe/advanced";
+import { sameFileIdentity, type FileIdentityStat } from "@openclaw/fs-safe/advanced";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import {
   hashFileDescriptorSync,

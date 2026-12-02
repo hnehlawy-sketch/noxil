@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import * as fsSafe from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import * as fsSafe from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createPluginGenerationReceipt } from "./plugin-generation-receipt.js";
 import { copyPluginSourceFile, pluginSourceStatIdentity } from "./plugin-source-file.js";
 
-vi.mock("@noxil/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/advanced")>()),
+vi.mock("@openclaw/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/advanced")>()),
 }));
 
 const dirs = useAutoCleanupTempDirTracker(afterEach);

@@ -8,16 +8,16 @@ const { fsStatus, procStatus, guard, reaperSupported } = vi.hoisted(() => ({
   guard: vi.fn(),
   reaperSupported: vi.fn(),
 }));
-vi.mock("@noxil/fs-safe", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe")>()),
+vi.mock("@openclaw/fs-safe", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe")>()),
   getFsSafeNativeStatus: fsStatus,
 }));
-vi.mock("@noxil/proc-safe", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe")>()),
+vi.mock("@openclaw/proc-safe", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe")>()),
   getProcSafeNativeStatus: procStatus,
 }));
-vi.mock("@noxil/proc-safe/reaper", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/reaper")>()),
+vi.mock("@openclaw/proc-safe/reaper", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/reaper")>()),
   isSupported: reaperSupported,
 }));
 vi.mock("../infra/windows-appcontainer-spawn.js", async (importOriginal) => ({

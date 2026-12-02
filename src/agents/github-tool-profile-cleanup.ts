@@ -1,7 +1,7 @@
 import path from "node:path";
-import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { root as fsRoot, type Root } from "@noxil/fs-safe/root";
+import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { root as fsRoot, type Root } from "@openclaw/fs-safe/root";
 import { isManagedGitHubProfileId } from "../config/github-identity-profile-id.js";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import { hasErrnoCode } from "../infra/errno.js";

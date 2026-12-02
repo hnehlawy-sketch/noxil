@@ -3,7 +3,7 @@ import { once } from "node:events";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { getFsSafeNativeStatus } from "@noxil/fs-safe";
+import { getFsSafeNativeStatus } from "@openclaw/fs-safe";
 import { isSqliteLockError } from "../infra/sqlite-error-diagnostics.js";
 import { acquireSqliteStagingToken } from "../infra/sqlite-staging-token.js";
 import {
@@ -23,7 +23,7 @@ export async function captureLoadedAddonThroughSourceClose(stateDir: string) {
   const native = await getFsSafeNativeStatus({ probe: true });
   assert(native.loaded && native.packageName, "Installed native dependency must be available");
   const require = createRequire(import.meta.url);
-  const nativeRequire = createRequire(require.resolve("@noxil/fs-safe"));
+  const nativeRequire = createRequire(require.resolve("@openclaw/fs-safe"));
   const fixture = createFixture(path.join(stateDir, "plugin"), false);
   fs.copyFileSync(nativeRequire.resolve(native.packageName), fixture.filename);
   await using cleanups = new AsyncDisposableStack();

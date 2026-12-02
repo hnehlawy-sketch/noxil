@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import type { SecureFileReadResult } from "@noxil/fs-safe/secure-file";
+import type { SecureFileReadResult } from "@openclaw/fs-safe/secure-file";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mockProcessPlatform } from "../test-utils/vitest-spies.js";
 
@@ -9,7 +9,7 @@ const permissions = vi.hoisted(() => ({
   inspect: vi.fn(),
   read: vi.fn<() => Promise<SecureFileReadResult>>(),
 }));
-vi.mock("@noxil/fs-safe/permissions", () => ({ inspectPathPermissions: permissions.inspect }));
+vi.mock("@openclaw/fs-safe/permissions", () => ({ inspectPathPermissions: permissions.inspect }));
 vi.mock("../infra/fs-safe.js", () => ({ readSecureFile: permissions.read }));
 
 import { readGitHubExecToken } from "./github-exec-credential.js";
@@ -17,8 +17,8 @@ import { writeManagedGitHubProfileFiles } from "./github-tool-profile-files.js";
 
 // Emulate Windows directory ACL inheritance at the fs-safe OS boundary. File
 // contents still use the filesystem, so the launcher reads the writer's token.
-vi.mock("@noxil/fs-safe/root", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/root")>();
+vi.mock("@openclaw/fs-safe/root", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/root")>();
   return {
     ...actual,
     root: async (directory: string) => ({

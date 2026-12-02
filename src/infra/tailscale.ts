@@ -1,7 +1,7 @@
 import { fork } from "node:child_process";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createAsyncLock } from "@noxil/fs-safe/advanced";
+import { createAsyncLock } from "@openclaw/fs-safe/advanced";
 import {
   asDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,

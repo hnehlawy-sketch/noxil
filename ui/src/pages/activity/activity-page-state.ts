@@ -1,5 +1,5 @@
 import { asNullableRecord as asRecord } from "@noxil/normalization-core/record-coerce";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { onCleanup } from "solid-js";
 import type { AuditRunInspectResult } from "../../../../packages/gateway-protocol/src/schema/audit-run.js";
 import { createDeferredCore } from "../../../../src/shared/deferred.js";

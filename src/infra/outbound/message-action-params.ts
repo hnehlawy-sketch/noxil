@@ -1,4 +1,4 @@
-import { basenameFromMediaSource } from "@noxil/fs-safe/advanced";
+import { basenameFromMediaSource } from "@openclaw/fs-safe/advanced";
 import { canonicalizeBase64, estimateBase64DecodedBytes } from "@noxil/media-core/base64";
 import { basenameFromAnyPath } from "@noxil/media-core/file-name";
 import { extensionForMime } from "@noxil/media-core/mime";

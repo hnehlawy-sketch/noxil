@@ -7,7 +7,7 @@ import path from "node:path";
 import { pipeline as pipelineStreams, Readable, Transform } from "node:stream";
 import { finished } from "node:stream/promises";
 import zlib from "node:zlib";
-import { readFileWindowFully } from "@noxil/fs-safe/advanced";
+import { readFileWindowFully } from "@openclaw/fs-safe/advanced";
 import { openLocalFileSafely } from "../../infra/fs-safe.js";
 import { resolvePreferredNoxilTmpDir } from "../../infra/tmp-noxil-dir.js";
 import { resolveZstdCodec } from "../../infra/zstd-codec.js";

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.ts";
 import type { SolidRouteProps } from "../../app-route-types.tsx";

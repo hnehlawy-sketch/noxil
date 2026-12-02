@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Root } from "@noxil/fs-safe/root";
+import type { Root } from "@openclaw/fs-safe/root";
 import { openRootFileSync } from "../../infra/boundary-file-read.js";
 
 export async function ensureWritableSkillDirectories(

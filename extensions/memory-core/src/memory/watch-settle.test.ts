@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root } from "@noxil/fs-safe/root";
+import { root } from "@openclaw/fs-safe/root";
 import { createDeferred } from "noxil/plugin-sdk/extension-shared";
 import type { ObservationRoot } from "noxil/plugin-sdk/file-access-runtime";
 import { createNoxilTestState } from "noxil/plugin-sdk/test-state";

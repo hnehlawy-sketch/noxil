@@ -627,7 +627,7 @@ const standaloneModulePaths = [
 // filesystem watcher is itself a Worker; the highlighter is a lazy module.
 export const runtimeProcessWorkerDependencies = {
   "worker-chunk-highlight": "node_modules/highlight.js/lib/index.js",
-  "worker-chunk-fs-safe-watch-io": "node_modules/@noxil/fs-safe/dist/watch-io-worker.js",
+  "worker-chunk-fs-safe-watch-io": "node_modules/@openclaw/fs-safe/dist/watch-io-worker.js",
 } as const;
 
 /** The selected artifact is a projection of declarations, never filename discovery. */

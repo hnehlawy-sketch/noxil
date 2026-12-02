@@ -48,7 +48,7 @@ export function panelTestStorage(
   afterUnmount: () => void | Promise<void> = () => {},
   beforeUnmount = () => {},
 ) {
-  beforeAll(async () => void (await import("@noxil/libterminal/browser")));
+  beforeAll(async () => void (await import("@openclaw/libterminal/browser")));
   beforeEach(async () => {
     preserveDocumentStyle();
     if (timers) {

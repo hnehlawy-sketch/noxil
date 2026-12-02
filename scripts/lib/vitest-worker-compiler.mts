@@ -157,10 +157,10 @@ async function compileVitestWorkerArtifacts(
   const outDir = path.join(directory, "dist");
   const shouldBundleWorkspaceDependency = (id: string) =>
     (id.startsWith("@noxil/") || id.startsWith("noxil/")) &&
-    id !== "@noxil/fs-safe" &&
-    !id.startsWith("@noxil/fs-safe/") &&
-    id !== "@noxil/proc-safe" &&
-    !id.startsWith("@noxil/proc-safe/");
+    id !== "@openclaw/fs-safe" &&
+    !id.startsWith("@openclaw/fs-safe/") &&
+    id !== "@openclaw/proc-safe" &&
+    !id.startsWith("@openclaw/proc-safe/");
   const createInputPlugins = (outputPrefix: string) => {
     const schemaPlugin = createStateSchemaInlinePlugin(root);
     return [

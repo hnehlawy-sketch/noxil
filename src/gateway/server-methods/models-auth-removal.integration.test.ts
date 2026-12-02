@@ -1,4 +1,4 @@
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import { Command } from "commander";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { resolveAgentDir } from "../../agents/agent-scope.js";

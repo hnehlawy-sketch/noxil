@@ -354,23 +354,23 @@ const later = 1;`,
   });
 
   it("excludes only the handoff runtime's staged native URL", () => {
-    const stagedPath = "./node_modules/@noxil/proc-safe/dist/identity.js";
+    const stagedPath = "./node_modules/@openclaw/proc-safe/dist/identity.js";
     const source = `new URL("${stagedPath}", import.meta.url);
 import "${stagedPath}";
 export * from "${stagedPath}";
 import("${stagedPath}");
 require("${stagedPath}");
-new URL("./node_modules/@noxil/proc-safe/dist/other.js", import.meta.url);`;
+new URL("./node_modules/@openclaw/proc-safe/dist/other.js", import.meta.url);`;
     for (const importerPath of ["dist/managed-handoff-runtime.mjs", "dist/other.mjs"]) {
       const imports = parseImports(source, importerPath);
       const expectedNativeEdges = importerPath === "dist/managed-handoff-runtime.mjs" ? 4 : 5;
       expect(imports).toEqual([
         ...Array.from({ length: expectedNativeEdges }, (_, index) => ({
           importerPath,
-          importedPath: "dist/node_modules/@noxil/proc-safe/dist/identity.js",
+          importedPath: "dist/node_modules/@openclaw/proc-safe/dist/identity.js",
           kind: index === expectedNativeEdges - 1 ? "require" : undefined,
         })),
-        { importerPath, importedPath: "dist/node_modules/@noxil/proc-safe/dist/other.js" },
+        { importerPath, importedPath: "dist/node_modules/@openclaw/proc-safe/dist/other.js" },
       ]);
     }
   });

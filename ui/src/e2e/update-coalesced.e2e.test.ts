@@ -1,4 +1,4 @@
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import type { BrowserContextOptions, Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import { recordControlUiE2eFailureFacts } from "../test-helpers/control-ui-e2e-diagnostics.ts";

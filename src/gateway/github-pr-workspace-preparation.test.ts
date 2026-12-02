@@ -4,7 +4,7 @@ import { interruptCanonicalWorkspaceAcceptance, bindFixtureRuntime, admitSharedP
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isNodeError } from "@noxil/fs-safe/path";
+import { isNodeError } from "@openclaw/fs-safe/path";
 import { describe, expect, it, vi } from "vitest";
 import * as sandboxBackend from "../agents/sandbox/backend.js";
 import { resolveSandboxContext } from "../agents/sandbox/context.js";

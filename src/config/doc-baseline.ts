@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { replaceFileAtomicSync } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomicSync } from "@openclaw/fs-safe/atomic";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { asNullableRecord } from "@noxil/normalization-core/record-coerce";
 import { sortUniqueStrings } from "@noxil/normalization-core/string-normalization";

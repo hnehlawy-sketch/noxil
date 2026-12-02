@@ -38,8 +38,8 @@ import { createPluginSourceAdmissionPublisher } from "./plugin-source-admission-
 import type { PluginSourceAdmissionReceipt } from "./plugin-source-admission.types.js";
 import { writeArtifacts as writeTree } from "./public-surface.test-support.js";
 
-vi.mock("@noxil/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/advanced")>()),
+vi.mock("@openclaw/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/advanced")>()),
 }));
 
 type NativeIo = ReturnType<ReturnType<typeof observeFileIo>["measure"]>["io"];

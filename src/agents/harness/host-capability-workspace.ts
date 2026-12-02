@@ -1,4 +1,4 @@
-import { isPathInsideWithRealpath } from "@noxil/fs-safe/path";
+import { isPathInsideWithRealpath } from "@openclaw/fs-safe/path";
 import type { NoxilConfig } from "../../config/config.js";
 import { createRuntimeConfigReader } from "../../config/runtime-snapshot.js";
 import { getPluginToolMeta } from "../../plugins/tool-metadata.js";

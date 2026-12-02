@@ -297,11 +297,11 @@ async function measureBackupCapture() {
   const {
     configureFsSafeNative,
     getFsSafeNativeConfig,
-  }: typeof import("@noxil/fs-safe/config") = await import(
-    pathToFileURL(sourceRequire.resolve("@noxil/fs-safe/config")).href
+  }: typeof import("@openclaw/fs-safe/config") = await import(
+    pathToFileURL(sourceRequire.resolve("@openclaw/fs-safe/config")).href
   );
-  const { copyRootFileSync }: typeof import("@noxil/fs-safe/advanced") = await import(
-    pathToFileURL(sourceRequire.resolve("@noxil/fs-safe/advanced")).href
+  const { copyRootFileSync }: typeof import("@openclaw/fs-safe/advanced") = await import(
+    pathToFileURL(sourceRequire.resolve("@openclaw/fs-safe/advanced")).href
   );
   const previous = getFsSafeNativeConfig();
   const fixtureRoot = fs.mkdtempSync(path.join(tmpdir(), "update-capture-measure-"));

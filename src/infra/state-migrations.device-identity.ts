@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { root, type Root } from "@noxil/fs-safe";
+import { root, type Root } from "@openclaw/fs-safe";
 import { resolveNoxilStateSqlitePath } from "../state/noxil-state-db.paths.js";
 import { importClientCredentialLegacy } from "./client-credential-legacy.js";
 import {

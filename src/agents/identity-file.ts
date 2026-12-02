@@ -1,8 +1,8 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
-import { openRootFileSync, readFileDescriptorBoundedSync } from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { openRootFileSync, readFileDescriptorBoundedSync } from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,

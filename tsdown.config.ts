@@ -192,7 +192,7 @@ function buildInputOptions(
         (!build?.bundleAllDependencies &&
           !(
             build?.bundleFsSafe &&
-            (id === "@noxil/fs-safe" || id.startsWith("@noxil/fs-safe/"))
+            (id === "@openclaw/fs-safe" || id.startsWith("@openclaw/fs-safe/"))
           ) &&
           shouldNeverBundleDependency(id)) ||
         matchesExternalOption(previousExternal, id, parentId, isResolved)
@@ -489,8 +489,8 @@ const rootDependencyOptions = withExternalPackageSubpaths({
     "@matrix-org/matrix-sdk-crypto-nodejs",
     "@noxil/ai",
     // Native loaders resolve optional platform packages from their package scopes.
-    "@noxil/fs-safe",
-    "@noxil/proc-safe",
+    "@openclaw/fs-safe",
+    "@openclaw/proc-safe",
     "@slack/bolt",
     "@slack/web-api",
     "@vitest/expect",
@@ -1073,7 +1073,7 @@ const configs: UserConfig[] = [
       bundleWorkerHelpers ||
       firstEntry === "state/noxil-state-lease-heartbeat.worker";
     const isFsSafe = (id: string) =>
-      id === "@noxil/fs-safe" || id.startsWith("@noxil/fs-safe/");
+      id === "@openclaw/fs-safe" || id.startsWith("@openclaw/fs-safe/");
     return nodeBuildConfig(
       {
         name: TSDOWN_UNIFIED_CONFIG_GROUP,
@@ -1107,7 +1107,7 @@ const configs: UserConfig[] = [
           : {}),
         plugins: [
           createStateSchemaInlinePlugin(),
-          ...(bundleFsSafe ? [createPackageRuntimeUrlBuildPlugin("@noxil/fs-safe")] : []),
+          ...(bundleFsSafe ? [createPackageRuntimeUrlBuildPlugin("@openclaw/fs-safe")] : []),
         ],
       },
       false,

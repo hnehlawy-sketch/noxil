@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { createRouter, definePage, type RouterHistory } from "@noxil/uirouter";
+import { createRouter, definePage, type RouterHistory } from "@openclaw/uirouter";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";

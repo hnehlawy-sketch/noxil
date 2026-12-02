@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { compileFunction } from "node:vm";
 import { MessageChannel, Worker, parentPort, workerData } from "node:worker_threads";
-import { isPathInside } from "@noxil/fs-safe/path";
+import { isPathInside } from "@openclaw/fs-safe/path";
 
 const script = fileURLToPath(import.meta.url);
 const { values } = parseArgs({

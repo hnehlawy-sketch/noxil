@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root } from "@noxil/fs-safe/root";
+import { root } from "@openclaw/fs-safe/root";
 import { normalizeLowercaseStringOrEmpty } from "@noxil/normalization-core/string-coerce";
 import { resolvePreferredNoxilTmpDir } from "../../infra/tmp-noxil-dir.js";
 import type { Skill } from "../../skills/loading/skill-contract.js";

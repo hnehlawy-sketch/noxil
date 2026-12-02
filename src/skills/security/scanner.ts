@@ -1,7 +1,7 @@
 import type { Stats } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory, type WalkDirectoryEntry } from "@noxil/fs-safe/walk";
+import { walkDirectory, type WalkDirectoryEntry } from "@openclaw/fs-safe/walk";
 import { expectDefined } from "@noxil/normalization-core";
 import { truncateUtf16Safe } from "@noxil/normalization-core/utf16-slice";
 import { hasErrnoCode } from "../../infra/errors.js";

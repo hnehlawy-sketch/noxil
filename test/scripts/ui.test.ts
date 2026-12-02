@@ -37,7 +37,7 @@ import { writeFixtureFiles as writeFiles } from "./z0632-fixtures.test-support.j
 
 const testNodeExecPath = resolveTestNodeExecPath();
 const procSafeRoot = fs.realpathSync(
-  path.dirname(createRequire(import.meta.url).resolve("@noxil/proc-safe/package.json")),
+  path.dirname(createRequire(import.meta.url).resolve("@openclaw/proc-safe/package.json")),
 );
 const fixtureLifetime = createFixtureLifetime();
 const tempDirs = useAutoCleanupTempDirTracker((cleanup) =>
@@ -91,7 +91,7 @@ function copyUiFixture(root: string, extra: string[] = []): void {
       'if (process.argv.at(-1) !== "--check") throw new Error("expected validator freshness check");\n',
   });
   fs.mkdirSync(path.join(root, ".git"));
-  for (const name of ["tsx", "@noxil/fs-safe"]) {
+  for (const name of ["tsx", "@openclaw/fs-safe"]) {
     fs.symlinkSync(
       path.resolve("node_modules", name),
       path.join(root, "node_modules", name),

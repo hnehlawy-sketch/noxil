@@ -29,7 +29,7 @@ beforeAll(async () => {
       platform: "node",
       format: "esm",
       target: "node22",
-      external: ["@noxil/fs-safe", "@noxil/fs-safe/*", "@resvg/resvg-js"],
+      external: ["@openclaw/fs-safe", "@openclaw/fs-safe/*", "@resvg/resvg-js"],
       plugins: [
         {
           name: schemas.name,
@@ -47,19 +47,19 @@ beforeAll(async () => {
       logLevel: "silent",
     });
   }
-  const manifest = fileURLToPath(import.meta.resolve("@noxil/fs-safe/package.json"));
+  const manifest = fileURLToPath(import.meta.resolve("@openclaw/fs-safe/package.json"));
   const require = createRequire(manifest);
   const copy = (source: string, name: string) =>
     fs.cp(path.dirname(source), path.join(runtime, "node_modules", name), {
       recursive: true,
       dereference: true,
     });
-  await copy(manifest, "@noxil/fs-safe");
+  await copy(manifest, "@openclaw/fs-safe");
   const metadata = JSON.parse(await fs.readFile(manifest, "utf8")) as {
     optionalDependencies: Record<string, string>;
   };
   for (const name of Object.keys(metadata.optionalDependencies)) {
-    if (!name.startsWith("@noxil/fs-safe-")) {
+    if (!name.startsWith("@openclaw/fs-safe-")) {
       continue;
     }
     let native: string;

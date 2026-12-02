@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http";
 import path from "node:path";
-import { readFileWindowFully, safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { readFileWindowFully, safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { detectMime, kindFromMime } from "@noxil/media-core/mime";
 import { startsWithSvgRootElement } from "../../packages/gateway-protocol/src/svg-image.js";
 import { relativePathInsideSandboxRoot, resolveSandboxPathMapping } from "../agents/path-policy.js";

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isPathInside } from "@noxil/fs-safe/path";
+import { isPathInside } from "@openclaw/fs-safe/path";
 import { z } from "zod";
 import { runWithLocalStateOwner } from "../cli/local-state-owner.js";
 import { readConfigFileSnapshotForWrite } from "../config/io.js";

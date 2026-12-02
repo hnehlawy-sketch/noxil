@@ -43,7 +43,7 @@ const matrix = packageRoot(
   "@matrix-org/matrix-sdk-crypto-wasm",
   rootPackage("matrix-js-sdk", "matrix"),
 );
-const tar = rootPackage("@noxil/fs-safe");
+const tar = rootPackage("@openclaw/fs-safe");
 
 // Preserve the installed library's disk-relative reads in a compiled probe, just
 // as the standalone resource adapter does. Computational code is unchanged.

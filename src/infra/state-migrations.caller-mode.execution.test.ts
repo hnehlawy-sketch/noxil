@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import * as fsSafeAdvanced from "@noxil/fs-safe/advanced";
+import * as fsSafeAdvanced from "@openclaw/fs-safe/advanced";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import type { PreparedLegacySessionSurfaces } from "../plugins/legacy-session-surfaces.types.js";
@@ -10,8 +10,8 @@ import { createTrackedTempDirs } from "../test-utils/tracked-temp-dirs.js";
 import { byId, writeFixtureFile } from "./state-migrations.shard-fixture.test-support.js";
 import type { LegacyStateMigrationStepReceipt } from "./state-migrations.types.js";
 
-vi.mock("@noxil/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/advanced")>()),
+vi.mock("@openclaw/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/advanced")>()),
 }));
 
 async function loadFixtureGraph() {

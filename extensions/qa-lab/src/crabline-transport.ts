@@ -5,7 +5,7 @@ import {
   runNoxilCrablineProviderReadiness,
   startNoxilCrablineAdapter,
   type NoxilCrablineChannelDriverSelection,
-} from "@noxil/crabline";
+} from "@openclaw/crabline";
 import type { NoxilConfig } from "noxil/plugin-sdk/config-contracts";
 import {
   buildQaTarget as buildQaConversationTarget,

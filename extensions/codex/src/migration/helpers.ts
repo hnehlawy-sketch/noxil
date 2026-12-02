@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { tryReadJson } from "@noxil/fs-safe/json";
+import { tryReadJson } from "@openclaw/fs-safe/json";
 import { safeStat } from "noxil/plugin-sdk/path-existence-runtime";
 import { asNonArrayRecord } from "noxil/plugin-sdk/string-coerce-runtime";
 

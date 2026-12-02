@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { GhosttyTerminalController } from "@noxil/libterminal/browser";
+import type { GhosttyTerminalController } from "@openclaw/libterminal/browser";
 import { afterEach, expect, it, vi } from "vitest";
 import { createApplicationConfigCapability } from "../../app/config.ts";
 import { i18n } from "../../i18n/index.ts";

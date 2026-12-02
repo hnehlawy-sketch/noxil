@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { pathExists as dependencyPathExists } from "@noxil/fs-safe/advanced";
+import { pathExists as dependencyPathExists } from "@openclaw/fs-safe/advanced";
 import { afterEach, expect, it, vi } from "vitest";
 import { createTrackedTempDirs } from "../test-utils/tracked-temp-dirs.js";
 import { pathExists } from "./fs-safe.js";

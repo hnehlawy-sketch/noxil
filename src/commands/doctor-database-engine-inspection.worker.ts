@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { walkDirectory } from "@noxil/fs-safe/walk";
+import { walkDirectory } from "@openclaw/fs-safe/walk";
 import { resolveAgentPortRoots } from "../infra/database-engine/agent-port.js";
 import { resolveDatabaseEngineSelection } from "../infra/database-engine/config.js";
 import { withDatabaseEngineSelection } from "../infra/database-engine/context.js";

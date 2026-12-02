@@ -17,8 +17,8 @@ import {
 const replaceFileAtomicMock = vi.hoisted(() => vi.fn());
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 
-vi.mock("@noxil/fs-safe/atomic", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/atomic")>()),
+vi.mock("@openclaw/fs-safe/atomic", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/atomic")>()),
   replaceFileAtomic: replaceFileAtomicMock,
 }));
 
@@ -130,8 +130,8 @@ it("publishes a complete zone without synchronously flushing the main thread", a
   const target = path.join(directory, "zone.db");
   const next = "; replacement zone\n$ORIGIN noxil.internal.\n";
   fs.writeFileSync(target, "; previous zone\n", { mode: 0o640 });
-  const atomic = await vi.importActual<typeof import("@noxil/fs-safe/atomic")>(
-    "@noxil/fs-safe/atomic",
+  const atomic = await vi.importActual<typeof import("@openclaw/fs-safe/atomic")>(
+    "@openclaw/fs-safe/atomic",
   );
   replaceFileAtomicMock.mockImplementationOnce(atomic.replaceFileAtomic);
   using sync = vi.spyOn(fs, "fsyncSync");

@@ -1,9 +1,9 @@
 // Loads and saves JSON files with symlink backup handling.
 import fs from "node:fs";
 import path from "node:path";
-import { resolvePathPrefixSync } from "@noxil/fs-safe/advanced";
-import { tryReadJsonSync } from "@noxil/fs-safe/json";
-import { hasNodeErrorCode } from "@noxil/fs-safe/path";
+import { resolvePathPrefixSync } from "@openclaw/fs-safe/advanced";
+import { tryReadJsonSync } from "@openclaw/fs-safe/json";
+import { hasNodeErrorCode } from "@openclaw/fs-safe/path";
 import { writeJsonSync } from "./json-files.js";
 
 function resolveJsonSaveTarget(pathname: string): string {

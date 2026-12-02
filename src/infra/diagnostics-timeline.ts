@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { performance } from "node:perf_hooks";
-import { appendRegularFileSync } from "@noxil/fs-safe/advanced";
+import { appendRegularFileSync } from "@openclaw/fs-safe/advanced";
 import { hasObservedModelUsage } from "../agents/usage.js";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import type { CommandQueueWait } from "../process/command-queue.types.js";

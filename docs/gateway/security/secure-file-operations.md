@@ -5,7 +5,7 @@ read_when:
 title: "Secure file operations"
 ---
 
-Noxil uses [`@noxil/fs-safe`](https://github.com/hnehlawy-sketch/fs-safe) for security-sensitive local file operations: root-bounded reads/writes, atomic replacement, archive extraction, temp workspaces, JSON state, and secret-file handling.
+Noxil uses [`@openclaw/fs-safe`](https://github.com/hnehlawy-sketch/fs-safe) for security-sensitive local file operations: root-bounded reads/writes, atomic replacement, archive extraction, temp workspaces, JSON state, and secret-file handling.
 
 It is a **library guardrail** for trusted Noxil code that receives untrusted path names, not a sandbox. Host filesystem permissions, OS users, containers, and the agent/tool policy still define the potential damage.
 

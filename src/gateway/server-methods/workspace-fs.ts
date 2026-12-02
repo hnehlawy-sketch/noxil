@@ -2,7 +2,7 @@
 // workspace provider and its path/byte/lifecycle checks.
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { createAsyncLock, readFileWindowFully } from "@noxil/fs-safe/advanced";
+import { createAsyncLock, readFileWindowFully } from "@openclaw/fs-safe/advanced";
 import { extractErrorCode } from "@noxil/normalization-core/error-coercion";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { containsAsciiControlCharacter } from "@noxil/normalization-core/string-normalization";

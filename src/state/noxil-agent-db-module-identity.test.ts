@@ -51,8 +51,8 @@ it("shares agent ownership, worker publication, reclamation queues, and commit o
         deps: {
           alwaysBundle: (id) =>
             (id.startsWith("@noxil/") || id.startsWith("noxil/")) &&
-            id !== "@noxil/fs-safe" &&
-            !id.startsWith("@noxil/fs-safe/"),
+            id !== "@openclaw/fs-safe" &&
+            !id.startsWith("@openclaw/fs-safe/"),
         },
         platform: "node",
         format: "esm",

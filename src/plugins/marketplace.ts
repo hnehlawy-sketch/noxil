@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { readRegularFile } from "@noxil/fs-safe/advanced";
-import { tempWorkspace, type TempWorkspace } from "@noxil/fs-safe/temp";
+import { readRegularFile } from "@openclaw/fs-safe/advanced";
+import { tempWorkspace, type TempWorkspace } from "@openclaw/fs-safe/temp";
 import { redactSensitiveUrlLikeString } from "@noxil/net-policy/redact-sensitive-url";
 import { hasHttpUrlPrefix } from "@noxil/net-policy/url-protocol";
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";

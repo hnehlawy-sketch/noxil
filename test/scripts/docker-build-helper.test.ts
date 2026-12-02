@@ -4261,18 +4261,18 @@ SH
     const virtualModules = join(modules, ".pnpm/noxil@fixture/node_modules");
     const physicalRoot = join(virtualModules, "noxil");
     const logicalRoot = join(modules, "noxil");
-    const fsSafe = join(virtualModules, "@noxil/fs-safe");
+    const fsSafe = join(virtualModules, "@openclaw/fs-safe");
     mkdirSync(physicalRoot, { recursive: true });
     mkdirSync(fsSafe, { recursive: true });
     writeFileSync(join(physicalRoot, "package.json"), '{"name":"noxil"}');
     writeFileSync(
       join(physicalRoot, "cli.cjs"),
-      'process.stdout.write(require.resolve("@noxil/fs-safe"));',
+      'process.stdout.write(require.resolve("@openclaw/fs-safe"));',
     );
     writeFileSync(
       join(fsSafe, "package.json"),
       JSON.stringify({
-        name: "@noxil/fs-safe",
+        name: "@openclaw/fs-safe",
         type: "module",
         exports: {
           ".": "./dist/index.js",

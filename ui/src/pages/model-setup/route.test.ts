@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions, RouteLocation } from "@noxil/uirouter";
+import type { RouteLoaderOptions, RouteLocation } from "@openclaw/uirouter";
 import { describe, expect, it } from "vitest";
 import type { ApplicationContext } from "../../app/context.ts";
 import { createRouteLoaderOptions } from "../../test-helpers/route-loader-options.ts";

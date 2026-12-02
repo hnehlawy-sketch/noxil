@@ -1,4 +1,4 @@
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import { asNullableRecord } from "@noxil/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { evaluateControlUiContext } from "../test-helpers/control-ui-e2e-context.ts";

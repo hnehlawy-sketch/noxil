@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isPathInside } from "@noxil/fs-safe/path";
+import { isPathInside } from "@openclaw/fs-safe/path";
 import { isPromiseLike } from "@noxil/normalization-core/promise-like";
 import {
   throwSqliteLifecycleErrors,

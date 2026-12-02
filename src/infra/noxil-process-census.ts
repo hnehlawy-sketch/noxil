@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { readProcessAncestry } from "@noxil/proc-safe/identity";
+import { readProcessAncestry } from "@openclaw/proc-safe/identity";
 import {
   isBunRuntime,
   isNodeRuntime,

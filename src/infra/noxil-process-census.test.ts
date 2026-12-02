@@ -1,6 +1,6 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { ProcSafeError } from "@noxil/proc-safe/errors";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { mockProcessPlatform } from "../test-utils/vitest-spies.js";
 
@@ -60,7 +60,7 @@ vi.mock("../process/supervisor/darwin-process-command.js", () => ({
   readDarwinProcessCommand: darwinCommand,
 }));
 // mock-isolation: Native ancestry would otherwise read real host PIDs behind the synthetic table.
-vi.mock("@noxil/proc-safe/identity", () => ({ readProcessAncestry: ancestry }));
+vi.mock("@openclaw/proc-safe/identity", () => ({ readProcessAncestry: ancestry }));
 import {
   type HandoffReferences,
   inspectOtherNoxilProcesses,

@@ -23,8 +23,8 @@ const durabilityTestState = vi.hoisted(() => ({
   hashedBytes: 0,
 }));
 
-vi.mock("@noxil/fs-safe/durability", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/durability")>();
+vi.mock("@openclaw/fs-safe/durability", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/durability")>();
   return {
     ...actual,
     sha256File: async (...args: Parameters<typeof actual.sha256File>) => {

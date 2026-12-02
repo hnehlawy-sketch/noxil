@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@noxil/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@openclaw/fs-safe/test-hooks";
 import type { OpenKeyedStoreOptions } from "noxil/plugin-sdk/plugin-state-runtime";
 import {
   createPluginStateKeyedStoreForTests,

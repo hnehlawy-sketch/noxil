@@ -2,7 +2,7 @@ import type { Dirent } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
 import { filterStringRecord, isRecord } from "@noxil/normalization-core/record-coerce";
 import { normalizeOptionalString as readOptionalString } from "@noxil/normalization-core/string-coerce";
 import { filterStringEntries } from "@noxil/normalization-core/string-normalization";

@@ -3,7 +3,7 @@ import path from "node:path";
 import { formatErrorMessage as formatRawErrorMessage } from "@noxil/normalization-core/error-coercion";
 import { parseStrictPositiveInteger } from "@noxil/normalization-core/number-coercion";
 import { uniqueValues } from "@noxil/normalization-core/string-normalization";
-import { readProcessAncestry } from "@noxil/proc-safe/identity";
+import { readProcessAncestry } from "@openclaw/proc-safe/identity";
 import { resolveGatewayPort } from "../config/paths.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { readUnixProcessGroupMembers, signalProcessTree } from "../process/kill-tree.js";

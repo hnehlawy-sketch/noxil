@@ -1,5 +1,5 @@
 import path from "node:path";
-import { tempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace } from "@openclaw/fs-safe/temp";
 import { coerceErrorMessage } from "@noxil/normalization-core";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import type { PluginAcceptedDeclaredSurface } from "../config/types.plugins.js";

@@ -7,9 +7,9 @@ import {
   readRegularFileSync,
   resolvePathPrefixSync,
   sameFileIdentity,
-} from "@noxil/fs-safe/advanced";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
-import { isPathInside } from "@noxil/fs-safe/path";
+} from "@openclaw/fs-safe/advanced";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
+import { isPathInside } from "@openclaw/fs-safe/path";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,

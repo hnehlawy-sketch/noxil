@@ -4,9 +4,9 @@ import path from "node:path";
 import {
   movePathWithCopyFallback,
   type MovePathPublicationReceipt,
-} from "@noxil/fs-safe/atomic";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { root as fsSafeRoot } from "@noxil/fs-safe/root";
+} from "@openclaw/fs-safe/atomic";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { root as fsSafeRoot } from "@openclaw/fs-safe/root";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { requireDirectorySync, syncDirectory } from "./directory-durability.js";
 import { ignoreMissingPath } from "./errno.js";

@@ -4,8 +4,8 @@ import {
   assertDirectoryIdentitySync,
   createDirectorySync,
   createFileSync,
-} from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+} from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { applyPrivateModeSync } from "./private-mode.js";
 
 function createPrivateIfMissing(create: () => void): boolean {

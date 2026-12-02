@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { expectDefined } from "@noxil/normalization-core";
-import * as processIdentity from "@noxil/proc-safe/identity";
+import * as processIdentity from "@openclaw/proc-safe/identity";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { installPrivateUpdateHandoffWorker } from "../../../test/helpers/private-update-handoff-store.js";
 import * as serviceMembership from "../../daemon/service-process-membership.js";
@@ -31,8 +31,8 @@ import { completeUpdateCommandRun } from "./update-command-run.js";
 
 const UPDATE_HANDOFF_IN_PROGRESS_EXIT_CODE = 75;
 
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/identity")>()),
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/identity")>()),
 }));
 
 const tempDirs = createTrackedTempDirs();

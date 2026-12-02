@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import pathModule from "node:path";
 import { threadId } from "node:worker_threads";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { getFileLockProcessStartTime, isPidAlive } from "../shared/pid-alive.js";
 import { hasErrnoCode, ignoreMissingPath } from "./errno.js";

@@ -1,4 +1,4 @@
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { createSignal, onCleanup } from "solid-js";
 import { beforeAll, vi, expect } from "vitest";
 import { resolveThemeBranding } from "../../../../packages/gateway-protocol/src/theme.ts";

@@ -1,4 +1,4 @@
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { createSignal } from "solid-js";
 import { expect, vi } from "vitest";
 import type { GatewayBrowserClient, GatewayEventListener } from "../../api/gateway.ts";

@@ -16,8 +16,8 @@ import path from "node:path";
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 import { setTimeout } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
-import { configureFsSafeNative } from "@noxil/fs-safe/config";
-import { copyTree, createCloneSource, probeTreeClone } from "@noxil/fs-safe/copy";
+import { configureFsSafeNative } from "@openclaw/fs-safe/config";
+import { copyTree, createCloneSource, probeTreeClone } from "@openclaw/fs-safe/copy";
 
 const args = process.argv.slice(2);
 const option = (name: string) => args[args.indexOf(name) + 1];

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import type { createRootFileOpenBatchSync } from "@noxil/fs-safe/advanced";
+import type { createRootFileOpenBatchSync } from "@openclaw/fs-safe/advanced";
 import { isPathInside, normalizeWindowsPathPreservingCase } from "../infra/path-guards.js";
 import type { PluginGenerationArtifact } from "./plugin-generation-artifact.types.js";
 import { linkPluginGenerationDependency } from "./plugin-generation-file-capture.js";

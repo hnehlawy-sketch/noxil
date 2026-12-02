@@ -5,7 +5,7 @@ import {
   assertDirectoryIdentitySync,
   readDirectoryIdentity,
   type DirectoryIdentity,
-} from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
 import { extractErrorCode } from "noxil/plugin-sdk/error-runtime";
 import { assertNoSymlinkParents, pathScope } from "noxil/plugin-sdk/security-runtime";
 

@@ -1,7 +1,7 @@
-import { resolveHomeRelativePath } from "@noxil/fs-safe/advanced";
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import type { SecretFileReadOptions } from "@noxil/fs-safe/secret";
+import { resolveHomeRelativePath } from "@openclaw/fs-safe/advanced";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import type { SecretFileReadOptions } from "@openclaw/fs-safe/secret";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { resolveRuntimeProcessEntrypointUrl } from "./runtime-process-url.js";
 import type { SecretFileReadRequest, SecretFileReadReply } from "./secret-file-read.worker.js";

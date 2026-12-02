@@ -2,7 +2,7 @@ import fs from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import { isWithinDir } from "@noxil/fs-safe/path";
+import { isWithinDir } from "@openclaw/fs-safe/path";
 import { isControlUiFocusPath } from "@noxil/session-url-contract";
 import { resolveGatewayPublicOrigin } from "../config/gateway-public-origin.js";
 import type { NoxilConfig } from "../config/types.noxil.js";

@@ -1,5 +1,5 @@
-import { resolvePathPrefixSync } from "@noxil/fs-safe/advanced";
-import { safeRealpathSync } from "@noxil/fs-safe/path";
+import { resolvePathPrefixSync } from "@openclaw/fs-safe/advanced";
+import { safeRealpathSync } from "@openclaw/fs-safe/path";
 import type { ExecRealpathInput } from "./exec-realpath-worker.js";
 import { withWorkerFsSafeNativeMode } from "./worker-fs-safe.js";
 import { serveWorkerTasks } from "./worker-task-server.js";

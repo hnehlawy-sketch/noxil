@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import { normalizeLowercaseStringOrEmpty } from "@noxil/normalization-core/string-coerce";
 import { hasErrnoCode } from "./errno.js";
 import { compileExecAllowlistPattern } from "./exec-allowlist-pattern.js";

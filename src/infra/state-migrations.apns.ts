@@ -1,6 +1,6 @@
 // Doctor-only import for the retired APNs registration JSON store.
 import path from "node:path";
-import { root, type Root } from "@noxil/fs-safe";
+import { root, type Root } from "@openclaw/fs-safe";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import type { DB as NoxilStateKyselyDatabase } from "../state/noxil-state-db.generated.js";
 import { runNoxilStateWriteTransaction } from "../state/noxil-state-db.js";

@@ -28,12 +28,19 @@ for _f in _files0:
         except Exception: continue
         _m = re.match(r'@(?:openclaw|noxil)/(.+)$', _n or '')
         if _m: WS.add(_m.group(1))
-SCOPED = re.compile(r'@(openclaw|clawdbot|moltbot)(/|__)([A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)')
+SCOPED = re.compile(r'@(openclaw|clawdbot|moltbot|noxil)(/|__)([A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)')
+# v2.3: upstream npm packages we republish under upstream scopes are NEVER renamed, even if a
+# workspace package happens to share the base name. Covers platform-binary and alias suffixes.
+EXTERNALS = ('fs-safe', 'proc-safe', 'proxyline', 'crabline', 'libterminal', 'uirouter', 'lobster', 'iroh-node')
+def _is_external(name):
+    return any(name == e or name.startswith(e + '-') or name.startswith(e + '.') for e in EXTERNALS)
 URLHOST = re.compile(r'(https?://(?:[A-Za-z0-9-]+\.)*(?:noxil|noxhub))\.(?:bot|dev|ai|org|com|app|io|net|sh|xyz|cloud|chat|co)\b')
 def conv(s):
     prot = []
     def hold(m):
-        if m.group(1) == 'openclaw' and (m.group(3) in WS or m.group(3).split('.')[0] in WS):
+        if _is_external(m.group(3)):
+            prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
+        if m.group(1) in ('openclaw', 'noxil') and (m.group(3) in WS or m.group(3).split('.')[0] in WS):
             return m.group(0)
         prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
     s = SCOPED.sub(hold, s)

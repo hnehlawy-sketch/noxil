@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { tempWorkspaceSync } from "@noxil/fs-safe/temp";
+import { tempWorkspaceSync } from "@openclaw/fs-safe/temp";
 import { afterEach, expect, it } from "vitest";
 import { isMap, isSeq, parseDocument } from "yaml";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";

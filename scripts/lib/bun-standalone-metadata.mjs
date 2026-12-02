@@ -103,7 +103,7 @@ export function createStandaloneMetadataAdapter({
       }
       const importedName = imported.imported.name ?? imported.imported.value;
       if (
-        statement.source.value === "@noxil/fs-safe/advanced" &&
+        statement.source.value === "@openclaw/fs-safe/advanced" &&
         ["openRootFile", "openRootFileSync"].includes(expected)
       ) {
         return importedName === expected;

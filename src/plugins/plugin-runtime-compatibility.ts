@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@noxil/fs-safe/walk";
+import { walkDirectory } from "@openclaw/fs-safe/walk";
 import { asNullableRecord } from "@noxil/normalization-core/record-coerce";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { tryReadJson } from "../infra/json-files.js";

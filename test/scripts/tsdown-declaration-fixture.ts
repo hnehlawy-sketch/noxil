@@ -209,8 +209,8 @@ export function createFixture(
   for (const name of [
     ".bin",
     "@babel/parser",
-    "@noxil/fs-safe",
-    "@noxil/proc-safe",
+    "@openclaw/fs-safe",
+    "@openclaw/proc-safe",
     "@silvia-odwyer/photon-node",
     "highlight.js",
     "playwright-core",

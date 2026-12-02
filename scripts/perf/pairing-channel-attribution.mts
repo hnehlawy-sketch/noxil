@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { resolveNoxilCrablineChannelDriverSelection } from "@noxil/crabline";
+import { resolveNoxilCrablineChannelDriverSelection } from "@openclaw/crabline";
 import type { NoxilConfig } from "noxil/plugin-sdk/config-contracts";
 import { msteamsQaCliRegistration } from "../../extensions/msteams/src/qa/cli.js";
 import { createQaBusState } from "../../extensions/qa-lab/src/bus-state.js";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { overwriteFileHandleWithAuthority } from "@noxil/fs-safe/advanced";
+import { overwriteFileHandleWithAuthority } from "@openclaw/fs-safe/advanced";
 import type { SessionSourceAssertion } from "../config/sessions/session-source-authority.js";
 import { ignoreMissingPath } from "../infra/errno.js";
 import { expandOsHomePrefix } from "./sessions/tools/path-utils.js";

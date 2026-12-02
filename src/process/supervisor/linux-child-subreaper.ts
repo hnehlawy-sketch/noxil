@@ -5,7 +5,7 @@ import {
   inspectChildWaitState,
   isChildSubreaper,
   reapChild,
-} from "@noxil/proc-safe/reaper";
+} from "@openclaw/proc-safe/reaper";
 import { runtimeHasSourceLoader } from "../../../cli-invocation.mjs";
 import { hasErrnoCode, ignoreMissingPath } from "../../infra/errno.js";
 

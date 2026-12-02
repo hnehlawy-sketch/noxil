@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { pathScope } from "@noxil/fs-safe/advanced";
+import { pathScope } from "@openclaw/fs-safe/advanced";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { readNonBlankString, readStringValue } from "@noxil/normalization-core/string-coerce";
 import {

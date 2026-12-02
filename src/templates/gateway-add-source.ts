@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { tempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace } from "@openclaw/fs-safe/temp";
 import {
   MAX_TEMPLATE_UPLOAD_ARCHIVE_BYTES,
   MAX_TEMPLATE_UPLOAD_BASE64_LENGTH,

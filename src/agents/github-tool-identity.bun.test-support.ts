@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureFsSafeNative } from "@noxil/fs-safe/config";
+import { configureFsSafeNative } from "@openclaw/fs-safe/config";
 import { drainGlobalSingletonLifecycleState } from "../shared/global-singleton.js";
 import {
   createManagedGitHubProfileId,

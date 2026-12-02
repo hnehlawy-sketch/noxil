@@ -6,7 +6,7 @@ import type {
   SessionPlacement,
   SystemInfoResult,
 } from "@noxil/gateway-protocol";
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { createComponent, createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NodeListNode } from "../../../../src/shared/node-list-types.js";

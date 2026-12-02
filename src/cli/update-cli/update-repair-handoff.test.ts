@@ -3,8 +3,8 @@ import "./update-repair.test-support.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ProcSafeError } from "@noxil/proc-safe/errors";
-import * as nativeProcess from "@noxil/proc-safe/identity";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
+import * as nativeProcess from "@openclaw/proc-safe/identity";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { writeJsonFile } from "../../../test/helpers/temp-repo.js";
 import { executeSqliteQuerySync } from "../../infra/kysely-sync.js";
@@ -41,8 +41,8 @@ vi.mock("../../infra/update-check.js", async (original) => ({
   ...(await original<typeof import("../../infra/update-check.js")>()),
   resolveUpdateInstallKind: async () => "package",
 }));
-vi.mock("@noxil/proc-safe/identity", async (original) => ({
-  ...(await original<typeof import("@noxil/proc-safe/identity")>()),
+vi.mock("@openclaw/proc-safe/identity", async (original) => ({
+  ...(await original<typeof import("@openclaw/proc-safe/identity")>()),
 }));
 
 let state: NoxilTestState;

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { clearTimeout as clearNodeTimeout, setTimeout as setNodeTimeout } from "node:timers";
-import type { PermissionExec as ExecFn } from "@noxil/fs-safe/advanced";
+import type { PermissionExec as ExecFn } from "@openclaw/fs-safe/advanced";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,

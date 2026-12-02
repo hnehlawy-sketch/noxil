@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTimeout } from "@noxil/fs-safe/advanced";
-import { isNotFoundPathError } from "@noxil/fs-safe/path";
-import { walkDirectory } from "@noxil/fs-safe/walk";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
+import { isNotFoundPathError } from "@openclaw/fs-safe/path";
+import { walkDirectory } from "@openclaw/fs-safe/walk";
 import {
   listAgentWorkspaceDirs,
   listExplicitAgentWorkspaceDirs,

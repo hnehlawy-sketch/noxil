@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@noxil/fs-safe/temp";
+import { withTempWorkspace } from "@openclaw/fs-safe/temp";
 import { resolveTimerTimeoutMs } from "@noxil/normalization-core/number-coercion";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/paths.js";

@@ -1,7 +1,7 @@
 /** Original-state update and standalone Doctor captures in user-invoked cleanup. */
 import fs from "node:fs";
 import path from "node:path";
-import { readRootStructuredFileSync } from "@noxil/fs-safe/json";
+import { readRootStructuredFileSync } from "@openclaw/fs-safe/json";
 import { collectStandaloneDoctorCaptures } from "../infra/doctor-capture-retention.js";
 import { hasErrnoCode, isMissingPathError } from "../infra/errno.js";
 import { formatErrorMessage } from "../infra/errors.js";

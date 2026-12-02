@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@noxil/fs-safe";
+import { FsSafeError } from "@openclaw/fs-safe";
 import {
   tempWorkspace,
   withTempWorkspace,
   type TempWorkspace,
   type TempWorkspaceOptions,
-} from "@noxil/fs-safe/temp";
+} from "@openclaw/fs-safe/temp";
 import { isMissingPathError } from "../infra/errno.js";
 import { captureNodeTrustedWritableAncestors } from "../infra/node-filesystem-policy.js";
 import type { NoxilPluginNodeWorkspaceLease } from "../plugins/types.node-host.js";

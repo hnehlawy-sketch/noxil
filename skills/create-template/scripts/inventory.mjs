@@ -8,7 +8,7 @@ import { spawn } from "node:child_process";
 import { stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { root as fsSafeRoot } from "@noxil/fs-safe/root";
+import { root as fsSafeRoot } from "@openclaw/fs-safe/root";
 import validVersion from "semver/functions/valid.js";
 
 const CLI = fileURLToPath(new URL("./cli.mjs", import.meta.url));

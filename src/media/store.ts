@@ -5,8 +5,8 @@ import {
   createAsyncLock,
   readFileHandleBounded,
   sanitizeUntrustedFileName,
-} from "@noxil/fs-safe/advanced";
-import { fileStore, type FileStorePruneOptions } from "@noxil/fs-safe/store";
+} from "@openclaw/fs-safe/advanced";
+import { fileStore, type FileStorePruneOptions } from "@openclaw/fs-safe/store";
 import {
   basenameFromAnyPath,
   extnameFromAnyPath,

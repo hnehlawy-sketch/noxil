@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { statRegularFileSync } from "@noxil/fs-safe/advanced";
+import { statRegularFileSync } from "@openclaw/fs-safe/advanced";
 import { z } from "zod";
 import { hasErrnoCode } from "./errno.js";
 

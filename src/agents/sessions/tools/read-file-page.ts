@@ -1,6 +1,6 @@
 import { basename, dirname } from "node:path";
-import { root } from "@noxil/fs-safe";
-import { readFileWindowFully } from "@noxil/fs-safe/advanced";
+import { root } from "@openclaw/fs-safe";
+import { readFileWindowFully } from "@openclaw/fs-safe/advanced";
 import { classifyAttachmentBytes } from "@noxil/media-core/attachment-classify";
 import { FILE_TYPE_SNIFF_MAX_BYTES } from "@noxil/media-core/mime";
 import { createWindowsTextFileDecoder } from "../../../infra/windows-encoding.js";

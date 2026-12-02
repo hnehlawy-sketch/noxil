@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import fsPromises from "node:fs/promises";
 import path from "node:path";
-import { hasNodeErrorCode, isNotFoundPathError } from "@noxil/fs-safe/path";
+import { hasNodeErrorCode, isNotFoundPathError } from "@openclaw/fs-safe/path";
 import { ignoreMissingPath, isMissingPathError } from "./errno.js";
 
 /** Resolve existing links, or use the absolute lexical path when probing fails. */

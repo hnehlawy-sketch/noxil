@@ -10,8 +10,8 @@ import { createReadTool } from "./read.js";
 import { DEFAULT_MAX_BYTES } from "./truncate.js";
 
 const sizeHints = vi.hoisted(() => new Map<string, number>());
-vi.mock("@noxil/fs-safe", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe")>();
+vi.mock("@openclaw/fs-safe", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe")>();
   return {
     ...actual,
     root: async (...args: Parameters<typeof actual.root>) => {

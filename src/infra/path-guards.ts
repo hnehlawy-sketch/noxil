@@ -1,6 +1,6 @@
 // Exposes generic path guard helpers with fs-safe defaults.
 import path from "node:path";
-import { isPathInside } from "@noxil/fs-safe/path";
+import { isPathInside } from "@openclaw/fs-safe/path";
 
 // Generic path guard facade for containment checks and safe relative paths.
 export {
@@ -8,7 +8,7 @@ export {
   isNotFoundPathError,
   normalizeWindowsPathForComparison,
   safeStatSync,
-} from "@noxil/fs-safe/path";
+} from "@openclaw/fs-safe/path";
 export { isPathInside };
 
 /** Checks a relative-path result without resolving or changing its separators. */

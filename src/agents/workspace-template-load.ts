@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { hasNodeErrorCode } from "@noxil/fs-safe/path";
+import { hasNodeErrorCode } from "@openclaw/fs-safe/path";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { extractFrontmatterBlock } from "../../packages/markdown-core/src/frontmatter.js";
 import { getOrCreatePromise } from "../shared/lazy-promise.js";

@@ -110,7 +110,7 @@ syncBuiltinESMExports();
 const require = createRequire(import.meta.url);
 const packageRoot = values["package-root"]
   ? path.resolve(values["package-root"])
-  : path.dirname(path.dirname(require.resolve("@noxil/fs-safe")));
+  : path.dirname(path.dirname(require.resolve("@openclaw/fs-safe")));
 const dist = path.join(packageRoot, "dist");
 // Internal imports instrument only this isolated probe process.
 const { getNativeBinding, __setNativeLoaderForTest } = await import(

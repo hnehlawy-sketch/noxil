@@ -1,7 +1,7 @@
 // Doctor-only import for the retired device-auth JSON store.
 import fs from "node:fs";
 import path from "node:path";
-import { root } from "@noxil/fs-safe";
+import { root } from "@openclaw/fs-safe";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { normalizeDeviceAuthRole, normalizeDeviceAuthScopes } from "../shared/device-auth.js";
 import { resolveNoxilStateSqlitePath } from "../state/noxil-state-db.paths.js";

@@ -532,7 +532,7 @@ export async function localListenerHasArgument(
   }
   const { entries } = await readPortListeners(port, signal);
   signal?.throwIfAborted();
-  const { readProcessCommand } = await import("@noxil/proc-safe/inspect");
+  const { readProcessCommand } = await import("@openclaw/proc-safe/inspect");
   return entries.some((listener) => {
     const pid = listener.pid;
     if (!pid || !listenerMatchesHost(listener, port, host)) {

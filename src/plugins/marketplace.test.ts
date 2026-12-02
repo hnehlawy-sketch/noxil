@@ -4,7 +4,7 @@ import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeStallingStream } from "../infra/http-body.test-support.js";
 import { resolvePreferredNoxilTmpDir } from "../infra/tmp-noxil-dir.js";

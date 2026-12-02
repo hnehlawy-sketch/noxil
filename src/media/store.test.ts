@@ -2,7 +2,7 @@ import "../test-utils/prepare-compiled-subprocesses.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { PassThrough, Readable } from "node:stream";
-import { __setFsSafeTestHooksForTest } from "@noxil/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@openclaw/fs-safe/test-hooks";
 import JSZip from "jszip";
 import { importFreshModule } from "noxil/plugin-sdk/test-fixtures";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -15,11 +15,11 @@ import { createTempHomeEnv, type TempHomeEnv } from "../test-utils/temp-home.js"
 const binaryMime = "application/octet-stream";
 const streamDir = "stream-inbound";
 
-type FileStore = ReturnType<(typeof import("@noxil/fs-safe/store"))["fileStore"]>;
+type FileStore = ReturnType<(typeof import("@openclaw/fs-safe/store"))["fileStore"]>;
 
 function mockFileStore(wrap: (store: FileStore) => Partial<FileStore>) {
-  vi.doMock("@noxil/fs-safe/store", async (importOriginal) => {
-    const actual = await importOriginal<typeof import("@noxil/fs-safe/store")>();
+  vi.doMock("@openclaw/fs-safe/store", async (importOriginal) => {
+    const actual = await importOriginal<typeof import("@openclaw/fs-safe/store")>();
     return {
       ...actual,
       fileStore: (options: Parameters<typeof actual.fileStore>[0]) => {
@@ -401,7 +401,7 @@ describe("media store filesystem faults", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    vi.doUnmock("@noxil/fs-safe/store");
+    vi.doUnmock("@openclaw/fs-safe/store");
     vi.doUnmock("../infra/fs-safe-filesystem-worker.js");
     vi.unstubAllEnvs();
     vi.resetModules();

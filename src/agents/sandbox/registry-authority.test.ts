@@ -2,7 +2,7 @@ import "../../test-utils/prepare-compiled-subprocesses.js";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root as fsSafeRoot } from "@noxil/fs-safe/root";
+import { root as fsSafeRoot } from "@openclaw/fs-safe/root";
 import { expect, it, vi } from "vitest";
 import { observeHostDataSql } from "../../../test/helpers/sqlite-statement-execution-counter.js";
 import { resolveSessionStorePathCore } from "../../config/sessions/paths.js";

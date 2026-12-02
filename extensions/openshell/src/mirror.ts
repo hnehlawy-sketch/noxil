@@ -5,7 +5,7 @@ import {
   isHardlinkFallbackError,
   publishFileExclusive,
   sha256File,
-} from "@noxil/fs-safe/durability";
+} from "@openclaw/fs-safe/durability";
 import { hasNodeErrorCode, lstatIfExists } from "noxil/plugin-sdk/path-existence-runtime";
 import { normalizeLowercaseStringOrEmpty } from "noxil/plugin-sdk/string-coerce-runtime";
 import pLimit from "p-limit";

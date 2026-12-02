@@ -2,10 +2,10 @@ import path from "node:path";
 import {
   canonicalPathFromExistingAncestor,
   isUnsafeDeviceReadPath,
-} from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { isPathRelativeEscape } from "@noxil/fs-safe/path";
-import type { Root } from "@noxil/fs-safe/root";
+} from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { isPathRelativeEscape } from "@openclaw/fs-safe/path";
+import type { Root } from "@openclaw/fs-safe/root";
 import { admitObservationRoot, observationPrefixKind } from "../infra/fs-observation-root.js";
 import { isPathInside } from "../infra/path-guards.js";
 import { getOrCreatePromise } from "../shared/lazy-promise.js";

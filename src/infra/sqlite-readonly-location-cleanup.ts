@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { copyRootFileSync } from "@noxil/fs-safe/advanced";
+import { copyRootFileSync } from "@openclaw/fs-safe/advanced";
 import { coerceErrorMessage, extractErrorCode } from "@noxil/normalization-core/error-coercion";
 import {
   createRetainedOperation,

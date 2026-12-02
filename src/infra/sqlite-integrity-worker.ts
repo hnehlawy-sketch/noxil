@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { fork, spawnSync } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import { deserialize, serialize } from "node:v8";
-import type { FileIdentityStat } from "@noxil/fs-safe/advanced";
+import type { FileIdentityStat } from "@openclaw/fs-safe/advanced";
 import { toStringifiedError } from "@noxil/normalization-core/error-coercion";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { createDeferredCore } from "../shared/deferred.js";

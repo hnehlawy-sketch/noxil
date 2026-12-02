@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { readFileWindowFully } from "@noxil/fs-safe/advanced";
+import { readFileWindowFully } from "@openclaw/fs-safe/advanced";
 import { realpathForExec } from "./exec-command-resolution.js";
 
 function pathComponentsFromRoot(targetPath: string): string[] {

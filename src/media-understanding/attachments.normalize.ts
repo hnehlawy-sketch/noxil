@@ -1,4 +1,4 @@
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import type { MediaKind } from "@noxil/media-core/constants";
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
 import { normalizeMediaFacts, resolveMediaFactKind } from "../media/media-facts.js";

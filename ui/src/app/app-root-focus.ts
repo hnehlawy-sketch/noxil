@@ -1,5 +1,5 @@
 import { buildControlUiFocusPath, type ControlUiFocusTarget } from "@noxil/session-url-contract";
-import type { RouteLocation, RouteNotFound } from "@noxil/uirouter";
+import type { RouteLocation, RouteNotFound } from "@openclaw/uirouter";
 import { formatUiError } from "../lib/format-error.ts";
 import type { ChatRouteData } from "../pages/chat/route-loader.ts";
 import type { ApplicationContext } from "./context.ts";

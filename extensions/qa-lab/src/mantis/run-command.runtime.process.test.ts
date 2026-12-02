@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { hasNodeErrorCode } from "@noxil/fs-safe/path";
+import { hasNodeErrorCode } from "@openclaw/fs-safe/path";
 import { useAutoCleanupTempDirTracker } from "noxil/plugin-sdk/test-env";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { removeMantisWorktree } from "./run-cleanup.runtime.js";

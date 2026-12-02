@@ -1,4 +1,4 @@
-import { createRouter, type RouteLocation } from "@noxil/uirouter";
+import { createRouter, type RouteLocation } from "@openclaw/uirouter";
 import { describe, expect, it, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { AgentsListResult } from "../../api/types.ts";

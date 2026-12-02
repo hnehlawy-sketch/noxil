@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { constants, type BigIntStats, type Stats } from "node:fs";
 import fs, { type FileHandle } from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity } from "@noxil/fs-safe/advanced";
+import { sameFileIdentity } from "@openclaw/fs-safe/advanced";
 import type { HeaderData } from "tar/raw";
 import { ignoreMissingPath } from "./errno.js";
 import { assertExpectedContent, type SqliteFileContent } from "./sqlite-snapshot-file.js";

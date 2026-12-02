@@ -93,7 +93,7 @@ its descendants before they consume depth or entry budgets. Workshop inventories
 use it to exclude hidden metadata and dependency trees.
 Exceeding either throws `DirectoryWalkLimitError` (`ERR_DIRECTORY_WALK_LIMIT`), never a truncated result.
 This strict inventory is distinct from the best-effort `walkDirectory` in
-`@noxil/fs-safe/walk`, which can return partial results and stop at a requested
+`@openclaw/fs-safe/walk`, which can return partial results and stop at a requested
 depth. The strict API detects nonempty directories beyond its depth budget instead
 of treating them as a complete inventory.
 These inventories do not authorize later reads or writes against concurrent path

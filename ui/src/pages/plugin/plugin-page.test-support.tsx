@@ -1,4 +1,4 @@
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { createSignal } from "solid-js";
 import type { GatewayBrowserClient, GatewayHelloOk } from "../../api/gateway.ts";
 import { createShellConfigFixture } from "../../app/app-host.test-support.ts";

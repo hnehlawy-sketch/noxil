@@ -4,7 +4,7 @@ import {
   readFileHandleBounded,
   sameFileIdentity,
   type ExactFileIdentity,
-} from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import type { NoxilConfig } from "../config/config.js";
 import { resolveStateDir } from "../config/paths.js";

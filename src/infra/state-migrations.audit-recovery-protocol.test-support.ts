@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { root } from "@noxil/fs-safe/root";
+import { root } from "@openclaw/fs-safe/root";
 import { closeNoxilStateDatabaseAsync } from "../state/noxil-state-db.js";
 import {
   readLegacyAuditSourceSnapshot,

@@ -5,7 +5,7 @@ import {
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
 import { normalizeUniqueTrimmedStringList } from "@noxil/normalization-core/string-normalization";
 import { buildControlUiFocusPath } from "@noxil/session-url-contract";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import {
   CONTROL_UI_BOOTSTRAP_PROFILE_FRAGMENT_PARAM,
   CONTROL_UI_OWNER_BOOTSTRAP_PROFILE_HINT,

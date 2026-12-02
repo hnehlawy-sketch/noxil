@@ -1,4 +1,4 @@
-import { definePage, type PageDefinition } from "@noxil/uirouter";
+import { definePage, type PageDefinition } from "@openclaw/uirouter";
 import type { Component } from "solid-js";
 import { routePageSpec, type RouteId } from "./app-route-paths.ts";
 

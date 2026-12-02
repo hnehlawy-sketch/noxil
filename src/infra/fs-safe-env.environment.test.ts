@@ -22,7 +22,7 @@ it("retires derived native modes after the first SHARE_ENV worker", () => {
                           'FS_SAFE_PYTHON_MODE', 'NOXIL_FS_SAFE_PYTHON_MODE']) delete process.env[key];
         process.env.FS_SAFE_PYTHON_MODE = 'off';
         normalizeFsSafeNativeEnv();
-        const { getFsSafeNativeConfig } = await import('@noxil/fs-safe/config');
+        const { getFsSafeNativeConfig } = await import('@openclaw/fs-safe/config');
         assert.equal(getFsSafeNativeConfig().mode, 'off');
         const retained = process.env;
         await once(new Worker('', { eval: true, env: SHARE_ENV }), 'exit');

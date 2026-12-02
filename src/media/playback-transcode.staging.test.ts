@@ -1,8 +1,8 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
 import fs, { type FileHandle } from "node:fs/promises";
-import type { Root } from "@noxil/fs-safe";
-import type { TempWorkspace, TempWorkspaceOptions } from "@noxil/fs-safe/temp";
-import { __setFsSafeTestHooksForTest } from "@noxil/fs-safe/test-hooks";
+import type { Root } from "@openclaw/fs-safe";
+import type { TempWorkspace, TempWorkspaceOptions } from "@openclaw/fs-safe/temp";
+import { __setFsSafeTestHooksForTest } from "@openclaw/fs-safe/test-hooks";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   observePlaybackSourceOpen,
@@ -23,8 +23,8 @@ vi.mock("../infra/fs-safe.js", async (importOriginal) => {
   };
 });
 
-vi.mock("@noxil/fs-safe/temp", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/temp")>();
+vi.mock("@openclaw/fs-safe/temp", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/temp")>();
   return {
     ...actual,
     withTempWorkspace: <T>(
@@ -55,7 +55,7 @@ vi.mock("./media-probe.js", async (importOriginal) => ({
 const fixture = usePlaybackFixture("noxil-playback-staging-", [
   "./ffmpeg-exec.js",
   "./media-probe.js",
-  "@noxil/fs-safe/temp",
+  "@openclaw/fs-safe/temp",
   "../infra/fs-safe.js",
 ]);
 const { resolveTranscode, resolveMetadata } = fixture;

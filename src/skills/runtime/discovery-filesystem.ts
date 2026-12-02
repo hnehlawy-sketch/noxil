@@ -1,5 +1,5 @@
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import type { resolveSandboxFsPathWithMounts } from "../../agents/sandbox/fs-paths.js";
 import type { SandboxMountPlanInput } from "../../agents/sandbox/mount-plan.prepare.js";
 import type { SandboxStateOwnerPath } from "../../agents/sandbox/state-owner-path.js";

@@ -2,8 +2,8 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { assertNoSymlinkParentsSync } from "@noxil/fs-safe/advanced";
-import * as replaceFile from "@noxil/fs-safe/atomic";
+import { assertNoSymlinkParentsSync } from "@openclaw/fs-safe/advanced";
+import * as replaceFile from "@openclaw/fs-safe/atomic";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { z } from "zod";
 import { classifyDoctorMigrationBackupPath } from "../commands/doctor-migration-backup-names.js";

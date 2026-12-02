@@ -1347,7 +1347,7 @@ If recovery still refuses, automatic update and managed-service handoff reports
 retain its reason code and diagnostic message in the failed phase.
 
 On FreeBSD, `repair` and `retire` read process identity through the recorded
-installation's own `@noxil/proc-safe` dependency and its FreeBSD platform
+installation's own `@openclaw/proc-safe` dependency and its FreeBSD platform
 addon: the live package, or the copy the operation retains beside it during
 publication. Helpers written by older
 updaters cannot repair or retire on FreeBSD; `status` still reports the

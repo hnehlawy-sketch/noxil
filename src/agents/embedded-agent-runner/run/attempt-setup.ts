@@ -1,6 +1,6 @@
 import path from "node:path";
 import { resolveCompactionThreshold } from "@noxil/ai/internal/shared";
-import { isPathRelativeEscape } from "@noxil/fs-safe/path";
+import { isPathRelativeEscape } from "@openclaw/fs-safe/path";
 import { MAX_IMAGE_BYTES } from "@noxil/media-core/constants";
 import { getRuntimeConfigSnapshot } from "../../../config/config.js";
 import type { ModelCompatConfig } from "../../../config/zod-schema.model-compat.js";

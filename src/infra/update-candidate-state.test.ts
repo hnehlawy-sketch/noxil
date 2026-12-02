@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isPathInside } from "@noxil/fs-safe/path";
+import { isPathInside } from "@openclaw/fs-safe/path";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import { runCommandBuffered } from "../process/exec.js";

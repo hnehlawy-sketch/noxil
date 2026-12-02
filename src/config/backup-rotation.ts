@@ -2,8 +2,8 @@
 import { randomUUID } from "node:crypto";
 import type fs from "node:fs";
 import path from "node:path";
-import { tempFile } from "@noxil/fs-safe/advanced";
-import { replaceFileAtomicSync, type ReplaceFileAtomicSyncOptions } from "@noxil/fs-safe/atomic";
+import { tempFile } from "@openclaw/fs-safe/advanced";
+import { replaceFileAtomicSync, type ReplaceFileAtomicSyncOptions } from "@openclaw/fs-safe/atomic";
 import { isRootFileMissingFailure, openRootFileSync } from "../infra/boundary-file-read.js";
 import { ConfigMutationConflictError } from "./mutation-conflict.js";
 import { createConfigWriteAuthorityGuard } from "./write-authority.js";

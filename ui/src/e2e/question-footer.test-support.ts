@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import type { Question, QuestionRecord, QuestionResolveResult } from "@noxil/gateway-protocol";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";

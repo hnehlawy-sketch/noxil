@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { isInboundPathAllowed } from "@noxil/media-core/inbound-path-policy";
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
 import { sliceUtf16Safe } from "@noxil/normalization-core/utf16-slice";

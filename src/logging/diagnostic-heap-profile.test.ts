@@ -199,10 +199,10 @@ describe("diagnostic heap profile owner", () => {
         "@scope/pkg",
       ],
       ["/fixture/node_modules/outer/node_modules/inner/lib/private.js", "inner"],
-      ["/node_modules/@noxil/fs-safe/write.js", "@noxil/fs-safe", "runPinnedWriteNative"],
-      ["/node_modules/@noxil/fs-safe/write.js", "@noxil/fs-safe", "NativeStagedFile.write"],
-      ["/node_modules/@noxil/fs-safe/write.js", "@noxil/fs-safe", "#prepare"],
-      ["/node_modules/@noxil/fs-safe/write.js", "@noxil/fs-safe"],
+      ["/node_modules/@openclaw/fs-safe/write.js", "@openclaw/fs-safe", "runPinnedWriteNative"],
+      ["/node_modules/@openclaw/fs-safe/write.js", "@openclaw/fs-safe", "NativeStagedFile.write"],
+      ["/node_modules/@openclaw/fs-safe/write.js", "@openclaw/fs-safe", "#prepare"],
+      ["/node_modules/@openclaw/fs-safe/write.js", "@openclaw/fs-safe"],
     ];
     const locations: [Partial<ReturnType<typeof frame>>, string][] = [
       [{ scriptId: "0", url: "", lineNumber: -1 }, "[native]"],

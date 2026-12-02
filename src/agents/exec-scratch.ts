@@ -1,6 +1,6 @@
 import path from "node:path";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { root as openRoot } from "@noxil/fs-safe/root";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { root as openRoot } from "@openclaw/fs-safe/root";
 import { hasErrnoCode } from "../infra/errno.js";
 import { resolvePreferredNoxilTmpDir } from "../infra/tmp-noxil-dir.js";
 

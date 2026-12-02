@@ -1,6 +1,6 @@
 import { lstat } from "node:fs/promises";
 import { join } from "node:path";
-import { tempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace } from "@openclaw/fs-safe/temp";
 import { describe, expect, it, vi } from "vitest";
 import type { installPluginFromNoxHub } from "../plugins/noxhub.js";
 import {
@@ -11,8 +11,8 @@ import {
 import { preflightTemplatePackage } from "./packages.js";
 import { emptyPluginCapabilityEvidence } from "./packages.test-support.js";
 
-vi.mock("@noxil/fs-safe/temp", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/temp")>();
+vi.mock("@openclaw/fs-safe/temp", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/temp")>();
   return { ...actual, tempWorkspace: vi.fn(actual.tempWorkspace) };
 });
 
@@ -133,7 +133,7 @@ describe("preflightTemplatePackage isolated plugin inspection", () => {
     let cleanupFailureInjected = false;
     vi.mocked(tempWorkspace).mockImplementationOnce(async (options) => {
       const actual =
-        await vi.importActual<typeof import("@noxil/fs-safe/temp")>("@noxil/fs-safe/temp");
+        await vi.importActual<typeof import("@openclaw/fs-safe/temp")>("@openclaw/fs-safe/temp");
       const workspace = await actual.tempWorkspace(options);
       const cleanup = workspace.cleanup.bind(workspace);
       workspace.cleanup = async () => {

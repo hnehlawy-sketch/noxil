@@ -6,7 +6,7 @@ import type {
   ProxylineBypassPolicy,
   ProxylineHandle,
   ProxylineUndiciOptions,
-} from "@noxil/proxyline";
+} from "@openclaw/proxyline";
 import type { ProxyConfig } from "../../../config/zod-schema.proxy.js";
 import { logInfo, logWarn } from "../../../logger.js";
 import { applyProcessEnvKeys } from "../../process-env.js";

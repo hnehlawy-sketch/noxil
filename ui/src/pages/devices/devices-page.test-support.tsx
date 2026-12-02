@@ -1,5 +1,5 @@
 import { expectDefined } from "@noxil/normalization-core";
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

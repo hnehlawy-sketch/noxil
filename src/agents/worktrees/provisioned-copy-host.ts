@@ -1,4 +1,4 @@
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import {
   prepareSessionSourceEffect,
   type SessionSourceAssertion,

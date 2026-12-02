@@ -1,9 +1,9 @@
 // Exposes boundary path resolution helpers with fs-safe defaults.
 import path from "node:path";
-import { resolvePathViaExistingAncestorSync as resolvePathViaExistingAncestorSyncRaw } from "@noxil/fs-safe/advanced";
-import { safeRealpathSync } from "@noxil/fs-safe/path";
+import { resolvePathViaExistingAncestorSync as resolvePathViaExistingAncestorSyncRaw } from "@openclaw/fs-safe/advanced";
+import { safeRealpathSync } from "@openclaw/fs-safe/path";
 import { runInDetachedAsyncContext } from "../shared/detached-async-context.js";
-export { safeRealpathSync } from "@noxil/fs-safe/path";
+export { safeRealpathSync } from "@openclaw/fs-safe/path";
 
 // Bun follow-up: Remove this stable frame after fs-safe drops its N-API realpath
 // workaround for oven-sh/bun#42374. Its process-lived callback must not retain
@@ -19,4 +19,4 @@ export function resolveRealpathOrAbsolute(value: string): string {
 
 // Boundary path resolution keeps alias expansion and realpath checks in one
 // shared contract before file IO happens.
-export { resolveRootPath, resolveRootPathSync } from "@noxil/fs-safe/advanced";
+export { resolveRootPath, resolveRootPathSync } from "@openclaw/fs-safe/advanced";

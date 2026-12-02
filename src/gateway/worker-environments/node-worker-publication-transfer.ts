@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@noxil/fs-safe/temp";
+import { withTempWorkspace } from "@openclaw/fs-safe/temp";
 import { resolvePreferredNoxilTmpDir } from "../../infra/tmp-noxil-dir.js";
 import { NODE_WORKSPACE_EMPTY_MANIFEST_REF } from "../../worker/node-workspace-transfer-protocol.js";
 import { readGitHubRepositoryPublicationMetadata } from "../github-repository-publication-snapshot.js";

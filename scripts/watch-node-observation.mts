@@ -1,6 +1,6 @@
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import type { Root } from "@noxil/fs-safe/root";
-import { watch, type WatchSubscription } from "@noxil/fs-safe/watch";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import type { Root } from "@openclaw/fs-safe/root";
+import { watch, type WatchSubscription } from "@openclaw/fs-safe/watch";
 import {
   resolveFsObservationMode,
   resolveFsObservationIntervalMs,

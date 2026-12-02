@@ -1,9 +1,9 @@
-import { writeTextAtomic as writeFsSafeTextAtomic } from "@noxil/fs-safe/atomic";
+import { writeTextAtomic as writeFsSafeTextAtomic } from "@openclaw/fs-safe/atomic";
 import {
   tryReadJsonSync,
   writeJson as writeFsSafeJson,
   writeJsonSync as writeFsSafeJsonSync,
-} from "@noxil/fs-safe/json";
+} from "@openclaw/fs-safe/json";
 import { asNullableRecord } from "@noxil/normalization-core/record-coerce";
 
 export {
@@ -16,7 +16,7 @@ export {
   tryReadJson,
   tryReadJson as readJsonFile, // Sanctioned domain alias.
   tryReadJsonSync,
-} from "@noxil/fs-safe/json";
+} from "@openclaw/fs-safe/json";
 
 export const writeJson: typeof writeFsSafeJson = async (filePath, value, options) =>
   writeFsSafeJson(filePath, value, {
@@ -32,7 +32,7 @@ export const writeJsonSync: typeof writeFsSafeJsonSync = (filePath, value, optio
     allowDrvfsRenameRecovery: options?.allowDrvfsRenameRecovery ?? true,
   });
 
-export { createAsyncLock } from "@noxil/fs-safe/advanced";
+export { createAsyncLock } from "@openclaw/fs-safe/advanced";
 
 export function tryReadJsonObjectSync(filePath: string): Record<string, unknown> | null {
   return asNullableRecord(tryReadJsonSync(filePath));

@@ -1,4 +1,4 @@
-import { syncDirectorySync } from "@noxil/fs-safe/durability";
+import { syncDirectorySync } from "@openclaw/fs-safe/durability";
 
 /** Keep SQLite publication fences synchronous. Windows may lack directory
  * flushing, but fs-safe still verifies the directory and propagates real I/O errors. */

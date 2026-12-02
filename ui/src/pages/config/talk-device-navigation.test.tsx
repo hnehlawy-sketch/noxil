@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { expect, it, vi } from "vitest";
 import type { SolidRouteProps } from "../../app-route-types.tsx";
 import type { ApplicationContext } from "../../app/context.ts";

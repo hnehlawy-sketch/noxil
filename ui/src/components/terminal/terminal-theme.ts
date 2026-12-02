@@ -1,7 +1,7 @@
 import type {
   CreateGhosttyTerminalOptions,
   TerminalDefaultColors,
-} from "@noxil/libterminal/browser";
+} from "@openclaw/libterminal/browser";
 import { resolveThemeColor } from "../../lib/theme-color.ts";
 
 // ANSI palettes tuned per mode: colors that read on the near-black surface sit

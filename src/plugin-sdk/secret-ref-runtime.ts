@@ -3,8 +3,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { createSecretFileAtomic } from "@noxil/fs-safe/secret";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { createSecretFileAtomic } from "@openclaw/fs-safe/secret";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
 import type { NoxilConfig } from "../config/types.noxil.js";

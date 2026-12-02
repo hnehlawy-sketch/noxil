@@ -48,14 +48,14 @@ describe("selected plugin package composition", () => {
           packageJson: {
             name: "@noxil/qa-lab",
             version: "2026.10.6",
-            dependencies: { "@noxil/crabline": "0.1.31" },
-            bundledDependencies: ["@noxil/crabline"],
+            dependencies: { "@openclaw/crabline": "0.1.31" },
+            bundledDependencies: ["@openclaw/crabline"],
           },
         },
       ],
     );
     expect(result.bundleDependencies).toEqual([
-      "@noxil/crabline",
+      "@openclaw/crabline",
       "@shinyoshiaki/binary-data",
       "chrome-devtools-mcp",
     ]);
@@ -63,7 +63,7 @@ describe("selected plugin package composition", () => {
       "chrome-devtools-mcp": "1.12.0",
       "@shinyoshiaki/binary-data": "0.6.1",
       werift: "0.25.0",
-      "@noxil/crabline": "0.1.31",
+      "@openclaw/crabline": "0.1.31",
     });
   });
 });

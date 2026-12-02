@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setTimeout } from "node:timers/promises";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import { afterEach, assert, beforeEach, describe, expect, it, vi } from "vitest";
 import { requirePinnedBun } from "../../../scripts/lib/pinned-bun.mjs";
 import {
@@ -79,7 +79,7 @@ it.skipIf(process.platform === "win32")(
         `
     import fs from "node:fs/promises";
     import path from "node:path";
-    import { configureFsSafeNative } from "@noxil/fs-safe/config";
+    import { configureFsSafeNative } from "@openclaw/fs-safe/config";
     const { cloneRefsTreeInWorker } = await import(${JSON.stringify(modules.copy)});
     const { runWithWorkerStartObserver } = await import(${JSON.stringify(modules.diagnostics)});
     const { drainGlobalSingletonLifecycleState } = await import(${JSON.stringify(modules.lifecycle)});

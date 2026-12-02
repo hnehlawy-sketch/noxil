@@ -47,7 +47,7 @@ import { NodeWorkerTurnStore } from "./node-worker-turn-store.js";
 import { NodeWorkerWorkspaceRuntime } from "./node-worker-workspace.js";
 
 const tempDirs = useStateDatabaseTempDirs();
-const fileLockModule = createRequire(import.meta.url).resolve("@noxil/fs-safe/file-lock");
+const fileLockModule = createRequire(import.meta.url).resolve("@openclaw/fs-safe/file-lock");
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -1,4 +1,4 @@
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { flush } from "solid-js";
 import { onTestFinished, vi } from "vitest";
 import { registerListener } from "../../../../src/shared/listeners.ts";

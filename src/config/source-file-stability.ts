@@ -1,4 +1,4 @@
-import type { Root } from "@noxil/fs-safe/root";
+import type { Root } from "@openclaw/fs-safe/root";
 import { toErrorObject } from "@noxil/normalization-core/error-coercion";
 import { readObservationSnapshot } from "../infra/fs-observation-snapshot.js";
 import { createDeferredCore, type Deferred } from "../shared/deferred.js";

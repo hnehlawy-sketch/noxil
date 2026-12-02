@@ -14,7 +14,7 @@ const dirs = useAutoCleanupTempDirTracker(afterEach);
 it.each(["live", "dead", "self", "legacy self", "other thread"])(
   "diagnoses or reclaims a %s handoff lock",
   async (holder) => {
-    const { root } = await import("@noxil/fs-safe/root");
+    const { root } = await import("@openclaw/fs-safe/root");
     const directory = fs.realpathSync(dirs.make("handoff-lock-diagnostic-"));
     const target = path.join(directory, "managed-update-handoffs.sqlite");
     const lockPath = `${target}.lock`;
@@ -136,7 +136,7 @@ it.for([
         expire: transition === "expired budget",
         loader: import.meta.resolve("tsx/esm/api"),
         tsconfig: path.resolve("tsconfig.json"),
-        rootModule: import.meta.resolve("@noxil/fs-safe/root"),
+        rootModule: import.meta.resolve("@openclaw/fs-safe/root"),
         lockModule: pathToFileURL(path.resolve("src/infra/file-lock-sync.ts")).href,
       },
     });

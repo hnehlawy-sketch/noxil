@@ -1,4 +1,4 @@
-import { createAsyncLock } from "@noxil/fs-safe/advanced";
+import { createAsyncLock } from "@openclaw/fs-safe/advanced";
 import {
   createSqliteLifecycleAggregateError,
   throwSqliteLifecycleErrors,

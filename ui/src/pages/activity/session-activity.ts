@@ -1,5 +1,5 @@
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { sessionActivityTimestamp } from "../../../../src/shared/session-activity-timestamp.js";
 import type {
   AgentIdentityResult,

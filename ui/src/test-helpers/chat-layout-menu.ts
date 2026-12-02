@@ -1,4 +1,4 @@
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import type { JSHandle, Locator, Page } from "playwright";
 import { waitForLayoutSettled } from "../pages/chat/chat-layout.browser.test-support.ts";
 import { observeChatLayoutMenu } from "./chat-layout-menu-diagnostics.ts";

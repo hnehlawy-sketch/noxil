@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { startNoxilCrablineAdapter } from "@noxil/crabline";
+import { startNoxilCrablineAdapter } from "@openclaw/crabline";
 import { createWhatsAppQaAuthState } from "@noxil/whatsapp/api.js";
 import { WhatsAppConfigSchema } from "@noxil/whatsapp/config-api.js";
 import { withTempDir } from "noxil/plugin-sdk/test-env";
@@ -11,8 +11,8 @@ import { createQaCrablineTransportAdapter } from "./crabline-transport.js";
 import { createSelection, withTransport } from "./crabline-transport.test-support.js";
 import { readQaScenarioExecutionConfig } from "./scenario-catalog.js";
 
-vi.mock("@noxil/crabline", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/crabline")>();
+vi.mock("@openclaw/crabline", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/crabline")>();
   return { ...actual, startNoxilCrablineAdapter: vi.fn(actual.startNoxilCrablineAdapter) };
 });
 vi.mock("@noxil/whatsapp/api.js", async (importOriginal) => {

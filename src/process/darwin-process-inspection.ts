@@ -1,11 +1,11 @@
 import { constants } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
-import { readProcessIdentity } from "@noxil/proc-safe/identity";
+import { readProcessIdentity } from "@openclaw/proc-safe/identity";
 import {
   listProcesses,
   readProcessCommand,
   type ProcessSnapshot,
-} from "@noxil/proc-safe/inspect";
+} from "@openclaw/proc-safe/inspect";
 
 export type DarwinProcess = {
   pid: number;

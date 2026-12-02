@@ -20,7 +20,7 @@ describe.skipIf(skipBrokerTests)("spawn broker startup failure", () => {
       wrapper,
       `import { registerHooks } from "node:module";
        registerHooks({ resolve(specifier, context, nextResolve) {
-         if (specifier === "@noxil/fs-safe/advanced" && context.parentURL?.includes("/process/spawn-broker/")) {
+         if (specifier === "@openclaw/fs-safe/advanced" && context.parentURL?.includes("/process/spawn-broker/")) {
            throw new Error("fixture file reader is unavailable");
          }
          return nextResolve(specifier, context);

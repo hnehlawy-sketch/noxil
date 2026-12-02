@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { tempWorkspace, type TempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace, type TempWorkspace } from "@openclaw/fs-safe/temp";
 import { redactSensitiveUrlLikeString } from "@noxil/net-policy/redact-sensitive-url";
 import { sha256Hex } from "@noxil/normalization-core/node-crypto";
 import { sliceUtf16Safe, truncateUtf16Safe } from "@noxil/normalization-core/utf16-slice";

@@ -2,14 +2,14 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { applyCliProfileEnv, parseCliProfileArgs } from "../cli/profile.js";
 import { resolveExecutablePath } from "../infra/executable-path.js";
 import { installDesktopTerminalPath, installGatewayTerminalCli } from "./terminal-cli.js";
 
-vi.mock("@noxil/fs-safe/atomic", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/atomic")>();
+vi.mock("@openclaw/fs-safe/atomic", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/atomic")>();
   return { ...actual, replaceFileAtomic: vi.fn(actual.replaceFileAtomic) };
 });
 
@@ -35,8 +35,8 @@ async function expectMissing(file: string) {
 
 async function interceptPublication(file: string, mutation: () => Promise<unknown>) {
   const { replaceFileAtomic: replace } = await vi.importActual<
-    typeof import("@noxil/fs-safe/atomic")
-  >("@noxil/fs-safe/atomic");
+    typeof import("@openclaw/fs-safe/atomic")
+  >("@openclaw/fs-safe/atomic");
   const mutate = vi.fn(mutation);
   vi.mocked(replaceFileAtomic).mockImplementation((options) =>
     replace({

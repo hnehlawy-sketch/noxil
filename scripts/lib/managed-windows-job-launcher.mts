@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { WindowsJob } from "@noxil/proc-safe/windows-job";
+import { WindowsJob } from "@openclaw/proc-safe/windows-job";
 import { isDirectRunUrl } from "./direct-run.mjs";
 import type { WindowsJobControlMessage, WindowsJobLaunch } from "./managed-windows-job.mts";
 

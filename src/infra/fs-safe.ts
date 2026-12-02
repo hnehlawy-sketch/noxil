@@ -5,41 +5,41 @@ import {
   ensureDirectoryWithinRoot,
   findExistingAncestor,
   readLocalFileFromRoots as readFsSafeLocalFileFromRoots,
-} from "@noxil/fs-safe/advanced";
-import "@noxil/fs-safe/errors";
-import { writeExternalFileWithinRoot as writeExternalFileWithinRootBase } from "@noxil/fs-safe/output";
-import { root as fsSafeRoot, type ReadResult, type RootDefaults } from "@noxil/fs-safe/root";
+} from "@openclaw/fs-safe/advanced";
+import "@openclaw/fs-safe/errors";
+import { writeExternalFileWithinRoot as writeExternalFileWithinRootBase } from "@openclaw/fs-safe/output";
+import { root as fsSafeRoot, type ReadResult, type RootDefaults } from "@openclaw/fs-safe/root";
 import type { CompatibleFsSafeRoot, LegacyNonBlockingReadOption } from "./fs-safe-compat.js";
 
-export { FsSafeError, type FsSafeErrorCode } from "@noxil/fs-safe/errors";
+export { FsSafeError, type FsSafeErrorCode } from "@openclaw/fs-safe/errors";
 export {
   canonicalPathFromExistingAncestor,
   findExistingAncestor,
   resolveAbsolutePathForRead,
   resolveAbsolutePathForWrite,
-} from "@noxil/fs-safe/advanced";
-export { isPathInside } from "@noxil/fs-safe/path";
-export { pathExistsSync } from "@noxil/fs-safe/advanced";
-export { movePathToTrash } from "@noxil/fs-safe/advanced";
-export { resolveLocalPathFromRootsSync } from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
+export { isPathInside } from "@openclaw/fs-safe/path";
+export { pathExistsSync } from "@openclaw/fs-safe/advanced";
+export { movePathToTrash } from "@openclaw/fs-safe/advanced";
+export { resolveLocalPathFromRootsSync } from "@openclaw/fs-safe/advanced";
 export {
   appendRegularFile,
   readRegularFile,
   readRegularFileSync,
   statRegularFile,
   statRegularFileSync,
-} from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
 export {
   openLocalFileSafely,
   readLocalFileSafely,
   resolveOpenedFileRealPathForHandle,
   type OpenResult,
   type ReadResult,
-} from "@noxil/fs-safe/root";
-export { sanitizeUntrustedFileName } from "@noxil/fs-safe/advanced";
-export { readSecureFile } from "@noxil/fs-safe/secure-file";
-export { walkDirectory, walkDirectorySync } from "@noxil/fs-safe/walk";
-export { withTimeout } from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/root";
+export { sanitizeUntrustedFileName } from "@openclaw/fs-safe/advanced";
+export { readSecureFile } from "@openclaw/fs-safe/secure-file";
+export { walkDirectory, walkDirectorySync } from "@openclaw/fs-safe/walk";
+export { withTimeout } from "@openclaw/fs-safe/advanced";
 
 /** Follow links; all filesystem failures mean the optional path is unavailable. */
 export async function pathExists(filePath: string): Promise<boolean> {

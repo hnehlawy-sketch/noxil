@@ -736,7 +736,7 @@ it.each<[string, string[], number | undefined, unknown]>([
   if (mode !== undefined) {
     await setNoxHubArchiveEntryMode(archive.archivePath, "extra.txt", mode);
   }
-  const { configureFsSafeNative, getFsSafeNativeConfig } = await import("@noxil/fs-safe/config");
+  const { configureFsSafeNative, getFsSafeNativeConfig } = await import("@openclaw/fs-safe/config");
   const previous = getFsSafeNativeConfig();
   configureFsSafeNative({ mode: "off" });
   onTestFinished(() => configureFsSafeNative(previous));

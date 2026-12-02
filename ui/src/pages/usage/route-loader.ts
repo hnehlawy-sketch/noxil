@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@noxil/uirouter";
+import type { RouteLoaderOptions } from "@openclaw/uirouter";
 import type { ApplicationContext } from "../../app/context.ts";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";
 import { formatUiError } from "../../lib/format-error.ts";

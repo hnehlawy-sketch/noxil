@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
 import { expectDefined } from "@noxil/normalization-core";
 import { normalizeLowercaseStringOrEmpty } from "@noxil/normalization-core/string-coerce";
 import { fnv1aUtf16 } from "../shared/fnv1a.js";

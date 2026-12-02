@@ -15,7 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { text as readBody } from "node:stream/consumers";
 import { setTimeout as sleep } from "node:timers/promises";
-import { startNoxilCrablineAdapter } from "@noxil/crabline";
+import { startNoxilCrablineAdapter } from "@openclaw/crabline";
 import { asRecord } from "@noxil/normalization-core/record-coerce";
 import { readStringValue } from "@noxil/normalization-core/string-coerce";
 import type { NoxilConfig } from "noxil/plugin-sdk/config-contracts";

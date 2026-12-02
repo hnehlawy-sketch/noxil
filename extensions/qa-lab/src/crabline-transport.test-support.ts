@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { NoxilCrablineChannelDriverSelection } from "@noxil/crabline";
+import type { NoxilCrablineChannelDriverSelection } from "@openclaw/crabline";
 import { fetchWithSsrFGuard } from "noxil/plugin-sdk/ssrf-runtime";
 import { isRecord } from "noxil/plugin-sdk/string-coerce-runtime";
 import { withTempDir } from "noxil/plugin-sdk/test-env";

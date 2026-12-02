@@ -6,7 +6,7 @@ import {
   startFeishuServer,
   type ServerRequestEvent,
   type StartedFeishuServer,
-} from "@noxil/crabline";
+} from "@openclaw/crabline";
 import { expect, it } from "vitest";
 import {
   createQaGatewayChild,

@@ -57,7 +57,7 @@ import { setTimeout } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { getHeapStatistics } from "node:v8";
-import type { readCloneFileMetadata } from "@noxil/fs-safe/copy";
+import type { readCloneFileMetadata } from "@openclaw/fs-safe/copy";
 import type { withWorkspaceHashMemo } from "../../src/gateway/worker-environments/workspace-hash-memo.js";
 import type { WorkerWorkspaceManifestEntry } from "../../src/gateway/worker-environments/workspace-manifest.js";
 import type { createWorkspacePatch } from "../../src/gateway/worker-environments/workspace-reconcile-recovery.js";
@@ -133,8 +133,8 @@ if (values.prepare) {
   // The production temp-root resolver loads this supported export dynamically.
   // Preserve the pinned package instead of replacing the resolver in the owner.
   fs.cpSync(
-    fs.realpathSync(path.join(sourceRoot, "node_modules/@noxil/fs-safe")),
-    path.join(directory, "node_modules/@noxil/fs-safe"),
+    fs.realpathSync(path.join(sourceRoot, "node_modules/@openclaw/fs-safe")),
+    path.join(directory, "node_modules/@openclaw/fs-safe"),
     { recursive: true },
   );
   assert(values["native-package"], "Supply the target's pinned fs-safe optional package");
@@ -143,10 +143,10 @@ if (values.prepare) {
     fs.readFileSync(path.join(nativeDirectory, "package.json"), "utf8"),
   );
   const fsSafe = JSON.parse(
-    fs.readFileSync(path.join(sourceRoot, "node_modules/@noxil/fs-safe/package.json"), "utf8"),
+    fs.readFileSync(path.join(sourceRoot, "node_modules/@openclaw/fs-safe/package.json"), "utf8"),
   );
   assert.equal(fsSafe.optionalDependencies[nativePackage.name], nativePackage.version);
-  assert(nativePackage.name.startsWith("@noxil/fs-safe-"));
+  assert(nativePackage.name.startsWith("@openclaw/fs-safe-"));
   fs.cpSync(nativeDirectory, path.join(directory, "node_modules", nativePackage.name), {
     recursive: true,
   });
@@ -240,7 +240,7 @@ if (values.prepare) {
           'export {runWithSpawnBroker} from "./src/process/spawn-broker/context.ts";',
           'export {createSpawnBrokerHost} from "./src/process/spawn-broker/host.ts";',
           'export {drainGlobalSingletonLifecycleState} from "./src/shared/global-singleton.ts";',
-          'export {readCloneFileMetadata} from "@noxil/fs-safe/copy";',
+          'export {readCloneFileMetadata} from "@openclaw/fs-safe/copy";',
         ].join("\n"),
         resolveDir: sourceRoot,
         loader: "ts",

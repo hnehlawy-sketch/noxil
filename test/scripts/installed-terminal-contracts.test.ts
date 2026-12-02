@@ -126,7 +126,7 @@ it("binds the fixed historical allowed closure independently of diagnostic overr
   const encoded = stableStringify(report.reference);
   const reference = readInstalledTerminalReference("historical", encoded);
   expect(Object.keys(reference.packages)).toHaveLength(47);
-  expect(reference.requiredPackages).toEqual({ "@noxil/fs-safe-linux-x64-gnu": "0.26.0" });
+  expect(reference.requiredPackages).toEqual({ "@openclaw/fs-safe-linux-x64-gnu": "0.26.0" });
   report.provenance = { overrides: { unrelated: "changed" } };
   expect(readInstalledTerminalReference("historical", stableStringify(report.reference))).toEqual(
     reference,

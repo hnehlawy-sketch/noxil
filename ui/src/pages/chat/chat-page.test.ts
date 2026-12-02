@@ -3,7 +3,7 @@
 
 import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@noxil/gateway-client/browser";
 import { expectDefined } from "@noxil/normalization-core";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 // mock-isolation: Observe page bindings without registering the real pane tag and starting its domain owners.

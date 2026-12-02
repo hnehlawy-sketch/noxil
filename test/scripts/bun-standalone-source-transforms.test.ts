@@ -254,13 +254,13 @@ export default defineBundledChannelSetupEntry({ plugin: { specifier: "./runtime.
 
   it("stages the canonical startup helper asset once for each owning config", async () => {
     const { sourceRoot, runtimeRoot, write } = fixture();
-    write("node_modules/@noxil/fs-safe/package.json", '{"optionalDependencies":{}}');
+    write("node_modules/@openclaw/fs-safe/package.json", '{"optionalDependencies":{}}');
     const filename = write(
-      "node_modules/@noxil/fs-safe/dist/native.js",
+      "node_modules/@openclaw/fs-safe/dist/native.js",
       'const manifest = require("../package.json");',
     );
     const executable = write(
-      "node_modules/@noxil/fs-safe/dist/windows-security-helper.exe",
+      "node_modules/@openclaw/fs-safe/dist/windows-security-helper.exe",
       "synthetic helper",
     );
     const inputs: string[] = [];

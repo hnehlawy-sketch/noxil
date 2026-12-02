@@ -1,5 +1,5 @@
-import type { RouteLocation } from "@noxil/uirouter";
-import { definePage } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
+import { definePage } from "@openclaw/uirouter";
 import { INTERNAL_SESSION_PATH_PARAM, pathForRoute, routePageSpec } from "../../app-route-paths.ts";
 import { sessionRefFromPath } from "../../app-session-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";

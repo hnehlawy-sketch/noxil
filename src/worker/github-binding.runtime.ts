@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { inspectPathPermissions } from "@noxil/fs-safe/permissions";
+import { inspectPathPermissions } from "@openclaw/fs-safe/permissions";
 import type { WorkerHeartbeatResult } from "../../packages/gateway-protocol/src/schema/worker-admission.js";
 import { CLEARED_GITHUB_CREDENTIALS } from "../agents/github-host-runtime.js";
 import { managedGitHubIdentityEnvironment } from "../agents/github-tool-identity-env.js";

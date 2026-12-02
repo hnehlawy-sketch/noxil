@@ -12,13 +12,13 @@ import type { UpdateRunRecord } from "./update-run-record.js";
 import { createUpdateRunRecordFixture } from "./update-run-record.test-support.js";
 
 const readProcessAncestry = vi.hoisted(() =>
-  vi.fn<typeof import("@noxil/proc-safe/identity").readProcessAncestry>(),
+  vi.fn<typeof import("@openclaw/proc-safe/identity").readProcessAncestry>(),
 );
 const readProcessIdentity = vi.hoisted(() =>
-  vi.fn<typeof import("@noxil/proc-safe/identity").readProcessIdentity>(),
+  vi.fn<typeof import("@openclaw/proc-safe/identity").readProcessIdentity>(),
 );
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/identity")>()),
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/identity")>()),
   readProcessAncestry,
   readProcessIdentity,
 }));

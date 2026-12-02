@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { replaceFileAtomic } from "@noxil/fs-safe/atomic";
+import { replaceFileAtomic } from "@openclaw/fs-safe/atomic";
 import { hasNonEmptyString, stableStringify } from "@noxil/normalization-core";
 import { normalizeOptionalString as normalizeOptionalStringValue } from "@noxil/normalization-core/string-coerce";
 import {

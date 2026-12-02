@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import { buildSkillSnapshot } from "../skills/loading/workspace-skill-prompt.js";
 import { closeSkillsWatchers } from "../skills/runtime/refresh.js";
 import { createCanonicalFixtureSkill } from "../skills/test-support/test-helpers.js";

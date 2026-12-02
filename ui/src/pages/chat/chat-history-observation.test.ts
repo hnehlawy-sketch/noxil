@@ -2,7 +2,7 @@
 
 import { expectDefined } from "@noxil/normalization-core";
 import { asOptionalRecord } from "@noxil/normalization-core/record-coerce";
-import { createRouter, definePage } from "@noxil/uirouter";
+import { createRouter, definePage } from "@openclaw/uirouter";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";

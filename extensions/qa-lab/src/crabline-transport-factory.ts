@@ -16,7 +16,7 @@ export function createQaCrablineTransportAdapterFactory(
       const [
         { resolveNoxilCrablineChannelDriverSelection },
         { createQaCrablineTransportDefinition },
-      ] = await Promise.all([import("@noxil/crabline"), import("./crabline-transport.js")]);
+      ] = await Promise.all([import("@openclaw/crabline"), import("./crabline-transport.js")]);
       const selection = resolveNoxilCrablineChannelDriverSelection({
         channel: context.channelId,
       });

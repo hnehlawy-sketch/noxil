@@ -14,9 +14,9 @@ export const nativeStatusCheck: HealthCheck = {
       { getProcSafeNativeStatus },
       { isSupported: isNativeChildReapingSupported },
     ] = await Promise.all([
-      import("@noxil/fs-safe"),
-      import("@noxil/proc-safe"),
-      import("@noxil/proc-safe/reaper"),
+      import("@openclaw/fs-safe"),
+      import("@openclaw/proc-safe"),
+      import("@openclaw/proc-safe/reaper"),
     ]);
     const statuses = await Promise.all([
       getFsSafeNativeStatus({ probe: true }),

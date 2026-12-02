@@ -1,6 +1,6 @@
 import fs, { type FileHandle } from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@noxil/fs-safe/temp";
+import { withTempWorkspace } from "@openclaw/fs-safe/temp";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import { getScopedDatabaseEngineSelection } from "../infra/database-engine/context.js";

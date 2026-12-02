@@ -6,7 +6,7 @@ import "node:worker_threads";
 
 const require = createRequire(import.meta.url);
 const [mode, directory, selectedModule, signal = "SIGTERM", observer = ""] = process.argv.slice(2);
-const crablineEntry = import.meta.resolve("@noxil/crabline");
+const crablineEntry = import.meta.resolve("@openclaw/crabline");
 const modulePath = selectedModule || createRequire(crablineEntry).resolve("proper-lockfile");
 const file = path.join(directory, "resource");
 fs.mkdirSync(directory, { recursive: true });

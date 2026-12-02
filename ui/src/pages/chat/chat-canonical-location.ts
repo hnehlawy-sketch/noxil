@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { sameRouteLocation } from "../../app-route-paths.ts";
 import { locationWithoutDraft } from "./route-draft.ts";
 

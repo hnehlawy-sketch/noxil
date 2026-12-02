@@ -1,5 +1,5 @@
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import type {
   WorkspaceFilesystemCommand,
   WorkspaceFilesystemReadCommand,

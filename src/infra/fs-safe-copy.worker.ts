@@ -5,16 +5,16 @@ import { text } from "node:stream/consumers";
 import { setImmediate } from "node:timers/promises";
 import { serialize } from "node:v8";
 import { parentPort } from "node:worker_threads";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import {
   copyTree,
   createCloneSource,
   probeTreeClone,
   readCloneFileMetadata,
-} from "@noxil/fs-safe/copy";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { inspectDarwinAcl } from "@noxil/fs-safe/permissions";
-import { fileStore } from "@noxil/fs-safe/store";
+} from "@openclaw/fs-safe/copy";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { inspectDarwinAcl } from "@openclaw/fs-safe/permissions";
+import { fileStore } from "@openclaw/fs-safe/store";
 import type {
   WorkspaceFilesystemCommand,
   WorkspaceFilesystemReadCommand,
@@ -36,7 +36,7 @@ async function cloneRefsDirectory(
   source: string,
   destination: string,
   options: { signal?: AbortSignal; assertCurrent: () => void },
-  openRoot: typeof import("@noxil/fs-safe/root").root,
+  openRoot: typeof import("@openclaw/fs-safe/root").root,
 ): Promise<void> {
   const stats = await fs.lstat(source);
   if (!stats.isDirectory()) {
@@ -241,7 +241,7 @@ if (parentPort) {
             };
             if (command.type === "refs-copy") {
               await withWorkerFsSafeNativeMode(command.nativeMode, async () => {
-                const { root } = await import("@noxil/fs-safe/root");
+                const { root } = await import("@openclaw/fs-safe/root");
                 await cloneRefsDirectory(
                   command.source,
                   command.destination,

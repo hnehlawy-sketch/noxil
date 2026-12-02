@@ -6,7 +6,7 @@ import { mkdir, readFile, readdir, symlink, writeFile } from "node:fs/promises";
 import { loadavg } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { chromium, firefox, webkit, type Browser, type Page } from "playwright";
 import { selectControlUiRoutePreloads } from "../src/gateway/control-ui-route-preloads.ts";

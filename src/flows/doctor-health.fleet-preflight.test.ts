@@ -4,7 +4,7 @@ import { once } from "node:events";
 import fs, { readFileSync as read } from "node:fs";
 import path from "node:path";
 import { expectDefined as required } from "@noxil/normalization-core";
-import * as processIdentity from "@noxil/proc-safe/identity";
+import * as processIdentity from "@openclaw/proc-safe/identity";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { migrationStepInput } from "../infra/state-migrations.step.test-support.js";
 const { mocks, createDoctorRuntime, stubDoctorEnv } =
@@ -48,8 +48,8 @@ const { resolveInitialDoctorHealthContributions } =
   await import("./doctor-health-contributions-initial.js");
 const { runDoctorHealthFlow } = await import("./doctor-health.js");
 
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/proc-safe/identity")>();
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/proc-safe/identity")>();
   return { ...actual, readProcessAncestry: vi.fn(actual.readProcessAncestry) };
 });
 
@@ -212,8 +212,8 @@ it("reuses the admitted original capture and refuses changed evidence before Doc
           originalRecoveryCapture: { runId: run.runId, installRoot, ref },
         });
       const { readProcessAncestry: readAncestry } = await vi.importActual<
-        typeof import("@noxil/proc-safe/identity")
-      >("@noxil/proc-safe/identity");
+        typeof import("@openclaw/proc-safe/identity")
+      >("@openclaw/proc-safe/identity");
       vi.mocked(processIdentity.readProcessAncestry).mockImplementation((pid, options) => {
         const observed = readAncestry(pid, { ...options, throughPid: process.pid });
         if (!observed || options?.throughPid === process.pid) {

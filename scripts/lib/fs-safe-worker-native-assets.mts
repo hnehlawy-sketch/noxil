@@ -24,7 +24,7 @@ async function resolveWorkerNativePins(rootDir: string, manifestPath: string) {
     packages: Record<string, { resolution: { integrity: string } }>;
   };
   return Object.entries(WORKER_BUNDLE_DARWIN_NATIVE_ARTIFACTS).map(([target, fileName]) => {
-    const name = `@noxil/fs-safe-${target}`;
+    const name = `@openclaw/fs-safe-${target}`;
     const version = manifest.optionalDependencies[name];
     const integrity = lock.packages[`${name}@${version}`]?.resolution.integrity;
     if (!/^\d+\.\d+\.\d+$/u.test(version ?? "") || !integrity) {

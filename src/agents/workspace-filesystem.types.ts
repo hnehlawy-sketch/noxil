@@ -1,5 +1,5 @@
-import type { FileIdentityStat } from "@noxil/fs-safe/advanced";
-import type { FsSafeNativeMode } from "@noxil/fs-safe/config";
+import type { FileIdentityStat } from "@openclaw/fs-safe/advanced";
+import type { FsSafeNativeMode } from "@openclaw/fs-safe/config";
 import type { FsSafeErrorCode } from "../infra/fs-safe.js";
 import type { NativeWorkerFailure } from "../infra/worker-native-error.js";
 import type { SandboxStateOwnerPath } from "./sandbox/state-owner-path.js";

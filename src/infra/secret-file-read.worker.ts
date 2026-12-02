@@ -1,10 +1,10 @@
-import type { FsSafeNativeMode } from "@noxil/fs-safe/config";
+import type { FsSafeNativeMode } from "@openclaw/fs-safe/config";
 import {
   FsSafeError,
   type FsSafeErrorCode,
   type FsSafeErrorDetails,
-} from "@noxil/fs-safe/errors";
-import { readSecretFileSync, type SecretFileReadOptions } from "@noxil/fs-safe/secret";
+} from "@openclaw/fs-safe/errors";
+import { readSecretFileSync, type SecretFileReadOptions } from "@openclaw/fs-safe/secret";
 import { withWorkerFsSafeNativeMode } from "./worker-fs-safe.js";
 import { encodeNativeWorkerFailure, type NativeWorkerFailure } from "./worker-native-error.js";
 import { serveWorkerTasks } from "./worker-task-server.js";

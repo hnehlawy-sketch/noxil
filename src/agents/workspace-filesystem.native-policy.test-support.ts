@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@noxil/fs-safe/config";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 
 assert.ok(process.versions.bun, "native cleanup policy must execute in Bun");
 const root = await fs.realpath(process.argv[2]!);

@@ -142,7 +142,7 @@ describe("check-cli-bootstrap-imports", () => {
       "dist/native-hook-relay/entry.js":
         'import "../client.js";\nvoid import("../gateway-call.js");\n',
       "dist/client.js":
-        'import "kysely";\nimport "@noxil/fs-safe/config";\nimport "@noxil/proc-safe/errors";\n',
+        'import "kysely";\nimport "@openclaw/fs-safe/config";\nimport "@openclaw/proc-safe/errors";\n',
     });
     expect(relayErrors({ rootDir: root })).toEqual([]);
   });
@@ -254,7 +254,7 @@ describe("check-cli-bootstrap-imports", () => {
         'export * from "export-all";',
         'export { value } from "export-named";',
         'createRequire(import.meta.url)("../../package.json");',
-        'moduleNamespace.createRequire(import.meta.url)("@noxil/fs-safe/temp");',
+        'moduleNamespace.createRequire(import.meta.url)("@openclaw/fs-safe/temp");',
         'import "final-external"',
       ].join("\n"),
       "github-exec-launcher.mjs": 'import "yaml";\n',
@@ -267,7 +267,7 @@ describe("check-cli-bootstrap-imports", () => {
     expectWorkerErrors(root, [
       importError("github-exec-launcher", "yaml"),
       importError("service-child-group-anchor", "signal-exit"),
-      ...`../../package.json ./lazy.mjs @noxil/fs-safe/temp bun:ffi-extra export-all
+      ...`../../package.json ./lazy.mjs @openclaw/fs-safe/temp bun:ffi-extra export-all
 export-named final-external koffi left-pad nested-template nested numbered`
         .split(/\s+/u)
         .map((specifier) => importError("worker", specifier)),

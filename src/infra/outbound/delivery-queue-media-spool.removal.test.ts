@@ -4,7 +4,7 @@ import path from "node:path";
 import { setImmediate } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
-import { configureFsSafeNative } from "@noxil/fs-safe/config";
+import { configureFsSafeNative } from "@openclaw/fs-safe/config";
 import { afterEach, assert, expect, it, vi } from "vitest";
 import {
   fixtureReceiptClientSource,
@@ -74,10 +74,10 @@ it.for([
     const warnings = createWarnLogCapture("spool-removal");
     const preload = path.join(stateDir, "hold-removal.mjs");
     const hooks = pathToFileURL(
-      createRequire(import.meta.url).resolve("@noxil/fs-safe/test-hooks"),
+      createRequire(import.meta.url).resolve("@openclaw/fs-safe/test-hooks"),
     );
     const config = pathToFileURL(
-      createRequire(import.meta.url).resolve("@noxil/fs-safe/config"),
+      createRequire(import.meta.url).resolve("@openclaw/fs-safe/config"),
     );
     await fs.writeFile(
       preload,

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { TempWorkspace, TempWorkspaceCleanupResult } from "@noxil/fs-safe/temp";
+import type { TempWorkspace, TempWorkspaceCleanupResult } from "@openclaw/fs-safe/temp";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createGitBackup, restoreGitBackupRef, verifyGitBackupRef } from "./git-backup.js";
@@ -19,8 +19,8 @@ const workspaceCleanup = vi.hoisted(() => ({
     | undefined,
   handles: [] as TempWorkspace[],
 }));
-vi.mock("@noxil/fs-safe/temp", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/temp")>();
+vi.mock("@openclaw/fs-safe/temp", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/temp")>();
   return {
     ...actual,
     tempWorkspace: async (...args: Parameters<typeof actual.tempWorkspace>) => {

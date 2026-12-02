@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { tempWorkspace, type TempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace, type TempWorkspace } from "@openclaw/fs-safe/temp";
 import { clean as cleanSemver } from "semver";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { resolveInstallWorkTimeoutMs } from "../infra/install-mode-options.js";

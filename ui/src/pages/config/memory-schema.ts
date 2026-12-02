@@ -2,7 +2,7 @@
 // Shared visible keys live in config-sections.ts so Settings search does not
 // initialize the Memory engine's plugin-slot selection.
 import { asNullableRecord as asConfigRecord } from "@noxil/normalization-core/record-coerce";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { defaultSlotIdForKey, resolveSlotSelection } from "../../../../src/plugins/slots.ts";
 import { memoryTabFromPath, pathForMemoryTab, type MemoryRouteTab } from "../../app-route-paths.ts";
 import { MEMORY_SETTINGS_KEYS } from "./config-sections.ts";

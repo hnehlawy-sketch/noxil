@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import asyncFs from "node:fs/promises";
 import path from "node:path";
-import { resolvePathPrefixSync } from "@noxil/fs-safe/advanced";
+import { resolvePathPrefixSync } from "@openclaw/fs-safe/advanced";
 import { hasErrnoCode } from "../infra/errno.js";
 import { isPathInside } from "../infra/path-guards.js";
 

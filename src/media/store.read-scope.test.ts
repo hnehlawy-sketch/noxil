@@ -3,7 +3,7 @@ import crypto, { randomUUID } from "node:crypto";
 import fs, { type FileHandle } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { afterEach, aroundEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { resolveRuntimeWorkerArgv, resolveRuntimeWorkerUrl } from "../infra/runtime-worker-url.js";

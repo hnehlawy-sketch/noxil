@@ -198,7 +198,7 @@ describe("tsdown config", () => {
     expect(graph.minify).toEqual(runtimeGraph("plugins/runtime/index").minify);
     const plugins = await resolvePluginNames(graph.plugins);
     expect(plugins).toContain("noxil:compact-module-labels");
-    expect(plugins).toContain("noxil:package-runtime-url:@noxil/fs-safe");
+    expect(plugins).toContain("noxil:package-runtime-url:@openclaw/fs-safe");
     expect(plugins).not.toContain("noxil:runtime-dependency-ownership");
   });
 
@@ -258,14 +258,14 @@ describe("tsdown config", () => {
         throw new Error("expected runtime graph dependency predicates");
       }
 
-      for (const specifier of ["@noxil/fs-safe/advanced", "@noxil/fs-safe/path"]) {
+      for (const specifier of ["@openclaw/fs-safe/advanced", "@openclaw/fs-safe/path"]) {
         expect(alwaysBundle(specifier, undefined)).toBe(bundleFsSafe);
         expect(external(specifier, undefined, false)).toBe(!bundleFsSafe);
       }
       for (const specifier of ["semver", "tslog"]) {
         expect(alwaysBundle(specifier, undefined)).toBe(bundleHelpers);
       }
-      for (const specifier of ["@noxil/proc-safe/windows-job"]) {
+      for (const specifier of ["@openclaw/proc-safe/windows-job"]) {
         expect(alwaysBundle(specifier.split("/").slice(0, 2).join("/"), undefined)).toBe(false);
         expect(alwaysBundle(specifier, undefined)).toBe(false);
         expect(external(specifier, undefined, false)).toBe(true);

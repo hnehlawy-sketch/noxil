@@ -22,8 +22,8 @@ import { createProcessTool } from "./bash-tools.process.js";
 const nativeIdentity = vi.hoisted(
   (): { observe?: () => void; reject?: (pid: number) => void } => ({}),
 );
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/proc-safe/identity")>();
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/proc-safe/identity")>();
   return {
     ...actual,
     readProcessIdentity: (...args: Parameters<typeof actual.readProcessIdentity>) => {

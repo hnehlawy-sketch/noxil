@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as privateTempWorkspace from "@noxil/fs-safe/temp";
+import * as privateTempWorkspace from "@openclaw/fs-safe/temp";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTrackedTempDirs } from "../test-utils/tracked-temp-dirs.js";
 import {
@@ -15,8 +15,8 @@ import { normalizeNoxHubSha256Integrity, normalizeNoxHubSha256Hex } from "./noxh
 import { captureNoxHubResponse } from "./noxhub.test-support.js";
 import { makeStallingStream } from "./http-body.test-support.js";
 
-vi.mock("@noxil/fs-safe/temp", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/temp")>()),
+vi.mock("@openclaw/fs-safe/temp", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/temp")>()),
 }));
 
 const tempDirs = createTrackedTempDirs();

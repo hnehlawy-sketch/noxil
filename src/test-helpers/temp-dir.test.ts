@@ -66,7 +66,7 @@ try {
         "--input-type=module",
         "--eval",
         `import fs from "node:fs";
-import { withTempWorkspaceSync } from "@noxil/fs-safe/temp";
+import { withTempWorkspaceSync } from "@openclaw/fs-safe/temp";
 import { withTestDir, withTempDirSync, createSuiteTempRootTracker } from ${JSON.stringify(tempDirUrl.href)};
 process.umask(0o002);
 const options = { prefix: "private-case-", parentDir: ${JSON.stringify(parentDir)}, subdir: "nested/leaf" };

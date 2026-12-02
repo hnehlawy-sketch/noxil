@@ -1,17 +1,17 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as directoryWalker from "@noxil/fs-safe/walk";
+import * as directoryWalker from "@openclaw/fs-safe/walk";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { AsyncTempCaseFactory } from "../../security/test-temp-cases.js";
 import { collectWorkspaceSkillSymlinkEscapeFindings } from "./workspace-audit.js";
 
 const isWindows = process.platform === "win32";
-vi.mock("@noxil/fs-safe/walk", async (importOriginal) => {
+vi.mock("@openclaw/fs-safe/walk", async (importOriginal) => {
   const actual = await importOriginal<typeof directoryWalker>();
   return { ...actual, walkDirectory: vi.fn(actual.walkDirectory) };
 });
 const { walkDirectory: actualWalk } =
-  await vi.importActual<typeof directoryWalker>("@noxil/fs-safe/walk");
+  await vi.importActual<typeof directoryWalker>("@openclaw/fs-safe/walk");
 
 describe("security audit workspace skill path escape findings", () => {
   const tempCases = new AsyncTempCaseFactory("noxil-security-audit-workspace-");

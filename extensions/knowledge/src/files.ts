@@ -1,4 +1,4 @@
-import { root } from "@noxil/fs-safe/root";
+import { root } from "@openclaw/fs-safe/root";
 import { parseDocument } from "yaml";
 import { AUXILIARY_MAX_BYTES } from "./limits.js";
 export const safeRoot = (rootPath: string, maxBytes = AUXILIARY_MAX_BYTES) =>

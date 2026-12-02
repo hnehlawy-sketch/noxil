@@ -2,15 +2,15 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import * as jsonReader from "@noxil/fs-safe/json";
+import * as jsonReader from "@openclaw/fs-safe/json";
 import { describe, expect, it, vi } from "vitest";
 import { CODEX_ACP_PACKAGE, NOXIL_CODEX_CONFIG_ARG } from "./codex-adapter.js";
 import { prepareAcpxCodexAuthConfig } from "./codex-auth-bridge.js";
 import { useAuthBridgeFixture } from "./codex-auth-bridge.test-support.js";
 import { splitCommandParts } from "./command-line.js";
 
-vi.mock("@noxil/fs-safe/json", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/fs-safe/json")>()),
+vi.mock("@openclaw/fs-safe/json", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/fs-safe/json")>()),
 }));
 const execFileAsync = promisify(execFile);
 const fixture = useAuthBridgeFixture((bin) =>

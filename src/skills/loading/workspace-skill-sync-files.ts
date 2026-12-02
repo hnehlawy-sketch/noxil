@@ -4,9 +4,9 @@ import {
   assertDirectoryIdentitySync,
   readDirectoryIdentity,
   type DirectoryIdentity,
-} from "@noxil/fs-safe/advanced";
-import { sha256File } from "@noxil/fs-safe/durability";
-import { root, type Root } from "@noxil/fs-safe/root";
+} from "@openclaw/fs-safe/advanced";
+import { sha256File } from "@openclaw/fs-safe/durability";
+import { root, type Root } from "@openclaw/fs-safe/root";
 import type { SkillLibraryFile } from "../../../packages/gateway-protocol/src/schema/skill-library.js";
 import { hasErrnoCode } from "../../infra/errno.js";
 import { removePathWithinRoot } from "../../infra/fs-safe-remove.js";

@@ -3,8 +3,8 @@ import fs from "node:fs/promises";
 import { endianness } from "node:os";
 import path from "node:path";
 import { text } from "node:stream/consumers";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { openLocalFileSafely } from "@noxil/fs-safe/root";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { openLocalFileSafely } from "@openclaw/fs-safe/root";
 import { formatErrorMessage } from "./errors.js";
 import {
   readUint32,

@@ -702,7 +702,7 @@ it("does not retire artifacts when another process owns live state", async () =>
       "--input-type=module",
       "--eval",
       `
-    import { acquireFileLockSync } from "@noxil/fs-safe/file-lock";
+    import { acquireFileLockSync } from "@openclaw/fs-safe/file-lock";
     const pathname = process.argv[1];
     const lock = acquireFileLockSync(pathname, { lockPath: pathname, retry: { retries: 0 },
       payload: () => ({ pid: process.pid, createdAt: new Date().toISOString(), configPath: "synthetic", role: "gateway", processNamespace: ${JSON.stringify(readGatewayLockProcessNamespace())} }) });

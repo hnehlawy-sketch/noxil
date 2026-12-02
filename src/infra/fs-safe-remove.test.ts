@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { root as fsSafeRoot, type Root } from "@noxil/fs-safe/root";
+import { root as fsSafeRoot, type Root } from "@openclaw/fs-safe/root";
 import {
   __setFsSafeTestHooksForTest,
   holdWindowsSharingLock,
   setWindowsFileAttributes,
-} from "@noxil/fs-safe/test-hooks";
+} from "@openclaw/fs-safe/test-hooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { captureEnv } from "../test-utils/env.js";

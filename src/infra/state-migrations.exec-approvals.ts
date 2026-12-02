@@ -1,7 +1,7 @@
 // Doctor-only import for the retired exec approvals JSON store.
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
-import { root, type Root } from "@noxil/fs-safe";
+import { root, type Root } from "@openclaw/fs-safe";
 import { safeParseJsonRecord } from "@noxil/normalization-core/json-coercion";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { err, ok } from "@noxil/normalization-core/result";

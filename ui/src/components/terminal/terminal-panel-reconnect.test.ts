@@ -27,7 +27,7 @@ const TERMINAL_PANEL_ELEMENT_NAME = defineTestTerminalPanelElement(createGhostty
 describe("NoxilTerminalPanel reconnect", () => {
   beforeAll(async () => {
     // Load the real responder before short RPC assertions begin on a cold worker.
-    await import("@noxil/libterminal/browser");
+    await import("@openclaw/libterminal/browser");
   });
 
   beforeEach(async () => {

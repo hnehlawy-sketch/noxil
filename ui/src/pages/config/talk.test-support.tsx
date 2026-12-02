@@ -1,5 +1,5 @@
 import type { TalkCatalogResult } from "@noxil/gateway-protocol";
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import { createSignal } from "solid-js";
 import { expect, onTestFinished, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

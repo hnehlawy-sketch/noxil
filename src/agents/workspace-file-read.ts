@@ -1,8 +1,8 @@
 import syncFs from "node:fs";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { sameFileIdentity } from "@noxil/fs-safe/advanced";
-import { getFsSafeNativeConfig } from "@noxil/fs-safe/config";
+import { sameFileIdentity } from "@openclaw/fs-safe/advanced";
+import { getFsSafeNativeConfig } from "@openclaw/fs-safe/config";
 import { truncateUtf16Safe } from "@noxil/normalization-core/utf16-slice";
 import { isRootFileMissingFailure, openRootFile } from "../infra/boundary-file-read.js";
 import { hasErrnoCode } from "../infra/errno.js";

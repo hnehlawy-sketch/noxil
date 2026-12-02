@@ -4,7 +4,7 @@ import {
   replaceFileAtomic as replaceFsSafeFileAtomic,
   type ReplaceFileAtomicFileSystem,
   type ReplaceFileAtomicOptions,
-} from "@noxil/fs-safe/atomic";
+} from "@openclaw/fs-safe/atomic";
 
 export {
   assertNoSymlinkParents,
@@ -67,9 +67,9 @@ export {
   resolveAbsolutePathForRead,
   resolveAbsolutePathForWrite,
 } from "../infra/fs-safe.js";
-export { sanitizeUntrustedFileName } from "@noxil/fs-safe/advanced";
+export { sanitizeUntrustedFileName } from "@openclaw/fs-safe/advanced";
 export { privateFileStoreSync } from "../infra/private-file-store.js";
-export { movePathWithCopyFallback } from "@noxil/fs-safe/atomic";
+export { movePathWithCopyFallback } from "@openclaw/fs-safe/atomic";
 
 // Keep the shipped, ignored adapter member source-compatible without wrapping the operation.
 export const replaceFileAtomic: (
@@ -93,7 +93,7 @@ export {
   resolveExistingPathsWithinRoot,
   pathScope,
   resolveStrictExistingPathsWithinRoot,
-} from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
 
 export { resolvePreferredNoxilTmpDir } from "../infra/tmp-noxil-dir.js";
 /**

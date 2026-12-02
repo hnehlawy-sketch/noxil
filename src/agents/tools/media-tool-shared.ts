@@ -1,5 +1,5 @@
 import path from "node:path";
-import { safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { normalizeInboundPathRoots } from "@noxil/media-core/inbound-path-policy";
 import { normalizeProviderId } from "@noxil/model-catalog-core/provider-id";
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";

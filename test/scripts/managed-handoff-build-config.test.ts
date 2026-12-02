@@ -162,7 +162,7 @@ it.each(
     );
     const helperName = "windows-security-helper.exe";
     const publishedHelper = readFileSync(
-      path.join(packageDir("@noxil/fs-safe"), "dist", helperName),
+      path.join(packageDir("@openclaw/fs-safe"), "dist", helperName),
     );
     expect(readFileSync(path.join(outDir, helperName))).toEqual(publishedHelper);
     const packageFiles = globSync("**/*", { cwd: outDir })
@@ -197,7 +197,7 @@ it.each(
       expect(manifest.outputs[helperName]).toBe(helperHash);
       if (manifest.cacheSignature) {
         for (const file of [`dist/${helperName}`, "package.json"]) {
-          const source = realpathSync(path.join(packageDir("@noxil/fs-safe"), file));
+          const source = realpathSync(path.join(packageDir("@openclaw/fs-safe"), file));
           expect(manifest.inputs[source]).toBe(sha256(readFileSync(source)));
         }
       }
@@ -223,8 +223,8 @@ it.each(
         // npm nests proc-safe and its FreeBSD addon inside the installed package.
         const nativeModules = path.join(fixture.packageRoot, "node_modules");
         if (freebsd && !existsSync(nativeModules)) {
-          const procSafe = realpathSync(packageDir("@noxil/proc-safe"));
-          const platformName = `@noxil/proc-safe-freebsd-${process.arch}`;
+          const procSafe = realpathSync(packageDir("@openclaw/proc-safe"));
+          const platformName = `@openclaw/proc-safe-freebsd-${process.arch}`;
           const addon = path.dirname(
             createRequire(path.join(procSafe, "package.json")).resolve(
               `${platformName}/package.json`,

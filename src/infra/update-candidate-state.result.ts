@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root } from "@noxil/fs-safe";
+import { root } from "@openclaw/fs-safe";
 
 const RESULT_FILE_RECEIPT = '"noxil-update-state-result-file-v1"';
 

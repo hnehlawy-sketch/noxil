@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { ProcSafeError } from "@noxil/proc-safe/errors";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { CommandProcessCleanupError } from "../process/exec-result.js";
 import * as processes from "../shared/pid-alive.js";
@@ -24,8 +24,8 @@ vi.mock("./systemd-exec.js", async (original) => ({
   execBusctlSystem: busctl,
   isRunningAsRoot: root,
 }));
-vi.mock("@noxil/proc-safe/systemd", async (original) => ({
-  ...(await original<typeof import("@noxil/proc-safe/systemd")>()),
+vi.mock("@openclaw/proc-safe/systemd", async (original) => ({
+  ...(await original<typeof import("@openclaw/proc-safe/systemd")>()),
   SystemdBus: {
     connectBroker: connect,
     connectUserManager: connect,

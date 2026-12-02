@@ -1,5 +1,5 @@
 import path from "node:path";
-import { root as openRoot, type Root } from "@noxil/fs-safe/root";
+import { root as openRoot, type Root } from "@openclaw/fs-safe/root";
 
 type ScratchStat = Awaited<ReturnType<Root["stat"]>>;
 export type ScratchTreeRequest = {

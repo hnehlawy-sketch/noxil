@@ -1,4 +1,4 @@
-import type { RouteMatch } from "@noxil/uirouter";
+import type { RouteMatch } from "@openclaw/uirouter";
 import { For, Match, Show, Switch } from "solid-js";
 import { bootComposerElement, retireBootComposer } from "../../app/boot-composer.ts";
 import { HomeSessionUnavailable } from "../../components/home-session-unavailable.tsx";

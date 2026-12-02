@@ -5,8 +5,8 @@
  */
 import path from "node:path";
 import { URL } from "node:url";
-import { hasEncodedFileUrlSeparator, trySafeFileURLToPath } from "@noxil/fs-safe/advanced";
-import { isWindowsDrivePath } from "@noxil/fs-safe/archive";
+import { hasEncodedFileUrlSeparator, trySafeFileURLToPath } from "@openclaw/fs-safe/advanced";
+import { isWindowsDrivePath } from "@openclaw/fs-safe/archive";
 import { pathExistsSync } from "../infra/fs-safe.js";
 import { normalizeWindowsPathPreservingCase } from "../infra/path-guards.js";
 import { normalizeFileReferencePrefix, resolveSandboxInputPath } from "./sandbox-paths.js";

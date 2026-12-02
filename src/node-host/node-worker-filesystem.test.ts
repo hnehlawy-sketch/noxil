@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { prepareFilesystemRestrictedLaunch } from "@noxil/proc-safe/filesystem-launch";
+import { prepareFilesystemRestrictedLaunch } from "@openclaw/proc-safe/filesystem-launch";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as noxilRoot from "../infra/noxil-root.js";

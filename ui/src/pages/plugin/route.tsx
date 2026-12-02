@@ -1,4 +1,4 @@
-import { definePage } from "@noxil/uirouter";
+import { definePage } from "@openclaw/uirouter";
 import {
   pluginTabRefFromSearch,
   pluginTabKey,

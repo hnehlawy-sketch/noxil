@@ -61,7 +61,7 @@ const trust = await import(ownerUrl("exec-safe-bin-trust").href);
 if (values["native-mode"] !== undefined) {
   assert(values.owner === "command" && ["auto", "off", "require"].includes(values["native-mode"]));
   const require = createRequire(path.resolve(values["source-root"], "package.json"));
-  const native = await import(pathToFileURL(require.resolve("@noxil/fs-safe/config")).href);
+  const native = await import(pathToFileURL(require.resolve("@openclaw/fs-safe/config")).href);
   native.configureFsSafeNative({ mode: values["native-mode"] });
 }
 const inspector = new Session();

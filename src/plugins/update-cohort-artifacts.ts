@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { assertDirectoryIdentitySync } from "@noxil/fs-safe/advanced";
+import { assertDirectoryIdentitySync } from "@openclaw/fs-safe/advanced";
 import { hasErrnoCode } from "../infra/errno.js";
 import type { PluginCohortRecovery } from "../infra/update-plugin-cohort-schema.js";
 import {

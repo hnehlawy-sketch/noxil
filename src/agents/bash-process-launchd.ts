@@ -3,7 +3,7 @@ import { chmod, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { isSupported, readProcessIdentity } from "@noxil/proc-safe/identity";
+import { isSupported, readProcessIdentity } from "@openclaw/proc-safe/identity";
 import { resolveStateDir } from "../config/paths.js";
 import { DURABLE_PROCESS_LAUNCHD_LABEL_PREFIX } from "../daemon/constants.js";
 import { hasErrnoCode } from "../infra/errors.js";

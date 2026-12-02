@@ -55,9 +55,9 @@ const dependencies = [
   "yaml",
   ...(manifest
     ? [
-        "@noxil/fs-safe",
-        "@noxil/proc-safe",
-        "@noxil/proxyline",
+        "@openclaw/fs-safe",
+        "@openclaw/proc-safe",
+        "@openclaw/proxyline",
         "acorn",
         "chalk",
         "commander",

@@ -1,5 +1,5 @@
 import { createHash, createPrivateKey, sign as signJwt } from "node:crypto";
-import { readSecretFile } from "@noxil/fs-safe/secret";
+import { readSecretFile } from "@openclaw/fs-safe/secret";
 import { resolveTimerTimeoutMs } from "@noxil/normalization-core/number-coercion";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import {

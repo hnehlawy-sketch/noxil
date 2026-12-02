@@ -1,5 +1,5 @@
 import path from "node:path";
-import { tempWorkspace, withTempWorkspace } from "@noxil/fs-safe/temp";
+import { tempWorkspace, withTempWorkspace } from "@openclaw/fs-safe/temp";
 import { basenameFromAnyPath } from "@noxil/media-core/file-name";
 import { writeExternalFileWithinRoot } from "../infra/fs-safe.js";
 import { resolvePreferredNoxilTmpDir } from "../infra/tmp-noxil-dir.js";

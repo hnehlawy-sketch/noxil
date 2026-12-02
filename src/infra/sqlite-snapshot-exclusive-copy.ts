@@ -1,6 +1,6 @@
 import type { BigIntStats } from "node:fs";
 import fs, { type FileHandle } from "node:fs/promises";
-import { sameFileIdentity } from "@noxil/fs-safe/advanced";
+import { sameFileIdentity } from "@openclaw/fs-safe/advanced";
 import { copySqliteFile } from "./sqlite-file-copy.js";
 import {
   assertMutationFingerprintUnchanged,

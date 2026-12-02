@@ -4,7 +4,7 @@ import {
   matchRootFileOpenFailure,
   openRootFileSync,
   readFileWindowFullySync,
-} from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
 
 const CONTROL_UI_COMPRESSIBLE_EXTENSIONS = new Set([
   ".css",

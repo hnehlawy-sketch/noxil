@@ -1,9 +1,9 @@
 import fs, { type BigIntStats } from "node:fs";
 import path from "node:path";
-import { openRootFileSync } from "@noxil/fs-safe/advanced";
-import { sha256FileSync } from "@noxil/fs-safe/durability";
+import { openRootFileSync } from "@openclaw/fs-safe/advanced";
+import { sha256FileSync } from "@openclaw/fs-safe/durability";
 
-export { copyFileHandle, writeFileWindowFully } from "@noxil/fs-safe/advanced";
+export { copyFileHandle, writeFileWindowFully } from "@openclaw/fs-safe/advanced";
 
 export type FileMutationFingerprint = Pick<
   BigIntStats,

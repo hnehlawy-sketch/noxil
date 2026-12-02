@@ -63,8 +63,8 @@ export async function measureStoppedBackupPhases(options: {
     );
   }
   const sourceRequire = createRequire(path.join(options.sourceRoot, "package.json"));
-  const { getFsSafeNativeStatus }: typeof import("@noxil/fs-safe/config") = await import(
-    pathToFileURL(sourceRequire.resolve("@noxil/fs-safe/config")).href
+  const { getFsSafeNativeStatus }: typeof import("@openclaw/fs-safe/config") = await import(
+    pathToFileURL(sourceRequire.resolve("@openclaw/fs-safe/config")).href
   );
   const nativeStatus = await getFsSafeNativeStatus({ probe: true });
   assert.ok(
@@ -77,7 +77,7 @@ export async function measureStoppedBackupPhases(options: {
     "0.27.0",
     "Requalify native phase boundaries after fs-safe upgrades",
   );
-  const nativeRequire = createRequire(sourceRequire.resolve("@noxil/fs-safe/root"));
+  const nativeRequire = createRequire(sourceRequire.resolve("@openclaw/fs-safe/root"));
   const native: unknown = nativeRequire(nativeStatus.packageName);
   assert.ok(
     native && typeof native === "object" && "copyFileExclusive" in native && "sha256File" in native,

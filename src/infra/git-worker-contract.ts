@@ -1,4 +1,4 @@
-import type { FsSafeNativeMode } from "@noxil/fs-safe/config";
+import type { FsSafeNativeMode } from "@openclaw/fs-safe/config";
 import type { SandboxStateOwnerPath } from "../agents/sandbox/state-owner-path.js";
 import type { WorkspaceFilesystemEvidence } from "../agents/workspace-state-guard.js";
 import type {

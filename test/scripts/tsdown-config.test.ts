@@ -1521,8 +1521,8 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
               ]
             : []),
           `export { root } from ${JSON.stringify(sdkSource)};`,
-          `export { configureFsSafeNative, getFsSafeNativeConfig } from ${JSON.stringify(worker ? require.resolve("@noxil/fs-safe/config") : "@noxil/fs-safe/config")};`,
-          `export { FsSafeError } from ${JSON.stringify(worker ? require.resolve("@noxil/fs-safe/errors") : "@noxil/fs-safe/errors")};`,
+          `export { configureFsSafeNative, getFsSafeNativeConfig } from ${JSON.stringify(worker ? require.resolve("@openclaw/fs-safe/config") : "@openclaw/fs-safe/config")};`,
+          `export { FsSafeError } from ${JSON.stringify(worker ? require.resolve("@openclaw/fs-safe/errors") : "@openclaw/fs-safe/errors")};`,
         ].join("\n"),
       );
       const selected = worker
@@ -1714,8 +1714,8 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
         "@larksuiteoapi/node-sdk",
         "@matrix-org/matrix-sdk-crypto-nodejs",
         "@noxil/ai",
-        "@noxil/crabline",
-        "@noxil/fs-safe",
+        "@openclaw/crabline",
+        "@openclaw/fs-safe",
         "@vitest/expect",
         "jimp",
         "matrix-js-sdk",
@@ -1763,7 +1763,7 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
             !bundleAll &&
             packageName === name &&
             name !== "@lancedb/lancedb" &&
-            name !== "@noxil/crabline" &&
+            name !== "@openclaw/crabline" &&
             (name !== "zod" || declarations)
           ) {
             expectedImports.push(...imports);
@@ -1863,7 +1863,7 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
 
   it("preserves relay imports with live bindings and third-party side effects", async () => {
     const require = createRequire(import.meta.url);
-    for (const dependency of ["@noxil/fs-safe", "@noxil/proc-safe"]) {
+    for (const dependency of ["@openclaw/fs-safe", "@openclaw/proc-safe"]) {
       expect(require(`${dependency}/package.json`)).toMatchObject({ sideEffects: false });
     }
     const root = fs.realpathSync(createTempDir("noxil-relay-imports-"));
@@ -1871,11 +1871,11 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
     const entry = path.join(root, "relay.ts");
     fs.writeFileSync(
       entry,
-      'import "dotenv/config";\nimport "@noxil/ai/internal/runtime";\nimport "@noxil/fs-safe/walk";\nexport { readProcessIdentity } from "@noxil/proc-safe/identity";\n',
+      'import "dotenv/config";\nimport "@noxil/ai/internal/runtime";\nimport "@openclaw/fs-safe/walk";\nexport { readProcessIdentity } from "@openclaw/proc-safe/identity";\n',
     );
     const { bare, all } = await buildRelayImports(SERVICE_RELAY_ENTRY, entry);
     expect(bare.toSorted()).toEqual(["@noxil/ai/internal/runtime", "dotenv/config"]);
-    expect(all).toContain("@noxil/proc-safe/identity");
+    expect(all).toContain("@openclaw/proc-safe/identity");
   });
 
   it("keeps excluded plugins out of the unified graph without dropping host helpers", () => {
@@ -1960,7 +1960,7 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
                   "node_modules/highlight.js/lib/index.js",
                 ),
                 "worker/worker-chunk-fs-safe-watch-io": path.resolve(
-                  "node_modules/@noxil/fs-safe/dist/watch-io-worker.js",
+                  "node_modules/@openclaw/fs-safe/dist/watch-io-worker.js",
                 ),
               }
             : {}),

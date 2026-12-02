@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { ensureAbsoluteDirectory } from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+import { ensureAbsoluteDirectory } from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import { redactSupportString } from "../logging/diagnostic-support-redaction.js";

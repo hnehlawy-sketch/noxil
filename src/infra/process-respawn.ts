@@ -1,6 +1,6 @@
 // Respawns the gateway process when no supervisor handles restart.
 import { spawn, type ChildProcess } from "node:child_process";
-import { isSupported as isSystemdSupported } from "@noxil/proc-safe/systemd";
+import { isSupported as isSystemdSupported } from "@openclaw/proc-safe/systemd";
 import { resolveNoxilCliInvocation } from "../../cli-invocation.mjs";
 import { scheduleDetachedLaunchdRestartHandoff } from "../daemon/launchd-restart-handoff.js";
 import { isNodeRuntime } from "../daemon/runtime-binary.js";

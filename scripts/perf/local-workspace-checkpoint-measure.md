@@ -341,12 +341,12 @@ test ! -e /owned-probe/mount/nested-capture/nested/data
 podman rm --force checkpoint-subvolume-probe
 ```
 
-The same omission occurs through the existing `@noxil/fs-safe` tree-clone
+The same omission occurs through the existing `@openclaw/fs-safe` tree-clone
 primitive used by the template backend. From the installed source checkout:
 
 ```sh
 node --input-type=module -e '
-import { copyTree, probeTreeClone } from "@noxil/fs-safe/copy";
+import { copyTree, probeTreeClone } from "@openclaw/fs-safe/copy";
 import fs from "node:fs";
 console.log(probeTreeClone("/owned-probe/mount"));
 await copyTree("/owned-probe/mount/source", "/owned-probe/mount/native-capture", { clone: "always" });

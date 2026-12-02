@@ -24,7 +24,7 @@ function listSourceFiles(): string[] {
 }
 
 function allow(surface: string, values: readonly string[], types?: readonly string[]) {
-  return { [`@noxil/fs-safe/${surface}`]: { values, types } };
+  return { [`@openclaw/fs-safe/${surface}`]: { values, types } };
 }
 
 const PLUGIN_OWNED_FS_SAFE_IMPORTS: Record<
@@ -129,14 +129,14 @@ function hasDisallowedFsSafeImport(filePath: string, source: string): boolean {
     return false;
   }
   const checked = sourceWithoutPluginOwnedImports(filePath, source);
-  return checked.includes('"@noxil/fs-safe') || checked.includes("'@noxil/fs-safe");
+  return checked.includes('"@openclaw/fs-safe') || checked.includes("'@openclaw/fs-safe");
 }
 
 const parser = createNativeTypeScriptParser();
 afterAll(() => parser.close());
 
 const importFsSafe = (bindings: string, surface = "atomic") =>
-  `import { ${bindings} } from "@noxil/fs-safe/${surface}";`;
+  `import { ${bindings} } from "@openclaw/fs-safe/${surface}";`;
 const rootImport = importFsSafe("root", "root");
 const moveImport = importFsSafe("movePathWithCopyFallback");
 
@@ -172,20 +172,20 @@ describe("fs-safe import boundary", () => {
     ["move alias", importFsSafe("movePathWithCopyFallback as move"), false],
     [
       "receipt alias",
-      'import type { MovePathPublicationReceipt as Receipt } from "@noxil/fs-safe/atomic";',
+      'import type { MovePathPublicationReceipt as Receipt } from "@openclaw/fs-safe/atomic";',
       false,
     ],
     ["receipt value", importFsSafe("MovePathPublicationReceipt"), true],
     ["other atomic helper", importFsSafe("replaceFileAtomic"), true],
     ["misleading alias", importFsSafe("replaceFileAtomic as movePathWithCopyFallback"), true],
     ["mixed imports", importFsSafe("movePathWithCopyFallback, replaceFileAtomic"), true],
-    ["namespace", 'import * as atomic from "@noxil/fs-safe/atomic";', true],
-    ["default", 'import atomic from "@noxil/fs-safe/atomic";', true],
-    ["side effect", 'import "@noxil/fs-safe/atomic";', true],
-    ["empty import", 'import {} from "@noxil/fs-safe/atomic";', true],
-    ["re-export", 'export { movePathWithCopyFallback } from "@noxil/fs-safe/atomic";', true],
-    ["quoted dynamic import", 'const atomic = await import("@noxil/fs-safe/atomic");', true],
-    ["require", 'const atomic = require("@noxil/fs-safe/atomic");', true],
+    ["namespace", 'import * as atomic from "@openclaw/fs-safe/atomic";', true],
+    ["default", 'import atomic from "@openclaw/fs-safe/atomic";', true],
+    ["side effect", 'import "@openclaw/fs-safe/atomic";', true],
+    ["empty import", 'import {} from "@openclaw/fs-safe/atomic";', true],
+    ["re-export", 'export { movePathWithCopyFallback } from "@openclaw/fs-safe/atomic";', true],
+    ["quoted dynamic import", 'const atomic = await import("@openclaw/fs-safe/atomic");', true],
+    ["require", 'const atomic = require("@openclaw/fs-safe/atomic");', true],
     ["other subpath", rootImport, true],
   ] as const)("limits the OpenShell exception: %s", (_label, source, expected) => {
     expect(hasDisallowedFsSafeImport("extensions/openshell/src/backend.ts", source)).toBe(expected);

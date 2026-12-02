@@ -9,7 +9,7 @@ import {
 } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { resolveNoxilCrablineChannelDriverSelection } from "@noxil/crabline";
+import { resolveNoxilCrablineChannelDriverSelection } from "@openclaw/crabline";
 import { rawDataToString } from "@noxil/gateway-client/websocket-data";
 import {
   GatewayClient,

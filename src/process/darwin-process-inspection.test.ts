@@ -1,14 +1,14 @@
-import { ProcSafeError } from "@noxil/proc-safe/errors";
-import type { ProcessSnapshot } from "@noxil/proc-safe/inspect";
+import { ProcSafeError } from "@openclaw/proc-safe/errors";
+import type { ProcessSnapshot } from "@openclaw/proc-safe/inspect";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const native = vi.hoisted(() => ({ census: vi.fn(), command: vi.fn(), identity: vi.fn() }));
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/identity")>()),
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/identity")>()),
   readProcessIdentity: native.identity,
 }));
-vi.mock("@noxil/proc-safe/inspect", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/inspect")>()),
+vi.mock("@openclaw/proc-safe/inspect", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/inspect")>()),
   listProcesses: native.census,
   readProcessCommand: native.command,
 }));

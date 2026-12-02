@@ -1,7 +1,7 @@
 import "noxil/plugin-sdk/compiled-subprocess-testing";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@noxil/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@openclaw/fs-safe/test-hooks";
 import { useAutoCleanupTempDirTracker } from "noxil/plugin-sdk/test-env";
 import { afterEach, describe, expect, it } from "vitest";
 import {

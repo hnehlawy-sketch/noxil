@@ -1,8 +1,8 @@
-import type { FsSafeNativeMode } from "@noxil/fs-safe/config";
-import type { CloneFileMetadata, TreeCloneBackend } from "@noxil/fs-safe/copy";
-import type { FsSafeErrorCode } from "@noxil/fs-safe/errors";
-import type { DarwinAclInspection } from "@noxil/fs-safe/permissions";
-import type { FileStorePruneOptions } from "@noxil/fs-safe/store";
+import type { FsSafeNativeMode } from "@openclaw/fs-safe/config";
+import type { CloneFileMetadata, TreeCloneBackend } from "@openclaw/fs-safe/copy";
+import type { FsSafeErrorCode } from "@openclaw/fs-safe/errors";
+import type { DarwinAclInspection } from "@openclaw/fs-safe/permissions";
+import type { FileStorePruneOptions } from "@openclaw/fs-safe/store";
 import type {
   WorkspaceFilesystemCommand,
   WorkspaceFilesystemReadCommand,
@@ -12,7 +12,7 @@ import type {
 import type { WorktreeWorkerAuthority } from "../agents/worktrees/types.js";
 import type { ScratchTreeResult } from "./scratch-cleanup-tree.js";
 import type { NativeWorkerFailure } from "./worker-native-error.js";
-export type { CloneFileMetadata } from "@noxil/fs-safe/copy";
+export type { CloneFileMetadata } from "@openclaw/fs-safe/copy";
 
 export type FsSafeCopyRead =
   | { type: "probe"; parent: string }

@@ -266,7 +266,7 @@ moduleEntries = native.discover(metadataEntries, {
   scanOnlyEntries: [pluginLoader.modulePath],
 });
 // Include conditional ESM/CJS entries reached through computed imports.
-for (const packageName of ["@noxil/fs-safe", "@noxil/proc-safe", "sqlite-vec", "ws"]) {
+for (const packageName of ["@openclaw/fs-safe", "@openclaw/proc-safe", "sqlite-vec", "ws"]) {
   const manifest = fs.realpathSync(
     path.join(runtimeRoot, "node_modules", packageName, "package.json"),
   );

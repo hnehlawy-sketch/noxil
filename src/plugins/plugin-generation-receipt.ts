@@ -3,7 +3,7 @@ import { StringDecoder } from "node:string_decoder";
 import {
   createRootFileOpenBatchSync,
   type RootFileOpenBatchSync,
-} from "@noxil/fs-safe/advanced";
+} from "@openclaw/fs-safe/advanced";
 import { getPluginGenerationMetrics } from "./plugin-generation-metrics.js";
 import { drainPluginGenerationSteps } from "./plugin-generation-steps.js";
 import { hashPluginSourceFile } from "./plugin-source-file.js";

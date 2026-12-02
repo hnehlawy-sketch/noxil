@@ -1,6 +1,6 @@
 // Doctor-only removal for the retired commitments JSON store.
 import path from "node:path";
-import { root, type Root } from "@noxil/fs-safe";
+import { root, type Root } from "@openclaw/fs-safe";
 import { isRecord } from "@noxil/normalization-core/record-coerce";
 import { withExistingNoxilStateDatabaseArtifactPreservingReadOnly } from "../state/noxil-state-db-readonly.js";
 import { runNoxilStateWriteTransaction } from "../state/noxil-state-db.js";

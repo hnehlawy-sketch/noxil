@@ -2,8 +2,8 @@ import path from "node:path";
 import {
   buildRandomTempFilePath as buildRandomTempFilePathBase,
   sanitizeTempFileName,
-} from "@noxil/fs-safe/advanced";
-import { tempWorkspace } from "@noxil/fs-safe/temp";
+} from "@openclaw/fs-safe/advanced";
+import { tempWorkspace } from "@openclaw/fs-safe/temp";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { resolvePreferredNoxilTmpDir } from "./tmp-noxil-dir.js";
 

@@ -17,7 +17,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { getHeapStatistics } from "node:v8";
-import { root } from "@noxil/fs-safe/root";
+import { root } from "@openclaw/fs-safe/root";
 import * as candidate from "../../src/infra/main-thread-stall.js";
 import { createStallFlightRecorder } from "../../src/logging/diagnostic-stall-flight-recorder.js";
 
@@ -87,7 +87,7 @@ try {
     // Instrument only this isolated probe's native owner; never mutate the package on disk.
     const native: {
       getNativeBinding(name: string): { createStagedFile: (...args: unknown[]) => unknown };
-    } = await import(new URL("native.js", import.meta.resolve("@noxil/fs-safe/root")).href);
+    } = await import(new URL("native.js", import.meta.resolve("@openclaw/fs-safe/root")).href);
     const binding = native.getNativeBinding("createStagedFile");
     const original = binding.createStagedFile;
     const waiter = new Int32Array(new SharedArrayBuffer(4));

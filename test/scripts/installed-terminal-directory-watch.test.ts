@@ -45,11 +45,11 @@ function fixture() {
     fs.writeFileSync(path.join(root, relative), entry.source);
   }
   const dependency = path.resolve(
-    path.dirname(require.resolve("@noxil/fs-safe-captured-0.27.1/json")),
+    path.dirname(require.resolve("@openclaw/fs-safe-captured-0.27.1/json")),
     "..",
   );
   fs.mkdirSync(path.join(root, "node_modules/@noxil"), { recursive: true });
-  fs.cpSync(dependency, path.join(root, "node_modules/@noxil/fs-safe"), { recursive: true });
+  fs.cpSync(dependency, path.join(root, "node_modules/@openclaw/fs-safe"), { recursive: true });
   writeJson(path.join(root, "package.json"), {
     name: "noxil",
     type: "module",
@@ -419,7 +419,7 @@ it.each(["host", "parent", "resolver", "dependency", "scope", "symlink"])(
           ? "dist/infra/directory-watch-parent.worker.js"
           : mode === "resolver"
             ? "dist/runtime-process-url-CL3_jEBq.mjs"
-            : "node_modules/@noxil/fs-safe/dist/json.js",
+            : "node_modules/@openclaw/fs-safe/dist/json.js",
     );
     if (mode === "scope") {
       writeJson(path.join(f.root, "dist/infra/package.json"), { type: "module" });

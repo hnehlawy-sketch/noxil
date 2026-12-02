@@ -5,8 +5,8 @@ import {
   probePathCaseInsensitiveSync,
   probePathSuffixAliasesSync,
   resolvePathPrefixSync,
-} from "@noxil/fs-safe/advanced";
-import { isNotFoundPathError, isPathInside } from "@noxil/fs-safe/path";
+} from "@openclaw/fs-safe/advanced";
+import { isNotFoundPathError, isPathInside } from "@openclaw/fs-safe/path";
 import type { NoxilConfig } from "../config/types.noxil.js";
 import { readClientCredentialBootstrapSource } from "../infra/client-credential-migration.js";
 import { readClientCredentialReceipt } from "../infra/client-credential-readiness.js";

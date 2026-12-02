@@ -1,4 +1,4 @@
-import { createAsyncLock } from "@noxil/fs-safe/advanced";
+import { createAsyncLock } from "@openclaw/fs-safe/advanced";
 import { formatErrorMessage } from "@noxil/normalization-core/error-coercion";
 import { asSafeIntegerInRange } from "@noxil/normalization-core/number-coercion";
 import { isRecord } from "@noxil/normalization-core/record-coerce";

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { estimateBase64DecodedBytes } from "@noxil/media-core/base64";
 import { isAudioFileName, mimeTypeFromFilePath } from "@noxil/media-core/mime";
 import { normalizeLowercaseStringOrEmpty } from "@noxil/normalization-core/string-coerce";

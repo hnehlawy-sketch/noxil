@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
-import { installKillGroupSeccompFilter } from "@noxil/proc-safe/test-support";
+import { installKillGroupSeccompFilter } from "@openclaw/proc-safe/test-support";
 import { isPidDefinitelyDead } from "../../shared/pid-alive.js";
 import { createSpawnBrokerHost } from "./host.js";
 

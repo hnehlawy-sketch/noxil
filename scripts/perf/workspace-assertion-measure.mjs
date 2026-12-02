@@ -21,7 +21,7 @@ import path from "node:path";
 import { setImmediate as immediate } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { root as safeRoot } from "@noxil/fs-safe/root";
+import { root as safeRoot } from "@openclaw/fs-safe/root";
 import { transformSync } from "esbuild";
 
 const { values } = parseArgs({

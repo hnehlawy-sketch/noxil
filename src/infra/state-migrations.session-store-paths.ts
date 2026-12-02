@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { sameFileIdentity } from "@noxil/fs-safe/advanced";
-import { isWithinDir, safeStatSync } from "@noxil/fs-safe/path";
+import { sameFileIdentity } from "@openclaw/fs-safe/advanced";
+import { isWithinDir, safeStatSync } from "@openclaw/fs-safe/path";
 import { normalizeLowercaseStringOrEmpty } from "@noxil/normalization-core/string-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { resolveAgentsDirFromSessionStorePath } from "../config/sessions/paths.js";

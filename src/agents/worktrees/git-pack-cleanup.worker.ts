@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { tryAcquireWriteLease } from "@noxil/fs-safe/file-lock";
+import { tryAcquireWriteLease } from "@openclaw/fs-safe/file-lock";
 import { isPidDefinitelyDead } from "../../shared/pid-alive.js";
 
 // Linux leases check open descriptors across UIDs, unlike an unprivileged fuser census.

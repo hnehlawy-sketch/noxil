@@ -22,7 +22,7 @@ const { values } = parseArgs({
   options: {
     fixture: { type: "string" },
     "fixture-files": { type: "string", default: "0" },
-    "package-root": { type: "string", default: "node_modules/@noxil/fs-safe" },
+    "package-root": { type: "string", default: "node_modules/@openclaw/fs-safe" },
     label: { type: "string", default: "A1" },
     iterations: { type: "string", default: "100" },
     warmups: { type: "string", default: "20" },

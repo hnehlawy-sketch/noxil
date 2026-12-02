@@ -1,7 +1,7 @@
 // Keep file observation independent of publication cleanup and its runtime logger.
 import fsSync, { type BigIntStats, type Stats } from "node:fs";
 import fs, { type FileHandle } from "node:fs/promises";
-import { sameFileIdentity, type FileIdentityStat } from "@noxil/fs-safe/advanced";
+import { sameFileIdentity, type FileIdentityStat } from "@openclaw/fs-safe/advanced";
 import { sha256File } from "./directory-durability.js";
 import {
   hashFileDescriptorSync,

@@ -1,4 +1,4 @@
-import { readProcessIdentity, isSupported } from "@noxil/proc-safe/identity";
+import { readProcessIdentity, isSupported } from "@openclaw/proc-safe/identity";
 import { resolveGlobalSingleton } from "../../shared/global-singleton.js";
 import { createLazyRuntimeModule } from "../../shared/lazy-runtime.js";
 import { isPidDefinitelyDead, isPidDefinitelyDeadAsync } from "../../shared/pid-alive.js";

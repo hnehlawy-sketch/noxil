@@ -5,8 +5,8 @@ import {
   copyFileDescriptorSync,
   copyRootFileSync,
   createFileSync,
-} from "@noxil/fs-safe/advanced";
-import { FsSafeError } from "@noxil/fs-safe/errors";
+} from "@openclaw/fs-safe/advanced";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
 import { openRootFileSync } from "../infra/boundary-file-read.js";
 import { hasErrnoCode } from "../infra/errno.js";
 import {

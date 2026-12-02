@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { PermissionExec as ExecFn } from "@noxil/fs-safe/advanced";
+import type { PermissionExec as ExecFn } from "@openclaw/fs-safe/advanced";
 import { asNullableRecord } from "@noxil/normalization-core/record-coerce";
 import { normalizeOptionalString } from "@noxil/normalization-core/string-coerce";
 import { normalizeStringEntries } from "@noxil/normalization-core/string-normalization";

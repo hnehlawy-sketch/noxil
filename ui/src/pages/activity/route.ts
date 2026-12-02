@@ -1,4 +1,4 @@
-import { definePage, type RouteLocation } from "@noxil/uirouter";
+import { definePage, type RouteLocation } from "@openclaw/uirouter";
 import {
   INTERNAL_ACTIVITY_PATH_PARAM,
   restoreBridgedRouteLocation,

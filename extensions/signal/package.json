@@ -4,7 +4,7 @@
   "description": "Noxil Signal channel plugin",
   "type": "module",
   "dependencies": {
-    "@noxil/fs-safe": "0.28.2",
+    "@openclaw/fs-safe": "0.28.2",
     "zod": "4.6.7"
   },
   "devDependencies": {

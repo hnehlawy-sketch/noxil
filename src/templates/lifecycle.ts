@@ -1,6 +1,6 @@
 import { lstat, realpath } from "node:fs/promises";
 import { relative, resolve } from "node:path";
-import { assertNoSymlinkParents } from "@noxil/fs-safe/advanced";
+import { assertNoSymlinkParents } from "@openclaw/fs-safe/advanced";
 import { resolveStateDir } from "../config/paths.js";
 import { resolvePathViaExistingAncestorSync } from "../infra/boundary-path.js";
 import { FsSafeError, root as fsSafeRoot } from "../infra/fs-safe.js";

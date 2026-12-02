@@ -1,4 +1,4 @@
-import { withTimeout } from "@noxil/fs-safe/advanced";
+import { withTimeout } from "@openclaw/fs-safe/advanced";
 // Browser edits persist through the normal built Gateway with independent readback.
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";

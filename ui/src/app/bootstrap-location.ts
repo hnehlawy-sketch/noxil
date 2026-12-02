@@ -1,5 +1,5 @@
 import { asOptionalRecord } from "@noxil/normalization-core/record-coerce";
-import type { RouteLocation, RouterHistory } from "@noxil/uirouter";
+import type { RouteLocation, RouterHistory } from "@openclaw/uirouter";
 import type {
   ModelCatalogTarget,
   SessionsResolveResult,

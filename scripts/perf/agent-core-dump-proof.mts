@@ -4,7 +4,7 @@
  * Prepare frozen bundles locally (esbuild uses the current dependency installation):
  *   node scripts/perf/agent-core-dump-proof.mts --prepare /proof/base --revision HEAD
  *   node scripts/perf/agent-core-dump-proof.mts --prepare /proof/head
- * In each prepared directory install task-only @noxil/proc-safe@0.4.2
+ * In each prepared directory install task-only @openclaw/proc-safe@0.4.2
  * with npm --ignore-scripts, then mount /proof into
  * disposable node:26.12.1-bookworm with --ulimit core=-1 --memory=1g --pids-limit=128.
  *   node agent-core-dump-proof.mts --compare /proof/base --candidate /proof/head
@@ -79,7 +79,7 @@ if (values.prepare) {
     bundle: true,
     platform: "node" as const,
     format: "esm" as const,
-    external: ["*.node", "@noxil/proc-safe", "@noxil/proc-safe/*", "@lydell/node-pty"],
+    external: ["*.node", "@openclaw/proc-safe", "@openclaw/proc-safe/*", "@lydell/node-pty"],
     define: { WORKER_DEPLOY_BUILD: "false" },
     banner: {
       js: 'import {createRequire as __createRequire} from "node:module"; const require = __createRequire(import.meta.url);',

@@ -1,4 +1,4 @@
-import type { CreateGhosttyTerminalOptions } from "@noxil/libterminal/browser";
+import type { CreateGhosttyTerminalOptions } from "@openclaw/libterminal/browser";
 import { asOptionalRecord } from "@noxil/normalization-core/record-coerce";
 import { t } from "../../i18n/index.ts";
 import { registerTerminalEnglish } from "../../i18n/locales/en-terminal.ts";
@@ -17,7 +17,7 @@ export async function createIsolatedGhosttyTerminal(
   shouldFocusOnOpen?: () => boolean,
 ) {
   const [{ createGhosttyTerminal, loadGhosttyRuntime }, ghosttyModule] = await Promise.all([
-    import("@noxil/libterminal/browser"),
+    import("@openclaw/libterminal/browser"),
     import("ghostty-web"),
   ]);
   // ghostty-web 0.4.0 reuses freed WASM pages, exposing stale cells and corrupting

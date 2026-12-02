@@ -2,7 +2,7 @@ import { X509Certificate } from "node:crypto";
 import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type * as Durability from "@noxil/fs-safe/durability";
+import type * as Durability from "@openclaw/fs-safe/durability";
 import { expectDefined } from "@noxil/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { normalizeTlsFingerprint } from "../../../packages/gateway-client/src/client-address-utils.js";
@@ -25,8 +25,8 @@ const { publication, exec } = vi.hoisted(() => ({
   exec: vi.fn<(...args: ExecArgs) => Promise<void>>(),
 }));
 
-vi.mock("@noxil/fs-safe/durability", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@noxil/fs-safe/durability")>();
+vi.mock("@openclaw/fs-safe/durability", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@openclaw/fs-safe/durability")>();
   return {
     ...actual,
     publishFileExclusive: async (params: PublishParams) => {

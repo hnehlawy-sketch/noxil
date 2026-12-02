@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import * as fsSafeAdvanced from "@noxil/fs-safe/advanced";
+import * as fsSafeAdvanced from "@openclaw/fs-safe/advanced";
 import { vi, type MockInstance } from "vitest";
 import { expectBytesEqual } from "../../test/helpers/file-snapshots.js";
 import { createPluginCache, retirePluginCache, withPluginCache } from "./plugin-cache.js";

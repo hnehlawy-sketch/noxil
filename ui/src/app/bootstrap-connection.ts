@@ -1,6 +1,6 @@
 import { gatewayOriginScope } from "@noxil/gateway-client/browser";
 import { parseControlUiFocusLocation } from "@noxil/session-url-contract";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { sameRouteLocation } from "../app-route-paths.ts";
 import { sessionRefFromPath } from "../app-session-route-paths.ts";
 import {

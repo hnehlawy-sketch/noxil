@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@noxil/uirouter";
+import type { RouteLoaderOptions } from "@openclaw/uirouter";
 import { defineSolidPage } from "../../app-route-types.tsx";
 import type { ApplicationContext } from "../../app/context.ts";
 import type { ModelProvidersData, ModelProvidersCatalogData } from "./load.ts";

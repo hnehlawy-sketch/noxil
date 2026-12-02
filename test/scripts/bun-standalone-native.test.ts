@@ -1114,19 +1114,19 @@ console.log("full-ws loaded without node_modules");
   it("captures computed fs-safe/proc-safe and sqlite-vec imports without a pnpm tree", () => {
     const { root, pkg, writeManifest } = fixture();
     const fsNative = pkg(
-      "@noxil/fs-safe-darwin-arm64",
+      "@openclaw/fs-safe-darwin-arm64",
       { main: "fs-safe-native.node", os: ["darwin"], cpu: ["arm64"] },
       { "fs-safe-native.node": "fs" },
     );
     const procNative = pkg(
-      "@noxil/proc-safe-darwin-arm64",
+      "@openclaw/proc-safe-darwin-arm64",
       { main: "proc-safe-native.node", os: ["darwin"], cpu: ["arm64"] },
       { "proc-safe-native.node": "proc" },
     );
     const vecNative = pkg("sqlite-vec-darwin-arm64", {}, { "vec0.dylib": "vec" });
     const fsOwner = pkg(
-      "@noxil/fs-safe",
-      { optionalDependencies: { "@noxil/fs-safe-darwin-arm64": "1.0.0" } },
+      "@openclaw/fs-safe",
+      { optionalDependencies: { "@openclaw/fs-safe-darwin-arm64": "1.0.0" } },
       {
         "dist/native.js": "export const url = import.meta.url;",
         "dist/archive-parser.wasm": "wasm",
@@ -1135,8 +1135,8 @@ console.log("full-ws loaded without node_modules");
     );
     fs.chmodSync(path.join(fsOwner, "LICENSE"), 0o755);
     const procOwner = pkg(
-      "@noxil/proc-safe",
-      { optionalDependencies: { "@noxil/proc-safe-darwin-arm64": "1.0.0" } },
+      "@openclaw/proc-safe",
+      { optionalDependencies: { "@openclaw/proc-safe-darwin-arm64": "1.0.0" } },
       { "dist/native.js": "export const url = import.meta.url;" },
     );
     const vecOwner = pkg(
@@ -1146,8 +1146,8 @@ console.log("full-ws loaded without node_modules");
     );
     writeManifest({
       dependencies: {
-        "@noxil/fs-safe": "1.0.0",
-        "@noxil/proc-safe": "1.0.0",
+        "@openclaw/fs-safe": "1.0.0",
+        "@openclaw/proc-safe": "1.0.0",
         "sqlite-vec": "1.0.0",
       },
     });
@@ -1162,8 +1162,8 @@ console.log("full-ws loaded without node_modules");
     const { context, finalized, root: destination } = evaluate(adapter);
     const resolve = context["__noxilStandaloneNativeResolve"];
     const resolutions: Array<[string, string, string]> = [
-      [path.join(fsOwner, "dist/native.js"), "@noxil/fs-safe-darwin-arm64", fsNative],
-      [path.join(procOwner, "dist/native.js"), "@noxil/proc-safe-darwin-arm64", procNative],
+      [path.join(fsOwner, "dist/native.js"), "@openclaw/fs-safe-darwin-arm64", fsNative],
+      [path.join(procOwner, "dist/native.js"), "@openclaw/proc-safe-darwin-arm64", procNative],
       [path.join(vecOwner, "index.mjs"), "sqlite-vec-darwin-arm64/vec0.dylib", vecNative],
     ];
     for (const [owner, specifier, expected] of resolutions) {
@@ -1197,7 +1197,7 @@ console.log("full-ws loaded without node_modules");
     expect(report.categories.dependencyLicenses?.files).toBe(1);
     expect(
       fs.readFileSync(
-        path.join(root, "native/@noxil+fs-safe@1.0.0/@noxil/fs-safe/LICENSE"),
+        path.join(root, "native/@noxil+fs-safe@1.0.0/@openclaw/fs-safe/LICENSE"),
         "utf8",
       ),
     ).toBe("MIT");

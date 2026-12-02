@@ -5,7 +5,7 @@ import { connect, createServer as createTcpServer } from "node:net";
 import { checkServerIdentity } from "node:tls";
 import type { ConnectParams } from "@noxil/gateway-protocol/frame-guards";
 import { MIN_NODE_PROTOCOL_VERSION } from "@noxil/gateway-protocol/version";
-import { installGlobalProxy, type ProxylineHandle } from "@noxil/proxyline";
+import { installGlobalProxy, type ProxylineHandle } from "@openclaw/proxyline";
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { TEST_TLS_CERT_PEM, TEST_TLS_KEY_PEM } from "../../../test/helpers/tls-fixture.js";

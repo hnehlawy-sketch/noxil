@@ -79,12 +79,12 @@ process.env = {
   TMPDIR: path.join(root, "tmp"),
   NOXIL_FS_SAFE_NATIVE_MODE: "required",
 };
-const { getFsSafeNativeStatus } = await import("@noxil/fs-safe/config");
+const { getFsSafeNativeStatus } = await import("@openclaw/fs-safe/config");
 const nativeStatus = await getFsSafeNativeStatus({ probe: true });
 assert.equal(nativeStatus.loaded, true);
 assert.equal(typeof nativeStatus.packageName, "string");
 // Use the owner's selected addon, sharing its existing require-cache identity.
-const requireNative = createRequire(import.meta.resolve("@noxil/fs-safe/config"));
+const requireNative = createRequire(import.meta.resolve("@openclaw/fs-safe/config"));
 const nativeAddon = requireNative(nativeStatus.packageName);
 const open = nativeAddon.openBeneath;
 assert.equal(typeof open, "function");

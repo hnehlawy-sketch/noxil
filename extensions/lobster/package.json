@@ -8,7 +8,7 @@
   },
   "type": "module",
   "dependencies": {
-    "@noxil/lobster": "2026.10.1",
+    "@clawdbot/lobster": "2026.10.1",
     "typebox": "1.4.3"
   },
   "devDependencies": {
@@ -20,7 +20,7 @@
     ],
     "install": {
       "noxhubSpec": "noxhub:@noxil/lobster",
-      "npmSpec": "@noxil/lobster",
+      "npmSpec": "@clawdbot/lobster",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.25"
     },

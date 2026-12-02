@@ -2,7 +2,7 @@ import {
   configureFsSafeNative,
   getFsSafeNativeConfig,
   type FsSafeNativeMode,
-} from "@noxil/fs-safe/config";
+} from "@openclaw/fs-safe/config";
 
 /** WorkerTaskPool serves one task at a time; restore policy after its cleanup settles. */
 export async function withWorkerFsSafeNativeMode<T>(

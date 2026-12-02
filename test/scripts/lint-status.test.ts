@@ -38,7 +38,7 @@ async function prepareScripts() {
   for (const file of collectRuntimeImportClosure(process.cwd(), sourceEntries)) {
     writeAt(root, file, fs.readFileSync(path.resolve(file)));
   }
-  const dependencies = { "p-map": "*", "@noxil/fs-safe": "*", json5: "*" };
+  const dependencies = { "p-map": "*", "@openclaw/fs-safe": "*", json5: "*" };
   for (const name of Object.keys(dependencies)) {
     const target = path.join(root, "node_modules", name);
     fs.mkdirSync(path.dirname(target), { recursive: true });

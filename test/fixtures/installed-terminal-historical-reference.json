@@ -70,17 +70,17 @@
       "@microsoft/teams.apps@2.1.0": {
         "@azure/msal-node": "7.1.1"
       },
-      "@noxil/fs-safe": "0.26.0",
-      "@noxil/fs-safe-darwin-arm64": "0.26.0",
-      "@noxil/fs-safe-darwin-x64": "0.26.0",
-      "@noxil/fs-safe-freebsd-arm64": "0.26.0",
-      "@noxil/fs-safe-freebsd-x64": "0.26.0",
-      "@noxil/fs-safe-linux-arm64-gnu": "0.26.0",
-      "@noxil/fs-safe-linux-arm64-musl": "0.26.0",
-      "@noxil/fs-safe-linux-x64-gnu": "0.26.0",
-      "@noxil/fs-safe-linux-x64-musl": "0.26.0",
-      "@noxil/fs-safe-win32-arm64-msvc": "0.26.0",
-      "@noxil/fs-safe-win32-x64-msvc": "0.26.0",
+      "@openclaw/fs-safe": "0.26.0",
+      "@openclaw/fs-safe-darwin-arm64": "0.26.0",
+      "@openclaw/fs-safe-darwin-x64": "0.26.0",
+      "@openclaw/fs-safe-freebsd-arm64": "0.26.0",
+      "@openclaw/fs-safe-freebsd-x64": "0.26.0",
+      "@openclaw/fs-safe-linux-arm64-gnu": "0.26.0",
+      "@openclaw/fs-safe-linux-arm64-musl": "0.26.0",
+      "@openclaw/fs-safe-linux-x64-gnu": "0.26.0",
+      "@openclaw/fs-safe-linux-x64-musl": "0.26.0",
+      "@openclaw/fs-safe-win32-arm64-msvc": "0.26.0",
+      "@openclaw/fs-safe-win32-x64-msvc": "0.26.0",
       "@opentelemetry/core": "2.11.0",
       "@opentelemetry/propagator-jaeger": "2.11.0",
       "axios": "1.20.0",
@@ -149,7 +149,7 @@
   "reference": {
     "policy": {
       "dependencies": {
-        "@noxil/fs-safe": "0.26.0",
+        "@openclaw/fs-safe": "0.26.0",
         "chalk": "6.0.1",
         "json5": "2.2.3",
         "koffi": "3.3.2"
@@ -160,10 +160,10 @@
       "legacyPeerDeps": false
     },
     "requiredPackages": {
-      "@noxil/fs-safe-linux-x64-gnu": "0.26.0"
+      "@openclaw/fs-safe-linux-x64-gnu": "0.26.0"
     },
     "packages": {
-      "@noxil/fs-safe@0.26.0": {
+      "@openclaw/fs-safe@0.26.0": {
         "resolution": {
           "integrity": "sha512-tLpVEBUEcFS4YtT43DwM4R8XqPNcJxJzIb23+v8Lyj0vElEHUox2t5+4buv0OiSZ3r3EsVXe5odI3FZDZWcHqg=="
         },
@@ -413,7 +413,7 @@
           "win32"
         ]
       },
-      "@noxil/fs-safe-darwin-arm64@0.26.0": {
+      "@openclaw/fs-safe-darwin-arm64@0.26.0": {
         "resolution": {
           "integrity": "sha512-Lyt1rhoDUxCikH7CdkXzYqGdinKGZy3f8MC+D1/VAngXYIGUMSBu6AuR7pTo/vqrdyOI7vHpAW7QEDFobaG2ww=="
         },
@@ -427,7 +427,7 @@
           "darwin"
         ]
       },
-      "@noxil/fs-safe-darwin-x64@0.26.0": {
+      "@openclaw/fs-safe-darwin-x64@0.26.0": {
         "resolution": {
           "integrity": "sha512-pX8E6FW9xF1INFXyp8rSv9PQyj7LFNovhgytmZD2/EdFlG2OXu1VZ6UQfcfDOwFARtoy0bwqqgEMkQZEBFH9PA=="
         },
@@ -441,7 +441,7 @@
           "darwin"
         ]
       },
-      "@noxil/fs-safe-freebsd-arm64@0.26.0": {
+      "@openclaw/fs-safe-freebsd-arm64@0.26.0": {
         "resolution": {
           "integrity": "sha512-UNPfDJhOTArrNuKVG+a15UpKsQSH2m7ZnOl+KbKwGFHSHSrVqF0RUwBueooBbuuc+xzH1Y47HmUvQkM+T39K0Q=="
         },
@@ -455,7 +455,7 @@
           "freebsd"
         ]
       },
-      "@noxil/fs-safe-freebsd-x64@0.26.0": {
+      "@openclaw/fs-safe-freebsd-x64@0.26.0": {
         "resolution": {
           "integrity": "sha512-MSrO0yeScP6Gs2GvUTGeSAdTXJSGRtaDkwwM1LIxwc0Ja2lICUmSpAAsArOnvR7asEi+vAJ3KYlJgcHzcW3J4g=="
         },
@@ -469,7 +469,7 @@
           "freebsd"
         ]
       },
-      "@noxil/fs-safe-linux-arm64-gnu@0.26.0": {
+      "@openclaw/fs-safe-linux-arm64-gnu@0.26.0": {
         "resolution": {
           "integrity": "sha512-P78xFe+KQ9z2Tqb8p7eou22CUNbywO5qyiUS6VlfOxo5Qwpj1O1RNw2xIoPWqxGpBnK+R0OEzTT0NXCu7Nz/8g=="
         },
@@ -486,7 +486,7 @@
           "glibc"
         ]
       },
-      "@noxil/fs-safe-linux-arm64-musl@0.26.0": {
+      "@openclaw/fs-safe-linux-arm64-musl@0.26.0": {
         "resolution": {
           "integrity": "sha512-5ZHnjuW4vWZrSWI+6JDFrjc8QUcQ+1BnAjk+etnMeYhtJhnxau4Q9hJASWjvLsGcNrhHyNR4OmppRYvMxr5iwQ=="
         },
@@ -503,7 +503,7 @@
           "musl"
         ]
       },
-      "@noxil/fs-safe-linux-x64-gnu@0.26.0": {
+      "@openclaw/fs-safe-linux-x64-gnu@0.26.0": {
         "resolution": {
           "integrity": "sha512-yZC6kP/EnTAFFLuws25nCy4iS4wy1l4bDGvJRFtAcdLBl+M9FOLIWM6p/TcliezYmaezWGb1i+VgxghJ3uB/mg=="
         },
@@ -520,7 +520,7 @@
           "glibc"
         ]
       },
-      "@noxil/fs-safe-linux-x64-musl@0.26.0": {
+      "@openclaw/fs-safe-linux-x64-musl@0.26.0": {
         "resolution": {
           "integrity": "sha512-kxcOv7ANmdpHXD5PdNrRFrbcesZ04x9T4JYNV55eKDbiIgK4Xe2Uo9GmaMcGouDeTrX0Oh+subsOZtUXZnFeFg=="
         },
@@ -537,7 +537,7 @@
           "musl"
         ]
       },
-      "@noxil/fs-safe-win32-arm64-msvc@0.26.0": {
+      "@openclaw/fs-safe-win32-arm64-msvc@0.26.0": {
         "resolution": {
           "integrity": "sha512-cKUMfA1rlsimftCZrbxc1UfZ2h9u9ktoPTxY9LQkSOsTlnANVO83XBurY79rv4wq9xl4SgAppOTArP18ET7A6Q=="
         },
@@ -551,7 +551,7 @@
           "win32"
         ]
       },
-      "@noxil/fs-safe-win32-x64-msvc@0.26.0": {
+      "@openclaw/fs-safe-win32-x64-msvc@0.26.0": {
         "resolution": {
           "integrity": "sha512-kNZIpWO7ydMpVS0rFGrmux89LYakG+i/rKuxUIUeB/zK8S35MMAJKmif4w0Px4WSG/FYlxPogav0MXkvgd0/yw=="
         },
@@ -718,18 +718,18 @@
       },
       "json5@2.2.3": {},
       "chalk@6.0.1": {},
-      "@noxil/fs-safe@0.26.0": {
+      "@openclaw/fs-safe@0.26.0": {
         "optionalDependencies": {
-          "@noxil/fs-safe-darwin-arm64": "0.26.0",
-          "@noxil/fs-safe-darwin-x64": "0.26.0",
-          "@noxil/fs-safe-freebsd-arm64": "0.26.0",
-          "@noxil/fs-safe-freebsd-x64": "0.26.0",
-          "@noxil/fs-safe-linux-arm64-gnu": "0.26.0",
-          "@noxil/fs-safe-linux-arm64-musl": "0.26.0",
-          "@noxil/fs-safe-linux-x64-gnu": "0.26.0",
-          "@noxil/fs-safe-linux-x64-musl": "0.26.0",
-          "@noxil/fs-safe-win32-arm64-msvc": "0.26.0",
-          "@noxil/fs-safe-win32-x64-msvc": "0.26.0",
+          "@openclaw/fs-safe-darwin-arm64": "0.26.0",
+          "@openclaw/fs-safe-darwin-x64": "0.26.0",
+          "@openclaw/fs-safe-freebsd-arm64": "0.26.0",
+          "@openclaw/fs-safe-freebsd-x64": "0.26.0",
+          "@openclaw/fs-safe-linux-arm64-gnu": "0.26.0",
+          "@openclaw/fs-safe-linux-arm64-musl": "0.26.0",
+          "@openclaw/fs-safe-linux-x64-gnu": "0.26.0",
+          "@openclaw/fs-safe-linux-x64-musl": "0.26.0",
+          "@openclaw/fs-safe-win32-arm64-msvc": "0.26.0",
+          "@openclaw/fs-safe-win32-x64-msvc": "0.26.0",
           "jszip": "3.10.2"
         }
       },
@@ -771,34 +771,34 @@
         }
       },
       "immediate@3.0.6": {},
-      "@noxil/fs-safe-win32-x64-msvc@0.26.0": {
+      "@openclaw/fs-safe-win32-x64-msvc@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-win32-arm64-msvc@0.26.0": {
+      "@openclaw/fs-safe-win32-arm64-msvc@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-linux-x64-musl@0.26.0": {
+      "@openclaw/fs-safe-linux-x64-musl@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-linux-x64-gnu@0.26.0": {
+      "@openclaw/fs-safe-linux-x64-gnu@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-linux-arm64-musl@0.26.0": {
+      "@openclaw/fs-safe-linux-arm64-musl@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-linux-arm64-gnu@0.26.0": {
+      "@openclaw/fs-safe-linux-arm64-gnu@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-freebsd-x64@0.26.0": {
+      "@openclaw/fs-safe-freebsd-x64@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-freebsd-arm64@0.26.0": {
+      "@openclaw/fs-safe-freebsd-arm64@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-darwin-x64@0.26.0": {
+      "@openclaw/fs-safe-darwin-x64@0.26.0": {
         "optional": true
       },
-      "@noxil/fs-safe-darwin-arm64@0.26.0": {
+      "@openclaw/fs-safe-darwin-arm64@0.26.0": {
         "optional": true
       }
     }

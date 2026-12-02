@@ -3,7 +3,7 @@ import {
   acquireFileLock as acquireFsSafeFileLock,
   drainFileLockManagerForTest,
   resetFileLockManagerForTest,
-} from "@noxil/fs-safe/file-lock";
+} from "@openclaw/fs-safe/file-lock";
 import { asNullableRecord } from "@noxil/normalization-core/record-coerce";
 import {
   inspectStaleLockOwner,

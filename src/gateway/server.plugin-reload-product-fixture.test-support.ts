@@ -107,8 +107,8 @@ export async function definePluginReloadProductTest(
     assert.equal(path.resolve(databasePath), databasePath);
     assert.equal(fsSync.realpathSync(path.dirname(databasePath)), path.dirname(databasePath));
     const { resolveSecureTempRoot } = createRequire(import.meta.url)(
-      "@noxil/fs-safe/secure-temp-root",
-    ) as typeof import("@noxil/fs-safe/secure-temp-root");
+      "@openclaw/fs-safe/secure-temp-root",
+    ) as typeof import("@openclaw/fs-safe/secure-temp-root");
     assert.equal(
       resolveSecureTempRoot({
         preferredDir: "/tmp/noxil",
@@ -173,7 +173,7 @@ export async function definePluginReloadProductTest(
       // pipes and resource claims. The portable fallback is not an extinction receipt.
       if (process.platform === "win32") {
         const [{ isSupported }, { resolveManagedWindowsJobEntrypointUrl }] = await Promise.all([
-          import("@noxil/proc-safe/windows-job"),
+          import("@openclaw/proc-safe/windows-job"),
           import("../../scripts/lib/managed-windows-job-entrypoint.mts"),
         ]);
         assert(

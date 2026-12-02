@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readDirectoryIdentity } from "@noxil/fs-safe/advanced";
-import { sha256File } from "@noxil/fs-safe/durability";
-import { FsSafeError } from "@noxil/fs-safe/errors";
-import { root as createRoot } from "@noxil/fs-safe/root";
+import { readDirectoryIdentity } from "@openclaw/fs-safe/advanced";
+import { sha256File } from "@openclaw/fs-safe/durability";
+import { FsSafeError } from "@openclaw/fs-safe/errors";
+import { root as createRoot } from "@openclaw/fs-safe/root";
 import type { WorkerTaskHandler } from "@noxil/worker-runtime/worker";
 import {
   resolveSandboxFsPreparation,

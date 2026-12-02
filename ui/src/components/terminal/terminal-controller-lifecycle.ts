@@ -1,4 +1,4 @@
-import type { GhosttyTerminalController } from "@noxil/libterminal/browser";
+import type { GhosttyTerminalController } from "@openclaw/libterminal/browser";
 
 export function disposeTerminalController(
   controller: GhosttyTerminalController,

@@ -52,7 +52,7 @@ function compileFixture(root: string, entry: string[], options: Parameters<typeo
     dts: false,
     clean: false,
     treeshake: false,
-    deps: { neverBundle: ["pako", "libdeflate", "@noxil/fs-safe"] },
+    deps: { neverBundle: ["pako", "libdeflate", "@openclaw/fs-safe"] },
     outExtensions: () => ({ js: ".js" }),
     outputOptions: { entryFileNames: "[name].js", chunkFileNames: "[name].js" },
     logLevel: "silent",
@@ -1028,7 +1028,7 @@ fs.writeFileSync(path.join(output, "dist/control-ui/index.js"), "native presente
     for (const directory of ["node_modules", "ui/node_modules"]) {
       fs.rmSync(at(directory), { recursive: true, force: true });
     }
-    for (const name of ["tsx", "@noxil/fs-safe", "pako"]) {
+    for (const name of ["tsx", "@openclaw/fs-safe", "pako"]) {
       fs.mkdirSync(path.dirname(at("node_modules", name)), { recursive: true });
       fs.symlinkSync(
         fs.realpathSync(path.join(repoRoot, "node_modules", name)),
@@ -1054,7 +1054,7 @@ fs.writeFileSync(path.join(output, "dist/control-ui/index.js"), "native presente
     const { bundles } = await compileFixture(
       root,
       [...cliNames.map((name) => `scripts/${name}.mts`), "ui/vite.config.ts"],
-      { deps: { neverBundle: ["pako", "libdeflate", "@noxil/fs-safe"] } },
+      { deps: { neverBundle: ["pako", "libdeflate", "@openclaw/fs-safe"] } },
     );
     for (const bundle of bundles) {
       await bundle[Symbol.asyncDispose]();

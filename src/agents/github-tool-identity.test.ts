@@ -425,7 +425,7 @@ describe("GitHub tool identity", () => {
           import assert from "node:assert/strict";
           import fs from "node:fs/promises";
           import path from "node:path";
-          import { configureFsSafeNative } from "@noxil/fs-safe/config";
+          import { configureFsSafeNative } from "@openclaw/fs-safe/config";
           const identity = await import(process.argv[1]);
           const { drainGlobalSingletonLifecycleState } = await import(process.argv[2]);
           const [profileDir, operation] = process.argv.slice(3);

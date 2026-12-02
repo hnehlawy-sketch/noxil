@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { hasNodeErrorCode } from "@noxil/fs-safe/path";
+import { hasNodeErrorCode } from "@openclaw/fs-safe/path";
 import * as mediaMime from "@noxil/media-core/mime";
 import { saveMediaBuffer } from "noxil/plugin-sdk/media-store";
 import { createAdmittedHostCapabilityTestFixture } from "noxil/plugin-sdk/plugin-test-runtime";

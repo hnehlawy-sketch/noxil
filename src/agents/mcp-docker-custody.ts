@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { getDefaultEnvironment } from "@modelcontextprotocol/client/stdio";
 import { extractErrorCode } from "@noxil/normalization-core/error-coercion";
-import { readProcessIdentity } from "@noxil/proc-safe/identity";
+import { readProcessIdentity } from "@openclaw/proc-safe/identity";
 import { z } from "zod";
 import { resolveStateDir } from "../config/state-dir.js";
 import { formatErrorMessage } from "../infra/errors.js";

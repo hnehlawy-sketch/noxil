@@ -1,5 +1,5 @@
 import { controlUiSessionSlug, SESSION_UUID_SUFFIX_RE } from "@noxil/session-url-contract";
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import type { SessionPathTarget } from "../../app-session-route-paths.ts";
 import {

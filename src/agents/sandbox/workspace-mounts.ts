@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isNotFoundPathError } from "@noxil/fs-safe/path";
+import { isNotFoundPathError } from "@openclaw/fs-safe/path";
 import { hasErrnoCode } from "../../infra/errno.js";
 import { findExistingAncestor, root as createWorkspaceRoot } from "../../infra/fs-safe.js";
 import { isPathInside } from "../../infra/path-guards.js";

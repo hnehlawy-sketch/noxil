@@ -8,7 +8,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import {
   NOXIL_CRABLINE_CHANNEL_CAPABILITY_MATRIX_PATH,
   NOXIL_CRABLINE_PROVIDER_READINESS_PATH,
-} from "@noxil/crabline";
+} from "@openclaw/crabline";
 import { z } from "zod";
 import { createQaCrablineTransportAdapter } from "../../extensions/qa-lab/src/crabline-transport.ts";
 import { startQaGatewayRpcClient } from "../../extensions/qa-lab/src/gateway-rpc-client.ts";

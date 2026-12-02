@@ -2,12 +2,12 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { withMockedPlatform } from "../test-utils/vitest-spies.js";
 
 const { readProcessAncestry, spawnSync } = vi.hoisted(() => ({
-  readProcessAncestry: vi.fn<typeof import("@noxil/proc-safe/identity").readProcessAncestry>(),
+  readProcessAncestry: vi.fn<typeof import("@openclaw/proc-safe/identity").readProcessAncestry>(),
   spawnSync: vi.fn(),
 }));
 // mock-isolation: native ancestry would otherwise read the test host's real process tree.
-vi.mock("@noxil/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@noxil/proc-safe/identity")>()),
+vi.mock("@openclaw/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@openclaw/proc-safe/identity")>()),
   readProcessAncestry,
 }));
 vi.mock("node:child_process", async (importOriginal) => ({

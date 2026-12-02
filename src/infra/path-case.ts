@@ -1,7 +1,7 @@
 // Shares path-local case observations and keeps Noxil's fallback policy.
-import { probePathCaseInsensitiveSync } from "@noxil/fs-safe/advanced";
+import { probePathCaseInsensitiveSync } from "@openclaw/fs-safe/advanced";
 
-export { probePathCaseInsensitiveSync as tryResolvePathCaseInsensitive } from "@noxil/fs-safe/advanced";
+export { probePathCaseInsensitiveSync as tryResolvePathCaseInsensitive } from "@openclaw/fs-safe/advanced";
 
 export function swapAsciiCase(value: string): string {
   return value.replace(/[A-Za-z]/g, (char) => {

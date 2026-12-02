@@ -1,5 +1,5 @@
 import { isHttpUrl } from "@noxil/net-policy/url-protocol";
-import { normalizeRouteBasePath } from "@noxil/uirouter";
+import { normalizeRouteBasePath } from "@openclaw/uirouter";
 import {
   CONTROL_UI_BOOTSTRAP_CONFIG_PATH,
   CONTROL_UI_BOOTSTRAP_CONFIG_ATTRIBUTE,

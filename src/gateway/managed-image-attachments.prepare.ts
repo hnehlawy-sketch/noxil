@@ -1,5 +1,5 @@
 import path from "node:path";
-import { sanitizeUntrustedFileName } from "@noxil/fs-safe/advanced";
+import { sanitizeUntrustedFileName } from "@openclaw/fs-safe/advanced";
 import { mimeTypeFromFilePath } from "@noxil/media-core/mime";
 import { hasHttpUrlPrefix } from "@noxil/net-policy/url-protocol";
 import type { ReplyMediaAttachment, ReplyPayload } from "../auto-reply/reply-payload.js";

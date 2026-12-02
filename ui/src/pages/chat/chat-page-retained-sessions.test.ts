@@ -2,7 +2,7 @@
 /* @vitest-environment-options {"url":"http://chat-page-retained.test/"} */
 
 import { expectDefined } from "@noxil/normalization-core";
-import { createRouter } from "@noxil/uirouter";
+import { createRouter } from "@openclaw/uirouter";
 import {
   afterEach,
   beforeEach,

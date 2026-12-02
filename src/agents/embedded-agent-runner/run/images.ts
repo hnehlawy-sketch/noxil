@@ -1,5 +1,5 @@
 import path from "node:path";
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@noxil/fs-safe/advanced";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@openclaw/fs-safe/advanced";
 import { MAX_VIDEO_BYTES } from "@noxil/media-core/constants";
 import { normalizeMimeType } from "@noxil/media-core/mime";
 import { asNonArrayRecord } from "@noxil/normalization-core/record-coerce";

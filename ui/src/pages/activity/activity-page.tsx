@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@noxil/uirouter";
+import type { RouteLocation } from "@openclaw/uirouter";
 import { createEffect } from "solid-js";
 import { useApplication } from "../../lib/reactive/context.ts";
 import { createActivityPageState } from "./activity-page-state.ts";

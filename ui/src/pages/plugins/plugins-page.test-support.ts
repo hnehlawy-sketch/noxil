@@ -1,4 +1,4 @@
-import { createRouter, type RouteLocation } from "@noxil/uirouter";
+import { createRouter, type RouteLocation } from "@openclaw/uirouter";
 import { createComponent, createSignal, flush } from "solid-js";
 import { onTestFinished, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

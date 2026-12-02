@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { closeSync, fstatSync } from "node:fs";
 import path from "node:path";
-import { readFileWindowFullySync } from "@noxil/fs-safe/advanced";
+import { readFileWindowFullySync } from "@openclaw/fs-safe/advanced";
 import type { FeatureInvocationContext } from "noxil/plugin-sdk/feature-plugin";
 import {
   describeRootFileOpenFailure,

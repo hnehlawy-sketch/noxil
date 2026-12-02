@@ -25,9 +25,9 @@ import { readWorkerCellPackageIdentity } from "./worker-cell-package.mjs";
 
 const currentRoots = [
   "@clack/prompts",
-  "@noxil/fs-safe",
-  "@noxil/proc-safe",
-  "@noxil/proxyline",
+  "@openclaw/fs-safe",
+  "@openclaw/proc-safe",
+  "@openclaw/proxyline",
   "chalk",
   "commander",
   "dotenv",
@@ -46,7 +46,7 @@ const currentRoots = [
   "ws",
   "yaml",
 ];
-const historicalRoots = ["@noxil/fs-safe", "chalk", "json5", "koffi"];
+const historicalRoots = ["@openclaw/fs-safe", "chalk", "json5", "koffi"];
 const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 
 function prepareInstalledTerminalDependencyReference(role: "current" | "historical") {
@@ -94,7 +94,7 @@ function prepareInstalledTerminalDependencyReference(role: "current" | "historic
   const overrides = readNpmLockOverrides(selected, source);
   const normalized = packageJsonForNpmLock(selected, overrides);
   const requiredPackages = {
-    "@noxil/fs-safe-linux-x64-gnu": role === "current" ? "0.27.1" : "0.26.0",
+    "@openclaw/fs-safe-linux-x64-gnu": role === "current" ? "0.27.1" : "0.26.0",
   };
   // Bind the reviewed allowed resolved closure, not unrelated workspace rules
   // or pnpm placement. Actual npm edges and content qualify each installation.

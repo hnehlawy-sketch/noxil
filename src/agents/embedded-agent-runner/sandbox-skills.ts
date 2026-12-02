@@ -3,7 +3,7 @@
  * copies instead of reusing host-path snapshots.
  */
 import path from "node:path";
-import { isPathRelativeEscape } from "@noxil/fs-safe/path";
+import { isPathRelativeEscape } from "@openclaw/fs-safe/path";
 import { indexFirstByKey } from "../../shared/dedupe-by-key.js";
 import { MATERIALIZED_SANDBOX_SKILLS_WORKSPACE_PARTS } from "../../shared/sandbox-workspace-paths.js";
 import { resolveExplicitSkillSelectionFileHost } from "../../skills/discovery/skill-command-provenance.js";

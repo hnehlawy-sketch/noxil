@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@noxil/uirouter";
+import type { RouteLoaderOptions } from "@openclaw/uirouter";
 
 export function createRouteLoaderOptions(
   location: RouteLoaderOptions["location"],

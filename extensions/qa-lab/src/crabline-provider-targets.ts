@@ -3,7 +3,7 @@ import type {
   NoxilCrablineInbound,
   NoxilCrablineInboundInput,
   StartedNoxilCrablineCorrelatedAdapter,
-} from "@noxil/crabline";
+} from "@openclaw/crabline";
 import {
   parseQaTarget,
   type QaBusInboundMessageInput,

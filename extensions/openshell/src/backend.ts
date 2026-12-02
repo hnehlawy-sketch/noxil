@@ -5,8 +5,8 @@ import path from "node:path";
 import {
   movePathWithCopyFallback,
   type MovePathPublicationReceipt,
-} from "@noxil/fs-safe/atomic";
-import { GUEST_FILESYSTEM_PYTHON } from "@noxil/fs-safe/guest";
+} from "@openclaw/fs-safe/atomic";
+import { GUEST_FILESYSTEM_PYTHON } from "@openclaw/fs-safe/guest";
 import { createDeferred } from "noxil/plugin-sdk/extension-shared";
 import { enqueueKeyedTask } from "noxil/plugin-sdk/keyed-async-queue";
 import { lstatIfExists } from "noxil/plugin-sdk/path-existence-runtime";
