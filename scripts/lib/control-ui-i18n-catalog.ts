@@ -84,6 +84,7 @@ import { registerModelStoreEnglish } from "../../ui/src/i18n/locales/en-model-st
 import { registerEngineEnglish } from "../../ui/src/i18n/locales/en-engine.ts";
 import { registerOverviewEnglish } from "../../ui/src/i18n/locales/en-overview.ts";
 import { registerBrowserAgentEnglish } from "../../ui/src/i18n/locales/en-browser-agent.ts";
+import { registerFallbacksEnglish } from "../../ui/src/i18n/locales/en-fallbacks.ts";
 import { registerVoiceEnglish } from "../../ui/src/i18n/locales/en-voice.ts";
 import { registerPortalsEnglish } from "../../ui/src/i18n/locales/en-portals.ts";
 import { registerConnectorsEnglish } from "../../ui/src/i18n/locales/en-connectors.ts";
@@ -241,6 +242,7 @@ const sourceFiles = [
   "en-overview.ts",
   "en-browser-agent.ts",
   "en-voice.ts",
+  "en-fallbacks.ts",
   "en-model-store.ts",
   "en-metering.ts",
   "en-connectors.ts",
@@ -808,6 +810,7 @@ export function loadControlUiSourceCatalog(): TranslationMap {
     registerOverviewEnglish.catalog,
     registerBrowserAgentEnglish.catalog,
     registerVoiceEnglish.catalog,
+    registerFallbacksEnglish.catalog,
     registerModelStoreEnglish.catalog,
     registerMeteringEnglish.catalog,
     registerConnectorsEnglish.catalog,
