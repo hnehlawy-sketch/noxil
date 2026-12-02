@@ -140,7 +140,7 @@ it.each([
   ["/ui/settings/plugins/discover?query=calendar#featured", "/ui/plugins?query=calendar#featured"],
   [
     "/ui/plugins/ch_QG9wZW5jbGF3L2xpbmVhcg?probe=1#catalog",
-    "/ui/plugins/noxil/linear?probe=1#catalog",
+    "/ui/plugins/openclaw/linear?probe=1#catalog",
   ],
 ])("canonicalizes bookmark and history entry %s", async (requestedUrl, expectedUrl) => {
   const location = (url: string) => {

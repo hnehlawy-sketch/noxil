@@ -336,9 +336,9 @@ describe("Route path contracts", () => {
     [memoryTabFromPath, "/settings/memory/dreams/extra", ""],
     [routeIdFromPath, "/settings/memory/unknown", ""],
     [routeIdFromPath, "/settings/memory/dreams/extra", ""],
-    [pluginCatalogIdFromPath, "/plugins/noxil/linear/extra", ""],
-    [pluginCatalogIdFromPath, "/plugins/noxil/%2Flinear", ""],
-    [pluginCatalogIdFromPath, "/plugins/noxil/..", ""],
+    [pluginCatalogIdFromPath, "/plugins/openclaw/linear/extra", ""],
+    [pluginCatalogIdFromPath, "/plugins/openclaw/%2Flinear", ""],
+    [pluginCatalogIdFromPath, "/plugins/openclaw/..", ""],
     [pluginSettingsIdFromPath, "/settings/plugins/discover", ""],
     [pluginSettingsIdFromPath, "/settings/plugins/calendar/extra", ""],
     [templateCatalogPackageNameFromPath, "/templates/@noxil/workflow-operator/extra", ""],
@@ -402,8 +402,8 @@ describe("Route path contracts", () => {
 
   it("maps readable catalog links to the unchanged identity", () => {
     const id = "ch_QG9wZW5jbGF3L2xpbmVhcg";
-    expect(pathForPluginCatalogEntry(id)).toBe("/plugins/noxil/linear");
-    expect(pluginCatalogIdFromPath("/plugins/noxil/linear")).toBe(id);
+    expect(pathForPluginCatalogEntry(id)).toBe("/plugins/openclaw/linear");
+    expect(pluginCatalogIdFromPath("/plugins/openclaw/linear")).toBe(id);
     expect(pluginCatalogIdFromPath("/plugins/" + id)).toBe(id);
     expect(pathForPluginCatalogEntry("local_bGluZWFy")).toBe("/plugins/local_bGluZWFy");
     expect(pathForPluginCatalogEntry("ch_bWF0cml4")).toBe("/plugins/ch_bWF0cml4");

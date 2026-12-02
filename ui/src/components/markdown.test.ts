@@ -228,8 +228,8 @@ describe("toSanitizedMarkdownHtml", () => {
     [
       "keeps readable plugin links internal while preserving nested plugin docs",
       "/control",
-      "[catalog](/plugins/noxil/linear) [mounted](/control/plugins/noxil/linear) [migration](/plugins/sdk-migration/how-to-migrate?tab=setup#config) [reference](/plugins/reference/diffs)",
-      '<p><a href="/plugins/noxil/linear" data-app-route="">catalog</a> <a href="/control/plugins/noxil/linear" data-app-route="">mounted</a> <a href="https://docs.noxil.invalid/plugins/sdk-migration/how-to-migrate?tab=setup#config" rel="noreferrer noopener" target="_blank">migration</a> <a href="https://docs.noxil.invalid/plugins/reference/diffs" rel="noreferrer noopener" target="_blank">reference</a></p>\n',
+      "[catalog](/plugins/openclaw/linear) [mounted](/control/plugins/openclaw/linear) [migration](/plugins/sdk-migration/how-to-migrate?tab=setup#config) [reference](/plugins/reference/diffs)",
+      '<p><a href="/plugins/openclaw/linear" data-app-route="">catalog</a> <a href="/control/plugins/openclaw/linear" data-app-route="">mounted</a> <a href="https://docs.noxil.invalid/plugins/sdk-migration/how-to-migrate?tab=setup#config" rel="noreferrer noopener" target="_blank">migration</a> <a href="https://docs.noxil.invalid/plugins/reference/diffs" rel="noreferrer noopener" target="_blank">reference</a></p>\n',
     ],
   ])("%s", (_, basePath, source, expected) => {
     expect(withControlUiBasePath(basePath, () => toSanitizedMarkdownHtml(source))).toBe(expected);
