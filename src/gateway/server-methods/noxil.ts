@@ -654,7 +654,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
     if (!entry) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "unknown curated model id", { details: { code: "not_found" } }));
     try {
       const installs = getNoxilModelInstalls();
-      const existing = installs.get(id);
+      const existing = installs.get(id ?? "");
       if (existing) return respond(true, { install: existing, alreadyInstalled: true });
       const token = await resolveProviderKey("huggingface");
       const dest = installs.destPath(entry);
@@ -767,7 +767,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
     if (!connector) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "unknown connector", { details: { code: "not_found" } }));
     try {
       const scope = memoryScopeForClient(client);
-      const saved = getNoxilConnectorState().get(scope, id);
+      const saved = getNoxilConnectorState().get(scope, id ?? "");
       const token = await resolveProviderKey(connector.keyProvider);
       if (token === null) throw new NoxilConnectorError("auth", `no key saved under "${connector.keyProvider}"`);
       const result = await verifyConnector(connector, token, saved?.extra);
@@ -887,13 +887,13 @@ export const noxilHandlers: GatewayRequestHandlers = {
   "noxil.autonomy.approve": async ({ params, respond, client }) => {
     const approvalId = str(params, "approvalId");
     try {
-      respond(true, { approval: getNoxilAutonomyStore().resolveApproval(memoryScopeForClient(client), approvalId, "approved") });
+      respond(true, { approval: getNoxilAutonomyStore().resolveApproval(memoryScopeForClient(client), approvalId ?? "", "approved") });
     } catch (e) { autonomyFail(respond, e); }
   },
   "noxil.autonomy.deny": async ({ params, respond, client }) => {
     const approvalId = str(params, "approvalId");
     try {
-      respond(true, { approval: getNoxilAutonomyStore().resolveApproval(memoryScopeForClient(client), approvalId, "denied") });
+      respond(true, { approval: getNoxilAutonomyStore().resolveApproval(memoryScopeForClient(client), approvalId ?? "", "denied") });
     } catch (e) { autonomyFail(respond, e); }
   },
   "noxil.autonomy.audit": async ({ params, respond, client }) => {
