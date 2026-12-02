@@ -183,6 +183,7 @@ export function ConnectorsPage() {
     }
   };
 
+  const toggleConnector = (c: ConnectorEntry) => {
     setSecret("");
     setOpenConnector(openConnector() === c.id ? null : c.id);
   };
