@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Unit test for the codemod: catalog route slug and external scoped packages stay, brand strings change.
+Usage: python3 noxil-devops/noxil-codemod-test.py"""
+import os, subprocess, tempfile, unittest
+HERE = os.path.dirname(os.path.abspath(__file__))
+CODEMOD = os.path.join(HERE, 'noxil-codemod-v2.2.py')
+class CodemodTest(unittest.TestCase):
+    def test_catalog_slug_and_externals_kept(self):
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.check_call(['git', '-C', d, *a], stdout=subprocess.DEVNULL)
+            git('init', '-q')
+            src = ('const a = "/plugins/openclaw/linear";\n'
+                   'const b = "/ui/plugins/openclaw/linear?x=1#catalog";\n'
+                   'import x from "@openclaw/uirouter";\n'
+                   'const c = "OpenClaw runs openclaw";\n')
+            open(os.path.join(d, 'a.test.ts'), 'w').write(src)
+            git('add', '-A')
+            subprocess.check_call(['python3', CODEMOD, d], stdout=subprocess.DEVNULL)
+            out = open(os.path.join(d, 'a.test.ts')).read()
+            self.assertIn('"/plugins/openclaw/linear"', out)
+            self.assertIn('/ui/plugins/openclaw/linear?x=1#catalog', out)
+            self.assertIn('@openclaw/uirouter', out)
+            self.assertIn('Noxil runs noxil', out)
+            subprocess.check_call(['python3', CODEMOD, d], stdout=subprocess.DEVNULL)
+            self.assertEqual(out, open(os.path.join(d, 'a.test.ts')).read())  # idempotent
+if __name__ == '__main__': unittest.main()

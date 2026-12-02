@@ -34,6 +34,10 @@ SCOPED = re.compile(r'@(openclaw|clawdbot|moltbot|noxil)(/|__)([A-Za-z0-9_-]+(?:
 EXTERNALS = ('fs-safe', 'proc-safe', 'proxyline', 'crabline', 'libterminal', 'uirouter', 'lobster', 'iroh-node')
 def _is_external(name):
     return any(name == e or name.startswith(e + '-') or name.startswith(e + '.') for e in EXTERNALS)
+# v2.4: the readable plugin-catalog route slug /plugins/openclaw/<name> is the unchanged upstream
+# catalog identity (its id is base64 of "@openclaw/<name>", which the codemod cannot rewrite), so it is
+# never renamed. Without this, route fixtures say /plugins/noxil/... while the code emits openclaw.
+CATALOG_SLUG = re.compile(r'plugins/openclaw/(?=[A-Za-z0-9_%.-])')
 URLHOST = re.compile(r'(https?://(?:[A-Za-z0-9-]+\.)*(?:noxil|noxhub))\.(?:bot|dev|ai|org|com|app|io|net|sh|xyz|cloud|chat|co)\b')
 def conv(s):
     prot = []
@@ -44,6 +48,7 @@ def conv(s):
             return m.group(0)
         prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
     s = SCOPED.sub(hold, s)
+    s = CATALOG_SLUG.sub(lambda m: (prot.append(m.group(0)), '\x00%d\x00' % (len(prot) - 1))[1], s)
     for a, b in PRE: s = s.replace(a, b)
     # v2.1: any URL host that ends in noxil/noxhub plus a real TLD becomes .invalid (we own none of them).
     s = URLHOST.sub(lambda m: m.group(1) + '.invalid', s)
