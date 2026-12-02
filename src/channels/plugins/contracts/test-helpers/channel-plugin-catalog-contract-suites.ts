@@ -171,7 +171,6 @@ export function describeChannelPluginCatalogEntriesContract() {
           env: {
             ...process.env,
             NOXIL_STATE_DIR: stateDir,
-            NOXIL_STATE_DIR: undefined,
             NOXIL_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
           },
         }),

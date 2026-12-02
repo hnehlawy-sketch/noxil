@@ -1,4 +1,4 @@
-import { NOXIL_MEMORY_KINDS, type NoxilMemoryDraft, type NoxilMemoryKind, type NoxilMemoryPatch, type NoxilMemoryRecord, type NoxilMemoryStore } from "./store.js";
+import { NOXIL_MEMORY_KINDS, type NoxilMemoryDraft, type NoxilMemoryKind, type NoxilMemoryPatch, type NoxilMemoryRecord } from "./store.js";
 
 /** Validation and the write/read operations the gateway methods expose. */
 

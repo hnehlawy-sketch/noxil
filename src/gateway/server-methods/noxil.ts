@@ -63,6 +63,7 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { GatewayRequestHandlers } from "./types.js";
+import type { RespondFn } from "./response-types.js";
 
 // Sync credentials live in the same key manager as provider keys, under reserved ids hidden from keys.list.
 const SYNC_IDS = { session: "noxil-sync-session", passphrase: "noxil-sync-passphrase" } as const;
@@ -78,7 +79,7 @@ async function syncClient() {
   };
   return { client: createSyncClient({ baseUrl: url, secrets }) };
 }
-function syncFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function syncFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilSyncError) {
     return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, `sync: ${e.code}`, { details: { code: e.code, ...(e.serverVersion !== undefined ? { version: e.serverVersion } : {}) } }));
   }
@@ -86,11 +87,11 @@ function syncFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: u
 }
 const COLLECTION = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 // Coding workspace: confined file operations inside an agent's workspace directory (see src/noxil/workspace/ops.ts).
-type WsCtx = { respond: (ok: boolean, p?: unknown, e?: unknown) => void; context: { getRuntimeConfig: () => never } };
+type WsCtx = { respond: RespondFn; context: { getRuntimeConfig: () => never } };
 async function withWorkspace(opts: { params: unknown; respond: WsCtx["respond"]; context: unknown }, fn: (root: string, p: Record<string, unknown>) => Promise<unknown>) {
   const p = ((opts.params ?? {}) as Record<string, unknown>);
   try {
-    const cfg = (opts.context as WsCtx["context"]).getRuntimeConfig();
+    const cfg = (opts.context as unknown as WsCtx["context"]).getRuntimeConfig();
     const raw = typeof p.agentId === "string" && p.agentId ? p.agentId : resolveDefaultAgentId(cfg);
     const agentId = resolveConfiguredAgentIdOrRespondError(raw, cfg, opts.respond);
     if (!agentId) return;
@@ -269,7 +270,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
       respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "invalid noxil.fallbacks.get params: agentId required", { details: { code: "invalid_params" } }));
       return;
     }
-    const cfg = (context as WsCtx["context"]).getRuntimeConfig();
+    const cfg = (context as unknown as WsCtx["context"]).getRuntimeConfig();
     if (!noxilAgentExists(cfg, rawAgentId)) {
       respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `agent "${rawAgentId}" not found`, { details: { code: "not_found" } }));
       return;
@@ -287,7 +288,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
       }
       throw e;
     }
-    const cfg = (context as WsCtx["context"]).getRuntimeConfig();
+    const cfg = (context as unknown as WsCtx["context"]).getRuntimeConfig();
     if (!noxilAgentExists(cfg, chain.agentId)) {
       respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `agent "${chain.agentId}" not found`, { details: { code: "not_found" } }));
       return;
@@ -317,7 +318,7 @@ export const noxilHandlers: GatewayRequestHandlers = {
     }
     const rawTimeout = typeof p.timeoutMs === "number" && Number.isFinite(p.timeoutMs) ? Math.floor(p.timeoutMs) : 20_000;
     const timeoutMs = Math.min(60_000, Math.max(5_000, rawTimeout));
-    const cfg = (context as WsCtx["context"]).getRuntimeConfig();
+    const cfg = (context as unknown as WsCtx["context"]).getRuntimeConfig();
     if (!noxilAgentExists(cfg, rawAgentId)) {
       respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `agent "${rawAgentId}" not found`, { details: { code: "not_found" } }));
       return;
@@ -1032,14 +1033,14 @@ function providerWire(r: NoxilProviderRecord) {
   };
 }
 
-function registryFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function registryFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilRegistryError) {
     return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `providers: ${e.message}`, { details: { code: e.code } }));
   }
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "providers: registry unavailable"));
 }
 
-function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function routerFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilRouterError) {
     const code = e.code === "invalid_params" ? ErrorCodes.INVALID_REQUEST : ErrorCodes.UNAVAILABLE;
     return respond(false, undefined, errorShape(code, `router: ${e.message}`, { details: { code: e.code, ...(e.attempts ? { attempts: e.attempts } : {}) } }));
@@ -1048,7 +1049,7 @@ function routerFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e:
 }
 
 /** Record completion usage for metering (46632133). Local providers (costTier 0) count as free. */
-function engineFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function engineFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilEngineError) {
     const code = e.code === "not_available" || e.code === "failed" ? ErrorCodes.UNAVAILABLE : ErrorCodes.INVALID_REQUEST;
     return respond(false, undefined, errorShape(code, `engine: ${e.message}`, { details: { code: e.code } }));
@@ -1070,14 +1071,14 @@ function recordUsage(scope: string, result: { providerId: string; model: string;
   });
 }
 
-function autonomyFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function autonomyFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilAutonomyError) {
     return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `autonomy: ${e.message}`, { details: { code: e.code } }));
   }
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "autonomy: failed"));
 }
 
-function connectorFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function connectorFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilConnectorError) {
     const code = e.code === "network" ? ErrorCodes.UNAVAILABLE : ErrorCodes.INVALID_REQUEST;
     return respond(false, undefined, errorShape(code, `connector: ${e.message}`, { details: { code: e.code } }));
@@ -1085,7 +1086,7 @@ function connectorFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void,
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "connector: failed"));
 }
 
-function evalFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function evalFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilEvalError) {
     const code = e.code === "too_large" ? ErrorCodes.UNAVAILABLE : ErrorCodes.INVALID_REQUEST;
     return respond(false, undefined, errorShape(code, `evals: ${e.message}`, { details: { code: e.code } }));
@@ -1146,7 +1147,7 @@ async function ragActiveEmbedder(scope: string, sourceId?: string): Promise<{ em
   };
 }
 
-function ragFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: unknown) {
+function ragFail(respond: RespondFn, e: unknown) {
   if (e instanceof NoxilRagError) {
     return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `rag: ${e.message}`, { details: { code: e.code } }));
   }
@@ -1156,7 +1157,7 @@ function ragFail(respond: (ok: boolean, p?: unknown, e?: unknown) => void, e: un
   return respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "rag: failed"));
 }
 
-type MemoryCtx = { respond: (ok: boolean, p?: unknown, e?: unknown) => void; client?: { authenticatedUserId?: string | null } | null };
+type MemoryCtx = { respond: RespondFn; client?: { authenticatedUserId?: string | null } | null };
 
 /** Open the memory store, resolve the caller's scope, run fn, map errors to gateway error shapes. */
 function withMemory(opts: { params: unknown; respond: MemoryCtx["respond"]; client?: MemoryCtx["client"] }, fn: (store: ReturnType<typeof getNoxilMemoryStore>, scope: string, p: Record<string, unknown>) => unknown): void {
