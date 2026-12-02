@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Onboarding
-    url: https://community.noxil.invalid/
-    about: "For official Noxil support with onboarding and setup, visit community.noxil.invalid."
-  - name: Support
-    url: https://community.noxil.invalid/
-    about: "For official Noxil support, visit community.noxil.invalid."
+  - name: Security vulnerability
+    url: https://github.com/hnehlawy-sketch/noxil/security/advisories/new
+    about: "Report vulnerabilities privately. Do not open a public issue."

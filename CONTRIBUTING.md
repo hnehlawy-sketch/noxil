@@ -1,27 +1,24 @@
 # Contributing to Noxil
 
-Welcome to the lobster tank! 🌙
+Welcome! 🌙
 
 ## Quick Links
 
 - **GitHub:** https://github.com/hnehlawy-sketch/noxil
 - **Vision:** [`VISION.md`](VISION.md)
-- **Support:** https://community.noxil.invalid/
-- **Discord:** https://noxil.invalid/discord?from=github-noxil-contributing
-- **X/Twitter:** [@noxil](https://x.com/noxil)
+- **Issues:** https://github.com/hnehlawy-sketch/noxil/issues
 
 ## Maintainers
 
-The current Noxil team and Core Maintainers are listed on the
-Noxil people page: https://www.noxil.invalid/people
+Noxil is maintained by Hani Nehlawi ([@hnehlawy-sketch](https://github.com/hnehlawy-sketch)).
 
 ## How to Contribute
 
 1. **Bugs & small fixes** → Open a PR!
-2. **New features / architecture** → Start a [GitHub Issue](https://github.com/hnehlawy-sketch/noxil/issues/new/choose) or ask in Discord first. Most features are not accepted and should be third party plugins instead using our plugin SDK.
+2. **New features / architecture** → Start a [GitHub Issue](https://github.com/hnehlawy-sketch/noxil/issues/new/choose). Most features are not accepted and should be third party plugins instead using our plugin SDK.
 3. **Refactor-only PRs** → Don't open a PR. We are not accepting refactor-only changes unless a maintainer explicitly asks for them as part of a concrete fix.
 4. **Test/CI-only PRs for known `main` failures** → Don't open a PR. The Maintainer team is already tracking those failures, and PRs that only tweak tests or CI to chase them will be closed unless they are required to validate a new fix.
-5. **Questions and setup help** → [Official Noxil support](https://community.noxil.invalid/)
+5. **Questions and setup help** → [GitHub issue](https://github.com/hnehlawy-sketch/noxil/issues/new/choose)
 
 ## Issue, PR, and Contact Routing
 
@@ -31,8 +28,8 @@ Start from this routing map before creating GitHub items:
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Product bug, regression, crash, or behavior defect       | [Bug report](https://github.com/hnehlawy-sketch/noxil/issues/new?template=bug_report.yml)                            | Repro steps, expected vs actual behavior, version, OS, model/provider route when relevant, logs/screenshots, impact |
 | Documentation bug or missing/contradictory docs          | [Docs bug report](https://github.com/hnehlawy-sketch/noxil/issues/new?template=docs_bug_report.yml)                  | Affected docs path or URL, verification steps, expected docs content, actual docs content, impact, evidence         |
-| New feature, architecture change, or product improvement | [Feature request](https://github.com/hnehlawy-sketch/noxil/issues/new?template=feature_request.yml) or Discord first | Problem, proposed solution, alternatives, impact, examples or prior art                                             |
-| Onboarding, setup help, or general support question      | [Official Noxil support](https://community.noxil.invalid/)                                                      | Do not open a GitHub issue unless there is a concrete product defect or docs gap                                    |
+| New feature, architecture change, or product improvement | [Feature request](https://github.com/hnehlawy-sketch/noxil/issues/new?template=feature_request.yml) | Problem, proposed solution, alternatives, impact, examples or prior art                                             |
+| Onboarding, setup help, or general support question      | [GitHub issue](https://github.com/hnehlawy-sketch/noxil/issues/new/choose)                                      | Do not open a GitHub issue unless there is a concrete product defect or docs gap                                    |
 | Security vulnerability                                   | See [Report a Vulnerability](#report-a-vulnerability) below                                                      | Do not file public issues for private security reports                                                              |
 | PR for an existing or newly filed issue                  | Use the [PR template](.github/pull_request_template.md)                                                          | Visible `Closes #<issue>` or `Related: #<issue>`, problem, shipped solution, user impact, validation evidence       |
 
@@ -44,7 +41,7 @@ Do not guess who to tag. Let issue forms, labels/automation, and `.github/CODEOW
 
 We cap at **20 open PRs per author**. If you exceed this, the `r: too-many-prs` label is added and your PR is auto-closed. This is a hard limit.
 
-For coordinated change sets that genuinely need more than 20 PRs, join the **#clawtributors** channel in Discord and talk to maintainers first.
+For coordinated change sets that genuinely need more than 20 PRs, open an issue and talk to the maintainer first.
 
 ## Source dependencies
 
@@ -134,8 +131,7 @@ permissions receive a security-review notice with the affected files and review
 guidance. For sensitive product changes, a PR author with a GitHub user account and
 repository `maintain` or `admin` access needs no additional security approval.
 Other authors need a command comment from a user with either role. Dependency
-changes generally require a repository admin or an active member of
-`@noxil/noxil-secops`, either as the PR author or as the command approver:
+changes generally require a repository admin or the repository owner, either as the PR author or as the command approver:
 
 - `/allow-security-sensitive-change` for sensitive product changes.
 - `/allow-dependencies-change` from a repository admin or SecOps member for dependency changes that require approval.
@@ -260,23 +256,7 @@ you'd like to work on it.
 
 ## Maintainers
 
-We're selectively expanding the maintainer team.
-If you're an experienced contributor who wants to help shape Noxil's direction — whether through code, docs, or community — we'd like to hear from you.
-
-Being a maintainer is a responsibility, not an honorary title. We expect active, consistent involvement — triaging issues, reviewing PRs, and helping move the project forward.
-
-Still interested? Email contributing@noxil.invalid with:
-
-- Links to your PRs on Noxil (if you don't have any, start there first)
-- Links to open source projects you maintain or actively contribute to
-- Your GitHub, Discord, and X/Twitter handles
-- A brief intro: background, experience, and areas of interest
-- Languages you speak and where you're based
-- How much time you can realistically commit
-
-We welcome people across all skill sets — engineering, documentation, community management, and more.
-We review every human-only-written application carefully and add maintainers slowly and deliberately.
-Please allow a few weeks for a response.
+Noxil currently has a single maintainer. If you would like to help more, open an issue to start the conversation.
 
 ## Report a Vulnerability
 

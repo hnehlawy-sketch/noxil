@@ -6,29 +6,16 @@ This policy does two things: it gives researchers a clear disclosure path, and i
 
 The fastest useful reports show a current, reproducible boundary bypass with demonstrated impact. Scanner output, prompt-injection-only chains, or reports that rely on hostile users sharing one trusted gateway are usually not security vulnerabilities under this model.
 
-Security work is shared across a number of Noxil maintainers, including engineers and security researchers from organizations such as NVIDIA and Tencent. See the [maintainer list](CONTRIBUTING.md#maintainers).
-
 ## Shared Agents
 
 Anyone who can operate an agent can make it do anything that agent can do. Session ownership, visibility, and presence are usability features, not security boundaries. Turn attribution is best-effort because steering can merge input into an active turn. Use separate agents or separate gateway/host trust boundaries when operators need real isolation.
 
 ## Report a Security Issue
 
-Report vulnerabilities directly to the repository where the issue lives:
-
-- **Core CLI and gateway** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil)
-- **macOS desktop app** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil) (apps/macos)
-- **iOS app** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil) (apps/ios)
-- **Android app** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil) (apps/android)
-- **NoxHub** — [noxil/noxhub](https://github.com/hnehlawy-sketch/noxhub)
-
-For issues that don't fit a specific repo, or if you're unsure, email **[security@noxil.invalid](mailto:security@noxil.invalid)** and we'll route it.
-
 For Noxil core issues, submit through a private [GitHub Security Advisory](https://github.com/hnehlawy-sketch/noxil/security/advisories/new). Do not open a public issue or PR that discloses an unpatched vulnerability, exploit path, secret, or security-sensitive proof of concept.
 
 Maintainers may close, hide, delete, or otherwise take down public issues and PRs that disclose vulnerabilities or active security issues. We will redirect those reports through the private disclosure process so the issue can be triaged and fixed without giving attackers a public playbook.
 
-For full reporting instructions see our [Trust page](https://trust.noxil.invalid).
 For maintainer response workflow, see the [incident response plan](docs/security/incident-response.md).
 
 Noxil does not currently run a paid bug bounty program. Please still disclose responsibly so we can fix real issues quickly. The best way to help the project right now is to send high-signal reports and, when practical, focused PRs.

@@ -16,7 +16,6 @@ The goal: a personal assistant that is easy to use, supports a wide range of pla
 
 Noxil is a great personal assistant and a great team assistant.
 A personal install is yours alone; a shared Gateway is a place people work together, so the same session can carry several humans, their credit, and their history.
-We build Noxil with Noxil on [team.noxil.invalid](https://team.noxil.invalid), and we sometimes invite visitors there.
 
 Run Noxil locally or on your own infrastructure.
 Hosted services and shared sign-in should simplify setup and account linking, but stay optional.
@@ -81,7 +80,7 @@ Privacy follows the same default rule.
 Noxil sends no tracking identifiers to the project. Usage analytics and telemetry attribution require operator opt-in, except for the bounded update checks and update-outcome reports described below.
 This rule governs what leaves your install. It is not a rule about shared Gateways: when you join a team Gateway, the people you share it with see the work you do there, and features like Git co-author credit exist to attribute that work to you.
 The setup wizard offers optional anonymous feature statistics, with no selected by default. Update checks and bounded terminal update-outcome reports are on by default under the existing update-request controls: `update.checkOnStart: false` or `NOXIL_NO_AUTO_UPDATE=1` disables both. Feature-statistics opt-out and `DO_NOT_TRACK` do not disable these update requests. Outcomes contain release versions and fixed platform, installation, timing-bucket, verification, and failure categories, never identifiers, raw logs, or diagnostic prose. An outcome payload is sent only after the configured receiver advertises support for isolated outcome storage.
-See [Usage telemetry and update checks](https://docs.noxil.invalid/gateway/telemetry).
+See the inherited docs on usage telemetry and update checks (being updated for Noxil).
 
 ## Plugins & Memory
 
