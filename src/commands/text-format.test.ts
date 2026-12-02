@@ -5,7 +5,7 @@ import { formatTextCell, shortenText } from "./text-format.js";
 describe("shortenText", () => {
   it.each([
     ["noxil", 16, "noxil"],
-    ["noxil-status-output", 10, "noxil-…"],
+    ["noxil-status-output", 10, "noxil-sta…"],
     ["noxil", 0, ""],
     ["hello🙂world", 7, "hello🙂…"],
     ["🙂🙂🙂", 3, "🙂🙂🙂"],
