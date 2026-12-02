@@ -43,10 +43,13 @@ CATALOG_SLUG = re.compile(r'plugins/openclaw/(?=[A-Za-z0-9_%.-])')
 # OpenClaw/OPENCLAW stay as they are (they are the external API). Standalone brand words are still renamed. Without this the codemod renamed imports the package cannot export.
 EXT_SPEC = re.compile(r'''["']@(?:openclaw|clawdbot)/(?:%s)[^"']*["']''' % '|'.join(re.escape(e) for e in EXTERNALS))
 EXT_IDENT = re.compile(r'\b[A-Za-z0-9]+_?(?:OpenClaw|OPENCLAW)[A-Za-z0-9_]*\b|\b(?:OpenClaw|OPENCLAW)_?[A-Za-z0-9][A-Za-z0-9_]*\b')
+# v2.6: unscoped external packages keep their upstream subpath and export names too (tokenjuice@0.11.2
+# exports "./openclaw" and createTokenjuiceOpenClawEmbeddedExtension; renaming either broke the plugin load).
+EXT_PLAIN_SPEC = re.compile(r'''["'](?:tokenjuice/openclaw)["']''')
 URLHOST = re.compile(r'(https?://(?:[A-Za-z0-9-]+\.)*(?:noxil|noxhub))\.(?:bot|dev|ai|org|com|app|io|net|sh|xyz|cloud|chat|co)\b')
 def conv(s):
     prot = []
-    has_ext = bool(EXT_SPEC.search(s))
+    has_ext = bool(EXT_SPEC.search(s) or EXT_PLAIN_SPEC.search(s))
     def hold(m):
         if _is_external(m.group(3)):
             prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
@@ -56,6 +59,7 @@ def conv(s):
     s = SCOPED.sub(hold, s)
     if has_ext:
         s = EXT_IDENT.sub(lambda m: (prot.append(m.group(0)), '\x00%d\x00' % (len(prot) - 1))[1], s)
+    s = EXT_PLAIN_SPEC.sub(lambda m: (prot.append(m.group(0)), '\x00%d\x00' % (len(prot) - 1))[1], s)
     s = CATALOG_SLUG.sub(lambda m: (prot.append(m.group(0)), '\x00%d\x00' % (len(prot) - 1))[1], s)
     for a, b in PRE: s = s.replace(a, b)
     # v2.1: any URL host that ends in noxil/noxhub plus a real TLD becomes .invalid (we own none of them).

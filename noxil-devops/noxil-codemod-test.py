@@ -39,4 +39,17 @@ class CodemodTest(unittest.TestCase):
                 self.assertIn(name, out)
             self.assertNotIn('Noxil' + 'Crabline', out)
             self.assertIn('@openclaw/crabline', out)
+    def test_unscoped_external_subpath_and_export_kept(self):
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.check_call(['git', '-C', d, *a], stdout=subprocess.DEVNULL)
+            git('init', '-q')
+            src = ('export { createTokenjuiceOpenClawEmbeddedExtension } from "tokenjuice/openclaw";\n'
+                   'const label = "OpenClaw";\n')
+            open(os.path.join(d, 'c.ts'), 'w').write(src)
+            git('add', '-A')
+            subprocess.check_call(['python3', CODEMOD, d], stdout=subprocess.DEVNULL)
+            out = open(os.path.join(d, 'c.ts')).read()
+            self.assertIn('createTokenjuiceOpenClawEmbeddedExtension', out)
+            self.assertIn('"tokenjuice/openclaw"', out)
+            self.assertIn('"Noxil"', out)
 if __name__ == '__main__': unittest.main()
