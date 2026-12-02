@@ -140,4 +140,7 @@ export const CORE_GATEWAY_METHOD_SPECS_APPENDED = [
   ["noxil.channels.status", "noxil", "operator.read", "2026.12"],
   ["noxil.channels.enable", "noxil", "operator.admin", "2026.12"],
   ["noxil.channels.disable", "noxil", "operator.admin", "2026.12"],
+  ["noxil.fallbacks.get", "noxil", "operator.read", "2026.12"],
+  ["noxil.fallbacks.set", "noxil", "operator.admin", "2026.12"],
+  ["noxil.fallbacks.test", "noxil", "operator.admin", "2026.12"],
 ] as const satisfies readonly CoreGatewayMethodSpecRow[];

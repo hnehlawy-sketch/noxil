@@ -50,6 +50,15 @@ import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from
 import { getNoxilPairingStore } from "../../noxil/pairing/service.js";
 import { NoxilPairingError, pairingQrPayload } from "../../noxil/pairing/store.js";
 import { getNoxilChannelsStore } from "../../noxil/channels/service.js";
+import { mutateConfigFileWithRetry } from "../../config/config.js";
+import {
+  applyFallbackChain,
+  NoxilFallbackError,
+  noxilAgentExists,
+  parseFallbackChainParams,
+  readFallbackChain,
+} from "../../noxil/fallbacks/chain.js";
+import { probeFallbackChainEntry } from "../../noxil/fallbacks/probe.js";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -250,6 +259,80 @@ export const noxilHandlers: GatewayRequestHandlers = {
   "noxil.workspace.mkdir": (o) => withWorkspace(o, (root, p) => ws.makeDir(root, sp(p, "path"))),
   "noxil.workspace.rename": (o) => withWorkspace(o, (root, p) => ws.renamePath(root, sp(p, "from"), sp(p, "to"))),
   "noxil.workspace.delete": (o) => withWorkspace(o, (root, p) => ws.removePath(root, sp(p, "path"))),
+
+  // Per-agent model fallback chain (src/noxil/fallbacks/). The upstream agents.update takes only a
+  // model string or null; the object form {primary, fallbacks} is written here, server-side.
+  "noxil.fallbacks.get": async ({ params, respond, context }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const rawAgentId = typeof p.agentId === "string" ? p.agentId.trim() : "";
+    if (!rawAgentId) {
+      respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "invalid noxil.fallbacks.get params: agentId required", { details: { code: "invalid_params" } }));
+      return;
+    }
+    const cfg = (context as WsCtx["context"]).getRuntimeConfig();
+    if (!noxilAgentExists(cfg, rawAgentId)) {
+      respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `agent "${rawAgentId}" not found`, { details: { code: "not_found" } }));
+      return;
+    }
+    respond(true, { agentId: rawAgentId, ...readFallbackChain(cfg, rawAgentId) });
+  },
+  "noxil.fallbacks.set": async ({ params, respond, context }) => {
+    let chain: ReturnType<typeof parseFallbackChainParams>;
+    try {
+      chain = parseFallbackChainParams(params);
+    } catch (e) {
+      if (e instanceof NoxilFallbackError) {
+        respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, e.message, { details: { code: e.code } }));
+        return;
+      }
+      throw e;
+    }
+    const cfg = (context as WsCtx["context"]).getRuntimeConfig();
+    if (!noxilAgentExists(cfg, chain.agentId)) {
+      respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `agent "${chain.agentId}" not found`, { details: { code: "not_found" } }));
+      return;
+    }
+    try {
+      await mutateConfigFileWithRetry({
+        mutate: (draft) => {
+          applyFallbackChain(draft, chain.agentId, { primary: chain.primary, fallbacks: chain.fallbacks });
+        },
+      });
+    } catch (e) {
+      if (e instanceof NoxilFallbackError) {
+        respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, e.message, { details: { code: e.code } }));
+        return;
+      }
+      respond(false, undefined, errorShape(ErrorCodes.UNAVAILABLE, "fallbacks: config write failed"));
+      return;
+    }
+    respond(true, { agentId: chain.agentId, primary: chain.primary, fallbacks: chain.fallbacks });
+  },
+  "noxil.fallbacks.test": async ({ params, respond, context }) => {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const rawAgentId = typeof p.agentId === "string" ? p.agentId.trim() : "";
+    if (!rawAgentId) {
+      respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "invalid noxil.fallbacks.test params: agentId required", { details: { code: "invalid_params" } }));
+      return;
+    }
+    const rawTimeout = typeof p.timeoutMs === "number" && Number.isFinite(p.timeoutMs) ? Math.floor(p.timeoutMs) : 20_000;
+    const timeoutMs = Math.min(60_000, Math.max(5_000, rawTimeout));
+    const cfg = (context as WsCtx["context"]).getRuntimeConfig();
+    if (!noxilAgentExists(cfg, rawAgentId)) {
+      respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, `agent "${rawAgentId}" not found`, { details: { code: "not_found" } }));
+      return;
+    }
+    const chain = readFallbackChain(cfg, rawAgentId);
+    if (!chain.primary) {
+      respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "no fallback chain configured for this agent", { details: { code: "invalid_params" } }));
+      return;
+    }
+    const results = [];
+    for (const id of [chain.primary, ...chain.fallbacks]) {
+      results.push(await probeFallbackChainEntry({ cfg, agentId: rawAgentId, id, timeoutMs }));
+    }
+    respond(true, { agentId: rawAgentId, results });
+  },
 
   // Persistent memory: explicit per-user store (src/noxil/memory/). Scope = authenticated user, "local" on single-user gateways.
   "noxil.memory.remember": (o) => withMemory(o, (store, scope, p) => {

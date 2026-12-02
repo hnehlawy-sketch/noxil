@@ -10,7 +10,7 @@ Rule used here: a method is listed only if its name exists in `src/gateway/metho
 | Thinking / reasoning level | `sessions.patch` fields `thinkingLevel`, `reasoningLevel`, `verboseLevel`, `traceLevel` | schema/sessions-patch.ts |
 | Tool-call display | activity items (`phase` start/update/end, `title`, `status`, `toolCallId`, `error`, `summary`) and `chat.toolTitles` for readable titles | schema/logs-chat.ts |
 | Model picker per chat | `models.list`, then `sessions.patch` field `model` (null = follow routing); `sessions.create` also takes `model` | schema/sessions-patch.ts, sessions-create.ts |
-| Model fallback chain (per agent) | `agents.list` (returns `model.primary` and `model.fallbacks`), `agents.update` with `model: {primary, fallbacks[]}` | schema/agents-models-skills.ts |
+| Model fallback chain (per agent) | `noxil.fallbacks.get`, `noxil.fallbacks.set`, `noxil.fallbacks.test` (Noxil) for reads/writes/live probes; `agents.list` returns `model.primary`/`model.fallbacks`, but upstream `agents.update` takes only a model string or null | docs/noxil-api.md section 19.4 |
 | Provider keys | `noxil.keys.list/save/test/remove`, `models.authSetApiKey`, `models.authStatus`, `models.probe` | schema/models-auth.ts |
 | Usage and cost | `usage.status`, `usage.cost` | |
 
