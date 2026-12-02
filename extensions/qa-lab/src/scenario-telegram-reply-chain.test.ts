@@ -1,4 +1,4 @@
-import { startNoxilCrablineAdapter } from "@openclaw/crabline";
+import { startOpenClawCrablineAdapter as startNoxilCrablineAdapter } from "@openclaw/crabline";
 import { isRecord } from "noxil/plugin-sdk/string-coerce-runtime";
 import { expect, it } from "vitest";
 import { readQaScenarioById } from "./scenario-catalog.js";

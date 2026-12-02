@@ -3,9 +3,9 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import {
-  resolveNoxilCrablineChannelDriverSelection,
+  resolveOpenClawCrablineChannelDriverSelection as resolveNoxilCrablineChannelDriverSelection,
   type ServerRequestEvent,
-  type StartedNoxilCrablineAdapter,
+  type StartedOpenClawCrablineAdapter as StartedNoxilCrablineAdapter,
 } from "@openclaw/crabline";
 import { isRecord } from "noxil/plugin-sdk/string-coerce-runtime";
 import { expect, it, vi } from "vitest";
@@ -32,9 +32,9 @@ vi.mock("@openclaw/crabline", async (importOriginal) => {
     // Capture the public object returned to the unchanged transport. Arguments, observer,
     // native events and return value all pass through without replacement.
     startNoxilCrablineAdapter: async (
-      ...args: Parameters<typeof actual.startNoxilCrablineAdapter>
+      ...args: Parameters<typeof actual.startOpenClawCrablineAdapter>
     ) => {
-      const adapter = await actual.startNoxilCrablineAdapter(...args);
+      const adapter = await actual.startOpenClawCrablineAdapter(...args);
       startedAdapter = adapter;
       return adapter;
     },

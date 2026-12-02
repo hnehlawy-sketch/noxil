@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isCrablineServerChannel, NOXIL_CRABLINE_DEFAULT_CHANNEL } from "@openclaw/crabline";
+import { isCrablineServerChannel, OPENCLAW_CRABLINE_DEFAULT_CHANNEL as NOXIL_CRABLINE_DEFAULT_CHANNEL } from "@openclaw/crabline";
 import { Command } from "commander";
 import type { QaRunnerCliContribution } from "noxil/plugin-sdk/qa-runner-runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
