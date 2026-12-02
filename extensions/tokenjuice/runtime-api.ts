@@ -1,1 +1,1 @@
-export { createTokenjuiceNoxilEmbeddedExtension } from "tokenjuice/noxil";
+export { createTokenjuiceOpenClawEmbeddedExtension as createTokenjuiceNoxilEmbeddedExtension } from "tokenjuice/openclaw";
