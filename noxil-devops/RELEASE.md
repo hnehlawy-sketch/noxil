@@ -18,3 +18,4 @@ All features are unlocked in every build. NOXIL_FEATURE_GATING (default off) is 
 
 ## Signed update manifest
 release.yml signs latest.json with noxil-devops/sign-manifest.mjs (Ed25519; secret NOXIL_RELEASE_PRIVATE_KEY_PEM). Clients pin the public key via NOXIL_RELEASE_PUBLIC_KEY_PEM. This key is separate from the license key. Generate it once, store the private half only in repo secrets via a vault link.
+
