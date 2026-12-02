@@ -39,6 +39,7 @@ type EnglishCatalog = TranslationMap & {
   engine: TranslationMap;
   modelStore: TranslationMap;
   overviewPage: TranslationMap;
+  voiceSettings: TranslationMap;
   browserAgent: TranslationMap;
   metering: TranslationMap;
   linkReader: TranslationMap;
@@ -515,6 +516,7 @@ const startupEnglish = {
   engine: {},
   modelStore: {},
   overviewPage: {},
+  voiceSettings: {},
   browserAgent: {},
   metering: {},
   sessionHovercard: {
@@ -1053,6 +1055,7 @@ const startupEnglish = {
     engine: "Local engine",
     modelStore: "Model store",
     overview: "Overview",
+    voiceSettings: "Voice",
     browserAgent: "Browser",
     metering: "Usage and cost",
     chat: "Chat",

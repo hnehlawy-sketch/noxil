@@ -76,6 +76,7 @@ import { page as terminalPage } from "./pages/terminal/route.tsx";
 import { page as workspacePage } from "./pages/workspace/route.tsx";
 import { page as connectorsPage } from "./pages/connectors/route.tsx";
 import { page as browserAgentPage } from "./pages/browser-agent/route.tsx";
+import { page as voiceSettingsPage } from "./pages/voice/route.tsx";
 import { page as overviewPage } from "./pages/overview/route.tsx";
 import { page as meteringPage } from "./pages/metering/route.tsx";
 import { page as modelStorePage } from "./pages/model-store/route.tsx";
@@ -112,6 +113,7 @@ const APP_ROUTE_TREE = [
   enginePage,
   modelStorePage,
   overviewPage,
+  voiceSettingsPage,
   browserAgentPage,
   meteringPage,
   activityPage,
