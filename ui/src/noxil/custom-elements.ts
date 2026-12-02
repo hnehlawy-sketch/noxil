@@ -1,5 +1,3 @@
-import type { HTMLAttributes } from "@solidjs/web";
-
 declare module "@solidjs/web" {
   namespace JSX {
     interface IntrinsicElements {
@@ -9,3 +7,5 @@ declare module "@solidjs/web" {
     }
   }
 }
+
+export {};
