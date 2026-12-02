@@ -82,6 +82,9 @@ export function openCacheStore(dir: string, limits: CacheLimits = DEFAULT_LIMITS
       if (!hit) return null;
       hit.hits += 1;
       hit.lastUsedAt = new Date().toISOString();
+      // Array order is the recency tie-break (timestamps have 1 ms resolution): most recently used goes last.
+      entries.splice(entries.indexOf(hit), 1);
+      entries.push(hit);
       save(scope, entries);
       return hit;
     },
@@ -91,9 +94,13 @@ export function openCacheStore(dir: string, limits: CacheLimits = DEFAULT_LIMITS
       const now = new Date().toISOString();
       entries.push({ ...entry, createdAt: now, lastUsedAt: now, hits: 0 });
       if (entries.length > limits.maxEntries) {
+        // Newest first; entries with the same millisecond keep array order (later = more recent) as the tie-break.
         entries = entries
-          .sort((a, b) => Date.parse(b.lastUsedAt) - Date.parse(a.lastUsedAt))
-          .slice(0, limits.maxEntries);
+          .map((e, i) => ({ e, i }))
+          .sort((a, b) => Date.parse(b.e.lastUsedAt) - Date.parse(a.e.lastUsedAt) || b.i - a.i)
+          .slice(0, limits.maxEntries)
+          .map(({ e }) => e)
+          .reverse(); // back to oldest-first array order
       }
       save(scope, entries);
     },
