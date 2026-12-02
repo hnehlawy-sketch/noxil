@@ -50,6 +50,7 @@ const APP_ROUTE_DEFINITIONS = {
   terminal: { path: "/terminal" },
   workspace: { path: "/workspace" },
   connectors: { path: "/connectors" },
+  overview: { path: "/overview" },
   metering: { path: "/metering" },
   "model-store": { path: "/models" },
   engine: { path: "/engine" },
