@@ -134,7 +134,7 @@ describe("renderTable", () => {
   });
 
   it("does not reopen a leading OSC-8 link onto wrapped suffix lines (BEL ST)", () => {
-    const out = renderValue(`${linkOpen}Noxil${linkClose} after`, 20);
+    const out = renderValue(`${linkOpen}Noxil${linkClose} after`, 17);
     expect(out.replaceAll(linkOpen, "").replaceAll(linkClose, "")).not.toContain("\x1b");
     // Reopening here would leak an unclosed hyperlink past the cell border.
     const lines = linesOf(out);

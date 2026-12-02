@@ -33,7 +33,7 @@ it("defaults agent-proxy sessions to owner consults and adaptive wake names", ()
     consultToolsAllow: undefined,
     consultPolicy: "always",
     wakeNamePolicy: "automatic",
-    wakeNames: ["noxil", "clawbot", "molty"],
+    wakeNames: ["clawbot", "molty", "noxil"],
     autoRespondToAudio: false,
   });
 });

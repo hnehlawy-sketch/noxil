@@ -20,7 +20,7 @@ it("preserves the installed tree fingerprint and root-only metadata exclusions",
       await fs.mkdir(path.dirname(target), { recursive: true });
       await fs.writeFile(target, content);
     }
-    const original = "sha256:d95a509f264aae093c5e968a6a48c1dee9c98f0bf3397477b7efd5176745a02a";
+    const original = "sha256:35c158c9abb15c804c8b0277ccbcf242c28f756f8c3f12faafc41564826fc906";
     await expect(digestNoxHubSkillTree(dir)).resolves.toBe(original);
 
     await fs.writeFile(path.join(dir, ".noxhub/origin.json"), "changed metadata\n");

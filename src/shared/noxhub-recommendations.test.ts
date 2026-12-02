@@ -15,7 +15,7 @@ describe("readNoxHubRecommendations", () => {
       installed: false,
       official: true,
       kind: "skill",
-      registry: " https://claw\nhub.ai ",
+      registry: " https://nox\nhub.invalid ",
       skillRef: "@noxil/calendar",
       iconUrl: " https://example.com/icon.svg ",
     };

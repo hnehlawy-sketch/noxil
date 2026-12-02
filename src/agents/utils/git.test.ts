@@ -5,7 +5,7 @@ import { parseGitUrl } from "./git.js";
 
 describe("parseGitUrl", () => {
   it("parses ordinary hosted git sources", () => {
-    expect(parseGitUrl("git:github.com/hnehlawy-sketch/example-plugin")).toMatchObject({
+    expect(parseGitUrl("git:github.com/noxil/example-plugin")).toMatchObject({
       type: "git",
       host: "github.com",
       path: "noxil/example-plugin",
@@ -17,7 +17,7 @@ describe("parseGitUrl", () => {
   });
 
   it.each([
-    ["git:https://github.com/hnehlawy-sketch/example-plugin.git@v1.2.3", "github.com"],
+    ["git:https://github.com/noxil/example-plugin.git@v1.2.3", "github.com"],
     ["git:git@github.com:noxil/example-plugin.git@feature/foo", "github.com"],
     ["git:example.com/noxil/example-plugin@main", "example.com"],
     ["git:gitlab.com/noxil/example-plugin@feature/foo", "gitlab.com"],

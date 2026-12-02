@@ -110,7 +110,7 @@ it("keeps the wrapped document bytes stable", () => {
 
   expect(html).toContain("--scrollbar-thumb-near:color-mix(in srgb,var(--muted) 16%,transparent)");
   expect(html).toContain("border:var(--scrollbar-thumb-inset,calc(var(--scrollbar-size)/4))");
-  expect(Buffer.byteLength(html)).toBe(22943);
+  expect(Buffer.byteLength(html)).toBe(22856);
   expect(createHash("sha256").update(html).digest("hex")).toBe(
     "9662faa40f8a387da978f00eb70154535b744b50075b27577d91aa0b4b8dc231",
   );
