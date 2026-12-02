@@ -32,14 +32,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 12.15.0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
-      # Lockfile was regenerated once after the Noxil codemod; do not freeze.
-      - run: pnpm install --no-frozen-lockfile
+      # pnpm version comes from package.json "packageManager" (do not also set it here).
+      # pnpm-lock.yaml is committed; --frozen-lockfile was proven locally.
+      - run: pnpm install --frozen-lockfile
       - name: Typecheck (all types, incl. test types)
         run: pnpm check:timed:all-types
       - name: Build
@@ -53,12 +52,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 12.15.0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - name: Test suite
         run: pnpm test
