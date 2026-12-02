@@ -5,7 +5,7 @@ const enBrowserAgent = {
   browserAgent: {
     title: "Browser",
     intro: "The browser agent works in a real browser on this device. Here you can check that it is ready and look at its screen.",
-    payNote: "Check any payment yourself before approving it.",
+    payNote: "The browser agent can click and type on your behalf. Watch any payment step yourself.",
     status: "Status",
     ready: "Ready",
     notConfigured: "Not set up on this device",
