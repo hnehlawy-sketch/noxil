@@ -79,5 +79,9 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Upstream workflow files are parked in .github/workflows-parked so GitHub never runs them. Many
+      # tests read them as fixtures, so copy them in on this runner only (never committed, never run).
+      - name: Restore parked workflow files as test fixtures
+        run: cp -n .github/workflows-parked/*.yml .github/workflows/
       - name: Test suite
         run: pnpm test
