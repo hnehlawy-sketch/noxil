@@ -38,9 +38,15 @@ def _is_external(name):
 # catalog identity (its id is base64 of "@openclaw/<name>", which the codemod cannot rewrite), so it is
 # never renamed. Without this, route fixtures say /plugins/noxil/... while the code emits openclaw.
 CATALOG_SLUG = re.compile(r'plugins/openclaw/(?=[A-Za-z0-9_%.-])')
+# v2.5: identifiers EXPORTED by an external package (e.g. createOpenClawCrablineX from @openclaw/crabline)
+# are never renamed. In any file that references an external package specifier, compound identifiers containing
+# OpenClaw/OPENCLAW stay as they are (they are the external API). Standalone brand words are still renamed. Without this the codemod renamed imports the package cannot export.
+EXT_SPEC = re.compile(r'''["']@(?:openclaw|clawdbot)/(?:%s)[^"']*["']''' % '|'.join(re.escape(e) for e in EXTERNALS))
+EXT_IDENT = re.compile(r'\b[A-Za-z0-9]+_?(?:OpenClaw|OPENCLAW)[A-Za-z0-9_]*\b|\b(?:OpenClaw|OPENCLAW)_?[A-Za-z0-9][A-Za-z0-9_]*\b')
 URLHOST = re.compile(r'(https?://(?:[A-Za-z0-9-]+\.)*(?:noxil|noxhub))\.(?:bot|dev|ai|org|com|app|io|net|sh|xyz|cloud|chat|co)\b')
 def conv(s):
     prot = []
+    has_ext = bool(EXT_SPEC.search(s))
     def hold(m):
         if _is_external(m.group(3)):
             prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
@@ -48,6 +54,8 @@ def conv(s):
             return m.group(0)
         prot.append(m.group(0)); return '\x00%d\x00' % (len(prot) - 1)
     s = SCOPED.sub(hold, s)
+    if has_ext:
+        s = EXT_IDENT.sub(lambda m: (prot.append(m.group(0)), '\x00%d\x00' % (len(prot) - 1))[1], s)
     s = CATALOG_SLUG.sub(lambda m: (prot.append(m.group(0)), '\x00%d\x00' % (len(prot) - 1))[1], s)
     for a, b in PRE: s = s.replace(a, b)
     # v2.1: any URL host that ends in noxil/noxhub plus a real TLD becomes .invalid (we own none of them).

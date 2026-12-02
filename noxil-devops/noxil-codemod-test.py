@@ -23,4 +23,20 @@ class CodemodTest(unittest.TestCase):
             self.assertIn('Noxil runs noxil', out)
             subprocess.check_call(['python3', CODEMOD, d], stdout=subprocess.DEVNULL)
             self.assertEqual(out, open(os.path.join(d, 'a.test.ts')).read())  # idempotent
+    def test_external_exported_identifiers_kept(self):
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.check_call(['git', '-C', d, *a], stdout=subprocess.DEVNULL)
+            git('init', '-q')
+            src = ('import { startOpenClawCrablineAdapter, OPENCLAW_CRABLINE_DEFAULT_CHANNEL } from "@openclaw/crabline";\n'
+                   'const m = await import("@openclaw/crabline");\n'
+                   'm.resolveOpenClawCrablineChannelDriverSelection({});\n'
+                   'const label = "OpenClaw";\n')
+            open(os.path.join(d, 'b.ts'), 'w').write(src)
+            git('add', '-A')
+            subprocess.check_call(['python3', CODEMOD, d], stdout=subprocess.DEVNULL)
+            out = open(os.path.join(d, 'b.ts')).read()
+            for name in ('startOpenClawCrablineAdapter', 'OPENCLAW_CRABLINE_DEFAULT_CHANNEL', 'm.resolveOpenClawCrablineChannelDriverSelection'):
+                self.assertIn(name, out)
+            self.assertNotIn('Noxil' + 'Crabline', out)
+            self.assertIn('@openclaw/crabline', out)
 if __name__ == '__main__': unittest.main()
