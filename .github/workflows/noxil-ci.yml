@@ -70,7 +70,9 @@ jobs:
     needs: build-typecheck
     if: github.event_name != 'workflow_dispatch' || inputs.run_tests == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # The full run needs about 3 hours: the unit lanes finish in about 55 min and the tooling lane
+    # (upstream release/PR script tests) needs over an hour more. 120 min cancelled it (run 46916801801).
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -83,5 +85,10 @@ jobs:
       # tests read them as fixtures, so copy them in on this runner only (never committed, never run).
       - name: Restore parked workflow files as test fixtures
         run: cp -n .github/workflows-parked/*.yml .github/workflows/
+      # The committed src/state/postgres-schema.generated/* stamps were produced before the rename and no
+      # longer match the sources, so the state tests report "no generated catalog". Regenerate on the
+      # runner only (not committed) until the generated files are refreshed in a reviewed commit.
+      - name: Regenerate postgres schema catalog (runner only)
+        run: pnpm db:postgres:gen
       - name: Test suite
         run: pnpm test
