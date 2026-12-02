@@ -220,6 +220,20 @@
     },
     {
       "count": 1,
+      "kind": "html-text",
+      "name": "text",
+      "path": "ui/src/components/solid/gateway-connection-view.tsx",
+      "text": "NOXIL"
+    },
+    {
+      "count": 1,
+      "kind": "html-text",
+      "name": "text",
+      "path": "ui/src/components/solid/noxil-login-stage.tsx",
+      "text": "NOXIL"
+    },
+    {
+      "count": 1,
       "kind": "object-property",
       "name": "label",
       "path": "ui/src/components/solid/sidebar-community-invite.tsx",
@@ -630,6 +644,13 @@
       "name": "text",
       "path": "ui/src/pages/systems/systems-backups.tsx",
       "text": "noxil backup enable --to &lt;location&gt;"
+    },
+    {
+      "count": 1,
+      "kind": "html-text",
+      "name": "text",
+      "path": "ui/src/pages/workspace/workspace-page.tsx",
+      "text": "localhost:"
     }
   ]
 }
