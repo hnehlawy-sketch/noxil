@@ -51,6 +51,7 @@ const APP_ROUTE_DEFINITIONS = {
   workspace: { path: "/workspace" },
   connectors: { path: "/connectors" },
   overview: { path: "/overview" },
+  "browser-agent": { path: "/browser" },
   metering: { path: "/metering" },
   "model-store": { path: "/models" },
   engine: { path: "/engine" },

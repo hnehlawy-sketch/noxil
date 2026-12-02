@@ -39,6 +39,7 @@ type EnglishCatalog = TranslationMap & {
   engine: TranslationMap;
   modelStore: TranslationMap;
   overviewPage: TranslationMap;
+  browserAgent: TranslationMap;
   metering: TranslationMap;
   linkReader: TranslationMap;
   noxilId: TranslationMap;
@@ -514,6 +515,7 @@ const startupEnglish = {
   engine: {},
   modelStore: {},
   overviewPage: {},
+  browserAgent: {},
   metering: {},
   sessionHovercard: {
     ariaLabel: "Session information",
@@ -1051,6 +1053,7 @@ const startupEnglish = {
     engine: "Local engine",
     modelStore: "Model store",
     overview: "Overview",
+    browserAgent: "Browser",
     metering: "Usage and cost",
     chat: "Chat",
     dashboards: "Dashboards",

@@ -30,6 +30,7 @@ const enRouteSubtitles = {
     cloudWorkers: "Manage repository snapshots and cloud devices.",
     workspace: "Chat with your agent, edit files and preview the result.",
     connectors: "Link the services your agent works with.",
+    browserAgent: "See what the browser agent can do on this device.",
     overview: "How the gateway, usage and your setup are doing right now.",
     metering: "Requests, tokens and approximate cost per provider.",
     modelStore: "Curated local models, ranked by fit for your hardware.",
