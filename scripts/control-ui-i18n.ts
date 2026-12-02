@@ -61,6 +61,9 @@ const ENV_THINKING = "NOXIL_CONTROL_UI_I18N_THINKING";
 const ENV_BATCH_CHAR_BUDGET = "NOXIL_CONTROL_UI_I18N_BATCH_CHAR_BUDGET";
 const ENV_PROMPT_TIMEOUT = "NOXIL_CONTROL_UI_I18N_PROMPT_TIMEOUT";
 const ENV_AUTH_OPTIONAL = "NOXIL_CONTROL_UI_I18N_AUTH_OPTIONAL";
+// Opt-in override for OpenAI-compatible providers (e.g. Groq). Only applies to the
+// openai provider; unset keeps the default https://api.openai.com/v1 behaviour.
+const ENV_BASE_URL = "NOXIL_CONTROL_UI_I18N_BASE_URL";
 
 type TranslationProvider = "openai" | "anthropic";
 
@@ -458,8 +461,12 @@ export function resolveTranslationModel(): Model {
   const modelId =
     process.env[ENV_MODEL]?.trim() ||
     (provider === "anthropic" ? DEFAULT_ANTHROPIC_MODEL : DEFAULT_OPENAI_MODEL);
+  const defaults = TRANSLATION_PROVIDER_DEFAULTS[provider];
+  const baseUrlOverride =
+    provider === "openai" ? process.env[ENV_BASE_URL]?.trim() : undefined;
   return {
-    ...TRANSLATION_PROVIDER_DEFAULTS[provider],
+    ...defaults,
+    baseUrl: baseUrlOverride || defaults.baseUrl,
     id: modelId,
     name: modelId,
   };

@@ -46,6 +46,23 @@ describe("control-ui-i18n translation runtime resolution", () => {
       provider: "openai",
     });
   });
+
+  it("applies NOXIL_CONTROL_UI_I18N_BASE_URL to the openai provider only", () => {
+    const key = "NOXIL_CONTROL_UI_I18N_BASE_URL";
+    const previous = process.env[key];
+    delete process.env[key];
+    try {
+      expect(resolveTranslationModel().baseUrl).toBe("https://api.openai.com/v1");
+      process.env[key] = "https://api.groq.com/openai/v1";
+      expect(resolveTranslationModel().baseUrl).toBe("https://api.groq.com/openai/v1");
+    } finally {
+      if (previous === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = previous;
+      }
+    }
+  });
 });
 
 describe("control-ui-i18n provider auth errors", () => {
