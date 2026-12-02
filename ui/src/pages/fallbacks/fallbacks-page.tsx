@@ -13,6 +13,10 @@ type TestRow = { id: string; ok: boolean; error?: string; ms?: number };
 type Agent = { id: string; name?: string };
 type Choice = { id: string; provider: string; name: string };
 
+const isChain = (v: unknown): v is Chain => {
+  const c = v as Partial<Chain> | null;
+  return Boolean(c) && Array.isArray(c!.fallbacks) && (c!.primary === null || typeof c!.primary === "string");
+};
 const chainId = (m: Choice) => (m.id.startsWith(`${m.provider}/`) ? m.id : `${m.provider}/${m.id}`);
 
 export function FallbacksPage() {
@@ -43,6 +47,7 @@ export function FallbacksPage() {
 
   const loadChain = async (id: string) => {
     const chain = await request<Chain>("noxil.fallbacks.get", { agentId: id });
+    if (!isChain(chain)) throw new Error(t("fallbacks.badReply"));
     setPrimary(chain.primary ?? "");
     setBackups(chain.fallbacks);
     setDirty(false);
@@ -54,10 +59,12 @@ export function FallbacksPage() {
     setError("");
     try {
       const list = await request<{ agents: Agent[]; defaultId: string }>("agents.list");
+      if (!Array.isArray(list?.agents)) throw new Error(t("fallbacks.badReply"));
       setAgents(list.agents);
       const first = agentId() || list.defaultId || list.agents[0]?.id || "";
       setAgentId(first);
       const catalog = await request<{ models: Choice[] }>("models.list");
+      if (!Array.isArray(catalog?.models)) throw new Error(t("fallbacks.badReply"));
       setModels([...new Set(catalog.models.map(chainId))]);
       if (first) await loadChain(first);
     } catch (err) {
@@ -98,6 +105,7 @@ export function FallbacksPage() {
         primary: primary() || null,
         fallbacks: backups(),
       });
+      if (!isChain(out)) throw new Error(t("fallbacks.badReply"));
       setPrimary(out.primary ?? "");
       setBackups(out.fallbacks);
       setDirty(false);
@@ -115,6 +123,7 @@ export function FallbacksPage() {
     setError("");
     try {
       const out = await request<{ results: TestRow[] }>("noxil.fallbacks.test", { agentId: agentId() }, { timeoutMs: 120_000 });
+      if (!Array.isArray(out?.results)) throw new Error(t("fallbacks.badReply"));
       setResults(Object.fromEntries(out.results.map((r) => [r.id, r])));
     } catch (err) {
       setError(t("fallbacks.testError", { error: formatUiError(err) }));
@@ -147,7 +156,7 @@ export function FallbacksPage() {
         <Show when={loading()}>
           <p class="fb-sub" role="status">{t("fallbacks.loading")}</p>
         </Show>
-        <Show when={!loading() && agentId()}>
+        <Show when={!loading() && !error() && agentId()}>
           <section class="fb-card">
             <Show when={agents().length > 1}>
               <label class="fb-field">

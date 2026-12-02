@@ -32,6 +32,7 @@ const enFallbacks = {
     testError: "Could not run the test: {error}",
     offline: "Not connected to the gateway.",
     noModels: "No models are available yet. Add a provider key first.",
+    badReply: "The gateway sent an answer this screen does not understand.",
     retry: "Try again",
   },
 } satisfies TranslationMap;
