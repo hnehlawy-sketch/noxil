@@ -21,3 +21,13 @@ Every domain-separation string, HKDF salt/info and header name in the Noxil ID p
 Changing any tag changes every signature, HMAC and derived key built with it. The test vectors in
 `fixtures/v1-draft/statements.json` are produced by `buildStatementVectors()` (test keys only) and
 must be regenerated whenever a tag changes.
+
+## Swift and other clients
+
+Swift clients (`apps/shared/NoxilKit`) and any other client must use these same `noxil` tags; a
+client that still signs or derives with an old prefix will fail verification.
+
+Known issue: the Swift test fixtures `apps/shared/NoxilKit/Tests/NoxilKitTests/Fixtures/NoxilIDNodeEnrollment.json`
+and `NoxilIDOwnerEnrollment.json` still hold vectors made under the old tags. No generator for them
+is committed, and Swift tests do not run in CI, so they are stale and will fail on macOS. Regenerate
+them from `buildStatementVectors()` plus the enrollment, SAS and reset helpers once a generator exists.
