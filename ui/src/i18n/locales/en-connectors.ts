@@ -58,7 +58,6 @@ const enConnectors = {
     verifying: "Verifying…",
     disconnect: "Disconnect",
     retest: "Test again",
-    back: "All connectors",
     close: "Close",
     back: "Back to connectors",
     botOn: "Telegram bot is on",

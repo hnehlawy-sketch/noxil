@@ -137,7 +137,7 @@ export function OverviewPage() {
             </Show>
           </div>
           {kpi(t("overviewPage.requests"), () => (totals() ? num(totals()!.requests ?? 0) : "-"), () =>
-            typeof totals()?.providers === "number" ? t("overviewPage.providers", { count: totals()!.providers! }) : "",
+            typeof totals()?.providers === "number" ? t("overviewPage.providers", { count: String(totals()!.providers!) }) : "",
           )}
           {kpi(t("overviewPage.tokens"), () => (tokens() === null ? "-" : num(tokens()!)))}
           {kpi(t("overviewPage.cost"), costText)}

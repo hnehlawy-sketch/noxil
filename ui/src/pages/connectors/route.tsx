@@ -12,7 +12,7 @@ export const page = defineSolidPage<"connectors", ApplicationContext, Connectors
   "connectors",
   () => import("./connectors-page.tsx").then((module) => module.ConnectorsPage),
   {
-    loaderDeps: (context, location) => {
+    loaderDeps: (_context, location) => {
       const restored = restoreBridgedRouteLocation(location, INTERNAL_CONNECTORS_PATH_PARAM);
       return restored.pathname;
     },

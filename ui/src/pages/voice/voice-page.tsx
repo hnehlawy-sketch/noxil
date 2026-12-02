@@ -159,7 +159,7 @@ export function VoicePage() {
                       <li class="vo-item">
                         <b>{s.title || s.providerName || s.sessionId}</b>
                         <span class="vo-sub">
-                          {new Date(s.startedAt).toLocaleString()} · {t("voiceSettings.utterances", { count: s.utteranceCount })}
+                          {new Date(s.startedAt).toLocaleString()} · {t("voiceSettings.utterances", { count: String(s.utteranceCount) })}
                           <Show when={s.active}> · {t("voiceSettings.live")}</Show>
                         </span>
                         <span class="vo-sub">{s.overview || (s.hasSummary ? "" : t("voiceSettings.noSummary"))}</span>
