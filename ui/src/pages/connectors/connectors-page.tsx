@@ -6,7 +6,7 @@ import { formatUiError } from "../../lib/format-error.ts";
 import { projectGateway } from "../../lib/reactive/application.ts";
 import { useApplication } from "../../lib/reactive/context.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
-import { CONNECTORS, type ConnectorEntry, type ProviderEntry } from "./catalog.ts";
+import { CONNECTORS, type ConnectorEntry } from "./catalog.ts";
 import "./connectors.css";
 
 registerEnglishCatalog(registerConnectorsEnglish);
@@ -84,44 +84,6 @@ export function ConnectorsPage() {
   };
 
   const keyFor = (id: string) => keys().find((k) => k.provider === id);
-
-  const save = async (id: string) => {
-    if (!secret()) return;
-    setBusy(`save:${id}`);
-    try {
-      await request("noxil.keys.save", { provider: id, secret: secret() });
-      setSecret("");
-      setError("");
-      setNotice(t("connectors.saved"));
-      await load();
-    } catch (e) {
-      setError(t("connectors.error", { error: formatUiError(e) }));
-    } finally {
-      setBusy("");
-    }
-  };
-
-  const test = async (id: string) => {
-    setBusy(`test:${id}`);
-    try {
-      const res = await request<{ ok?: boolean; error?: string } | null>("noxil.keys.test", { provider: id });
-      setResults({ ...results(), [id]: res?.ok ? t("connectors.testOk") : t("connectors.testFailed", { error: res?.error ?? "unknown" }) });
-    } catch (e) {
-      setResults({ ...results(), [id]: t("connectors.testFailed", { error: formatUiError(e) }) });
-    } finally {
-      setBusy("");
-    }
-  };
-
-  const remove = async (id: string, label: string) => {
-    if (!window.confirm(t("connectors.removeConfirm", { provider: label }))) return;
-    try {
-      await request("noxil.keys.remove", { provider: id });
-      await load();
-    } catch (e) {
-      setError(t("connectors.error", { error: formatUiError(e) }));
-    }
-  };
 
   const status = (c: ConnectorEntry): { label: string; tone: "ok" | "warn" | "off" } => {
     const conn = backend()[c.id]?.connection;
