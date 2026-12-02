@@ -82,6 +82,9 @@ import { registerPluginManagementEnglish } from "../../ui/src/i18n/locales/en-pl
 import { registerMeteringEnglish } from "../../ui/src/i18n/locales/en-metering.ts";
 import { registerModelStoreEnglish } from "../../ui/src/i18n/locales/en-model-store.ts";
 import { registerEngineEnglish } from "../../ui/src/i18n/locales/en-engine.ts";
+import { registerOverviewEnglish } from "../../ui/src/i18n/locales/en-overview.ts";
+import { registerBrowserAgentEnglish } from "../../ui/src/i18n/locales/en-browser-agent.ts";
+import { registerVoiceEnglish } from "../../ui/src/i18n/locales/en-voice.ts";
 import { registerPortalsEnglish } from "../../ui/src/i18n/locales/en-portals.ts";
 import { registerConnectorsEnglish } from "../../ui/src/i18n/locales/en-connectors.ts";
 import { registerWorkspaceEnglish } from "../../ui/src/i18n/locales/en-workspace.ts";
@@ -235,6 +238,9 @@ const sourceFiles = [
   "en-plugin-management.ts",
   "en-portals.ts",
   "en-engine.ts",
+  "en-overview.ts",
+  "en-browser-agent.ts",
+  "en-voice.ts",
   "en-model-store.ts",
   "en-metering.ts",
   "en-connectors.ts",
@@ -799,6 +805,9 @@ export function loadControlUiSourceCatalog(): TranslationMap {
     registerPluginManagementEnglish.catalog,
     registerPortalsEnglish.catalog,
     registerEngineEnglish.catalog,
+    registerOverviewEnglish.catalog,
+    registerBrowserAgentEnglish.catalog,
+    registerVoiceEnglish.catalog,
     registerModelStoreEnglish.catalog,
     registerMeteringEnglish.catalog,
     registerConnectorsEnglish.catalog,
