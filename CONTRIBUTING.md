@@ -10,7 +10,7 @@ Welcome! 🌙
 
 ## Maintainers
 
-Noxil is maintained by Hani Nehlawi ([@hnehlawy-sketch](https://github.com/hnehlawy-sketch)).
+Noxil is maintained by Noxil contributors ([@hnehlawy-sketch](https://github.com/hnehlawy-sketch)).
 
 ## How to Contribute
 
