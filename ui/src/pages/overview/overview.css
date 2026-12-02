@@ -4,6 +4,7 @@ noxil-overview-page { display: block; height: 100%; overflow: auto; }
 .ov-head h1 { margin: 0 0 4px; font-size: 24px; color: var(--text-strong, #0f1b3d); }
 .ov-head p { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
 .ov-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; }
+.ov-btn svg { width: 15px; height: 15px; flex: none; }
 .ov-btn:hover:not(:disabled) { background: #f3f6fd; } .ov-btn:disabled { opacity: .5; cursor: default; }
 .ov-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c3be; background: #fdf1f0; color: #8f2a22; font-size: 14px; }
 .ov-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }

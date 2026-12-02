@@ -54,6 +54,7 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
     },
   );
   const [secret, setSecret] = createSignal("");
+  const [showSecret, setShowSecret] = createSignal(false);
   const [busy, setBusy] = createSignal("");
   const [tg, setTg] = createSignal<{ enabled: boolean; keySaved: boolean } | null>(null);
   const [tgNote, setTgNote] = createSignal("");
@@ -203,17 +204,19 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
                 </a>
                 <header class="cn-setup-head">
                   <span class={c().icon ? "cn-logo cn-logo--brand cn-logo--lg" : "cn-logo cn-logo--brand cn-logo--letter cn-logo--lg"} data-letter={c().label.slice(0, 1)} style={{ "--cn-color": c().color, "--cn-mask": `url("${inferControlUiPublicAssetPath(`connector-icons/${c().icon}.svg`)}")` }} aria-hidden="true" />
-                  <div>
-                    <h1 ref={(el) => (setupHeading = el)} tabindex="-1">{c().label}</h1>
+                  <div class="cn-setup-titles">
+                    <div class="cn-setup-titleline">
+                      <h1 ref={(el) => (setupHeading = el)} tabindex="-1">{c().label}</h1>
+                      <span class={`cn-chip cn-chip--${status(c()).tone}`}><i />{status(c()).label}</span>
+                    </div>
                     <p>{t(`connectors.cat_${i18nId(c().id)}_what`)}</p>
                   </div>
-                  <span class={`cn-chip cn-chip--${status(c()).tone}`}><i />{status(c()).label}</span>
                 </header>
                 <div class="cn-flow cn-flow--screen">
+                        <div class="cn-panel">
                         <ol class="cn-steps">
                           <For each={c().steps}>{(_step, n) => <li>{t(`connectors.cat_${i18nId(c().id)}_s${n()}`)}</li>}</For>
                         </ol>
-                        <div class="cn-panel">
                           <Show when={backend()[c().id]?.connection?.detail}>
                             <p class="cn-note">{backend()[c().id]?.connection?.detail}</p>
                           </Show>
@@ -238,15 +241,27 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
                                 />
                               )}
                             </For>
-                            <input
-                              class="cn-input"
-                              type="password"
-                              autocomplete="off"
-                              placeholder={keyFor(keyId(c(), backend()[c().id])) ? t("connectors.replaceKey") : t("connectors.pasteKey", { name: c().label })}
-                              aria-label={t("connectors.pasteKey", { name: c().label })}
-                              value={secret()}
-                              onInput={(e) => setSecret(e.currentTarget.value)}
-                            />
+                            <label class="cn-label" for="cn-secret">{t("connectors.keyLabel", { name: c().label })}</label>
+                            <div class="cn-secret">
+                              <input
+                                id="cn-secret"
+                                class="cn-input"
+                                type={showSecret() ? "text" : "password"}
+                                autocomplete="off"
+                                placeholder={keyFor(keyId(c(), backend()[c().id])) ? t("connectors.replaceKey") : t("connectors.pasteKey", { name: c().label })}
+                                value={secret()}
+                                onInput={(e) => setSecret(e.currentTarget.value)}
+                              />
+                              <button
+                                class="cn-eye"
+                                type="button"
+                                aria-pressed={showSecret()}
+                                aria-label={showSecret() ? t("connectors.hideKey") : t("connectors.showKey")}
+                                onClick={() => setShowSecret(!showSecret())}
+                              >
+                                <Icon name={showSecret() ? "eyeOff" : "eye"} />
+                              </button>
+                            </div>
                             <div class="cn-actions">
                               <button
                                 class="cn-btn cn-btn--primary"

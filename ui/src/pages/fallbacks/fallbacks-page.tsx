@@ -150,8 +150,10 @@ export function FallbacksPage() {
           <p>{t("fallbacks.intro")}</p>
         </header>
         <Show when={error()}>
-          <p class="fb-error" role="alert">{error()}</p>
-          <button class="fb-btn" type="button" onClick={() => void load()}>{t("fallbacks.retry")}</button>
+          <div class="fb-banner" role="alert">{error()}</div>
+          <div class="fb-actions">
+            <button class="fb-btn fb-btn--ghost" type="button" onClick={() => void load()}>{t("fallbacks.retry")}</button>
+          </div>
         </Show>
         <Show when={loading()}>
           <p class="fb-sub" role="status">{t("fallbacks.loading")}</p>
