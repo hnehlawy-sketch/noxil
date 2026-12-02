@@ -255,7 +255,7 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
                               <button
                                 class="cn-eye"
                                 type="button"
-                                aria-pressed={showSecret()}
+                                aria-pressed={showSecret() ? "true" : "false"}
                                 aria-label={showSecret() ? t("connectors.hideKey") : t("connectors.showKey")}
                                 onClick={() => setShowSecret(!showSecret())}
                               >
