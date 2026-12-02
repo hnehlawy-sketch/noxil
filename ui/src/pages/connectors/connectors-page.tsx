@@ -39,11 +39,10 @@ export function ConnectorsPage() {
   const [msg, setMsg] = createSignal<Record<string, string>>({});
   const [loading, setLoading] = createSignal(false);
   const [error, setError] = createSignal("");
-  const [notice, setNotice] = createSignal("");
+  const [notice] = createSignal("");
   const [openConnector, setOpenConnector] = createSignal<string | null>(null);
   const [secret, setSecret] = createSignal("");
   const [busy, setBusy] = createSignal("");
-  const [results, setResults] = createSignal<Record<string, string>>({});
   const [tg, setTg] = createSignal<{ enabled: boolean; keySaved: boolean } | null>(null);
   const [tgNote, setTgNote] = createSignal("");
   let loaded = false;
