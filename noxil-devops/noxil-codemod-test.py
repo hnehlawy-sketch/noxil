@@ -52,4 +52,20 @@ class CodemodTest(unittest.TestCase):
             self.assertIn('createTokenjuiceOpenClawEmbeddedExtension', out)
             self.assertIn('"tokenjuice/openclaw"', out)
             self.assertIn('"Noxil"', out)
+    def test_other_upstream_repo_links_not_pointed_at_maintainer_handle(self):
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.check_call(['git', '-C', d, *a], stdout=subprocess.DEVNULL)
+            git('init', '-q')
+            src = ('see https://github.com/openclaw/openclaw/issues/1\n'
+                   'skill https://github.com/openclaw/agent-skills/tree/main/skills/x\n'
+                   'bun https://github.com/openclaw/bun\n')
+            open(os.path.join(d, 'e.md'), 'w').write(src)
+            git('add', '-A')
+            subprocess.check_call(['python3', CODEMOD, d], stdout=subprocess.DEVNULL)
+            out = open(os.path.join(d, 'e.md')).read()
+            self.assertIn('https://github.com/hnehlawy-sketch/noxil/issues/1', out)
+            self.assertIn('https://github.com/openclaw/agent-skills/tree/main/skills/x', out)
+            self.assertIn('https://github.com/openclaw/bun', out)
+            self.assertNotIn('hnehlawy-sketch/agent-skills', out)
+            self.assertNotIn('hnehlawy-sketch/bun', out)
 if __name__ == '__main__': unittest.main()
