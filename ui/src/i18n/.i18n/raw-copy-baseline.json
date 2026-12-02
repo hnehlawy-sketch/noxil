@@ -230,6 +230,13 @@
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/components/solid/noxil-login-stage.tsx",
+      "text": "ELITE AI"
+    },
+    {
+      "count": 1,
+      "kind": "html-text",
+      "name": "text",
+      "path": "ui/src/components/solid/noxil-login-stage.tsx",
       "text": "NOXIL"
     },
     {
