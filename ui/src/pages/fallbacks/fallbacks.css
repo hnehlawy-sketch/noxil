@@ -1,0 +1,24 @@
+noxil-fallbacks-page { display: block; height: 100%; overflow: auto; }
+.fb-wrap { max-width: 760px; margin: 0 auto; padding: 28px 24px 56px; display: grid; gap: 18px; }
+.fb-head h1 { margin: 0 0 4px; font-size: 24px; color: var(--text-strong, #0f1b3d); }
+.fb-head p { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
+.fb-card { display: grid; gap: 12px; padding: 16px; background: var(--card, #fff); border: 1px solid var(--border, #e3e7f2); border-radius: 14px; }
+.fb-card h2 { margin: 0; font-size: 14px; color: var(--text-strong, #0f1b3d); }
+.fb-field { display: grid; gap: 6px; font-size: 13px; color: var(--text-strong, #0f1b3d); }
+.fb-select { min-height: 40px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; }
+.fb-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.fb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border, #e3e7f2); border-radius: 10px; font-size: 13px; }
+.fb-row b { flex: 1 1 200px; word-break: break-all; font-weight: 600; }
+.fb-result { flex-basis: 100%; font-size: 12px; }
+.fb-result--ok { color: #0a7a4b; } .fb-result--bad { color: #c0362c; }
+.fb-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-add .fb-select { flex: 1 1 220px; }
+.fb-sub { margin: 0; font-size: 12px; color: var(--muted, #6b7799); }
+.fb-note { padding: 12px 14px; border-radius: 12px; background: #eef4ff; border: 1px solid #cfdcf8; color: #1a3f9c; font-size: 13px; }
+.fb-error { margin: 0; font-size: 13px; color: #c0362c; }
+.fb-ok { margin: 0; font-size: 13px; color: #0a7a4b; }
+.fb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; }
+.fb-btn--primary { background: #1f56d6; border-color: #1f56d6; color: #fff; }
+.fb-btn:disabled { opacity: .5; cursor: default; }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .fb-wrap { padding: 18px 14px 40px; } .fb-actions .fb-btn { flex: 1 1 100%; } }

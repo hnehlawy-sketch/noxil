@@ -53,6 +53,7 @@ const APP_ROUTE_DEFINITIONS = {
   overview: { path: "/overview" },
   "voice-settings": { path: "/voice" },
   "browser-agent": { path: "/browser" },
+  fallbacks: { path: "/fallbacks" },
   metering: { path: "/metering" },
   "model-store": { path: "/models" },
   engine: { path: "/engine" },
