@@ -47,9 +47,12 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
     return id && CONNECTORS.some((x) => x.id === id) ? id : null;
   };
   let setupHeading: HTMLHeadingElement | undefined;
-  createEffect(() => {
-    if (openConnector()) queueMicrotask(() => setupHeading?.focus());
-  });
+  createEffect(
+    () => openConnector(),
+    (open) => {
+      if (open) queueMicrotask(() => setupHeading?.focus());
+    },
+  );
   const [secret, setSecret] = createSignal("");
   const [busy, setBusy] = createSignal("");
   const [tg, setTg] = createSignal<{ enabled: boolean; keySaved: boolean } | null>(null);
