@@ -251,7 +251,7 @@ export function ProvidersPage() {
           <div class="cn-tiles">
             <For each={presets()}>
               {(p) => (
-                <button class={{ "cn-tile": true, "cn-tile--open": open() === p.id }} aria-expanded={open() === p.id} onClick={() => toggle(p)}>
+                <button class={{ "cn-tile": true, "cn-tile--open": open() === p.id }} aria-expanded={open() === p.id ? "true" : "false"} onClick={() => toggle(p)}>
                   <span class="cn-logo"><ProviderBrandIcon provider={p.id} /></span>
                   <b>{p.label}</b>
                   <span class="cn-sub">{chip(p)}</span>
@@ -259,7 +259,7 @@ export function ProvidersPage() {
                 </button>
               )}
             </For>
-            <button class={{ "cn-tile": true, "cn-tile--open": open() === CUSTOM }} aria-expanded={open() === CUSTOM} onClick={() => { setSecret(""); setOpen(open() === CUSTOM ? null : CUSTOM); }}>
+            <button class={{ "cn-tile": true, "cn-tile--open": open() === CUSTOM }} aria-expanded={open() === CUSTOM ? "true" : "false"} onClick={() => { setSecret(""); setOpen(open() === CUSTOM ? null : CUSTOM); }}>
               <span class="cn-logo"><Icon name="plus" /></span>
               <b>{t("connectors.custom")}</b>
               <span class="cn-sub">{t("connectors.customSub")}</span>

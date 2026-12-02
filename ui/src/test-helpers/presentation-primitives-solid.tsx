@@ -290,7 +290,6 @@ function Icons() {
         "alertTriangle",
         "folder",
         "mark",
-        "lobster",
         "github",
       ] as const
     ).map((name) => ({ label: name, icon: <Icon name={name} /> })),

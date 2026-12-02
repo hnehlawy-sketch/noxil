@@ -153,7 +153,7 @@ type EnglishCatalog = TranslationMap & {
   configForm: TranslationMap &
     Record<"hideValue" | "revealValue" | "defaultValue", string> & { sections: TranslationMap };
   quickSettings: TranslationMap & {
-    appearance: TranslationMap & Record<"mascotVisits", string>;
+    appearance: TranslationMap & Record<"lobsterVisits", string>;
     personal: TranslationMap & Record<"browserOnly", string>;
   };
   activityFeed: TranslationMap & Record<"viewingNow" | "showing", string>;

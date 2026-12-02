@@ -50,7 +50,6 @@ export function createMockNoxilApi(options: MockNoxilOptions = {}): NoxilApi {
 
   const keys = new Map<string, string>();
   let syncSignedIn = false;
-  let syncEmail: string | undefined;
   let syncHasPassphrase = false;
   const syncCollections = new Map<string, { version: number; updatedAt: number; data: unknown }>();
   let pendingCode: { email: string; code: string } | undefined;
@@ -136,7 +135,6 @@ export function createMockNoxilApi(options: MockNoxilOptions = {}): NoxilApi {
       }
       pendingCode = undefined;
       syncSignedIn = true;
-      syncEmail = email;
       return { ok: true as const };
     },
     async syncSetPassphrase(passphrase: string) {
@@ -148,7 +146,6 @@ export function createMockNoxilApi(options: MockNoxilOptions = {}): NoxilApi {
     },
     async syncSignOut() {
       syncSignedIn = false;
-      syncEmail = undefined;
       return { ok: true as const };
     },
     async syncPush(collection: string, data: unknown, baseVersion: number) {

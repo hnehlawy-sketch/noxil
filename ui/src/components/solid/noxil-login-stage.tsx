@@ -71,7 +71,7 @@ export function NoxilLoginStage(): JSX.Element {
     ];
     let NL = 0;
     for (let i = 1; i < NP.length; i++) {
-      NL += Math.hypot(NP[i][0] - NP[i - 1][0], NP[i][1] - NP[i - 1][1]);
+      NL += Math.hypot(NP[i]![0] - NP[i - 1]![0], NP[i]![1] - NP[i - 1]![1]);
     }
     const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
     const t0 = performance.now();

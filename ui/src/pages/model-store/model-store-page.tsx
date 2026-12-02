@@ -137,7 +137,7 @@ export function ModelStorePage() {
         <div class="ms-tabs" role="tablist">
           <For each={FILTERS}>
             {(f) => (
-              <button role="tab" aria-selected={filter() === f} class={{ "ms-tab": true, "ms-tab--on": filter() === f }} onClick={() => setFilter(f)}>
+              <button role="tab" aria-selected={filter() === f ? "true" : "false"} class={{ "ms-tab": true, "ms-tab--on": filter() === f }} onClick={() => setFilter(f)}>
                 {t(`modelStore.${f}`)}
               </button>
             )}

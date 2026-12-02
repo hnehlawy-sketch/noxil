@@ -213,7 +213,7 @@ export function MeteringPage() {
                     </span>
                     <span class="mt-edit">
                       <Show when={!LOCAL.has(r.providerId)}>
-                        <button class="mt-link" onClick={() => openEdit(r)} aria-expanded={editing() === rowKey(r)}>
+                        <button class="mt-link" onClick={() => openEdit(r)} aria-expanded={editing() === rowKey(r) ? "true" : "false"}>
                           {t("metering.editPrice")}
                         </button>
                       </Show>

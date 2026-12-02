@@ -14,7 +14,6 @@ import { LobsterSvg } from "../../components/lobster-pet-artwork.tsx";
 import { canonicalLobsterLook, lobsterLookStyle } from "../../components/lobster-pet-identity.ts";
 import { lobsterPaletteName } from "../../components/lobster-pet-lore.ts";
 import {
-  LOBSTER_PALETTE_WEIGHTS,
   LOBSTER_PET_PALETTES,
 } from "../../components/lobster-pet-palettes.ts";
 import { NOXIL_LOBSTERDEX_ENABLED } from "../../noxil/flags.ts";

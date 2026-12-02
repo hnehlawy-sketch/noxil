@@ -1,13 +1,12 @@
 import { For, Show, createSignal } from "solid-js";
 import { inferControlUiPublicAssetPath } from "../../app/public-assets.ts";
 import { Icon } from "../../components/solid/icon.tsx";
-import { ProviderBrandIcon } from "../../components/solid/provider-icon.tsx";
 import { registerConnectorsEnglish } from "../../i18n/locales/en-connectors.ts";
 import { formatUiError } from "../../lib/format-error.ts";
 import { projectGateway } from "../../lib/reactive/application.ts";
 import { useApplication } from "../../lib/reactive/context.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
-import { AI_PROVIDERS, CONNECTORS, type ConnectorEntry, type ProviderEntry } from "./catalog.ts";
+import { CONNECTORS, type ConnectorEntry, type ProviderEntry } from "./catalog.ts";
 import "./connectors.css";
 
 registerEnglishCatalog(registerConnectorsEnglish);
@@ -41,7 +40,6 @@ export function ConnectorsPage() {
   const [loading, setLoading] = createSignal(false);
   const [error, setError] = createSignal("");
   const [notice, setNotice] = createSignal("");
-  const [openProvider, setOpenProvider] = createSignal<string | null>(null);
   const [openConnector, setOpenConnector] = createSignal<string | null>(null);
   const [secret, setSecret] = createSignal("");
   const [busy, setBusy] = createSignal("");
@@ -185,57 +183,6 @@ export function ConnectorsPage() {
     }
   };
 
-  const KeyForm = (props: { id: string; label: string; url?: string }) => (
-    <div class="cn-panel">
-      <Show when={keyFor(props.id)}>
-        {(k) => (
-          <div class="cn-saved">
-            <Icon name="shieldCheck" />
-            <span>{t("connectors.keySaved")}</span>
-            <code>{k().hint}</code>
-            <span class="cn-result">{results()[props.id] ?? ""}</span>
-            <button class="cn-btn" onClick={() => void test(props.id)} disabled={busy() === `test:${props.id}`}>
-              {busy() === `test:${props.id}` ? t("connectors.testing") : t("connectors.test")}
-            </button>
-            <button class="cn-btn cn-btn--danger" onClick={() => void remove(props.id, props.label)}>
-              {t("connectors.remove")}
-            </button>
-          </div>
-        )}
-      </Show>
-      <form
-        class="cn-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void save(props.id);
-        }}
-      >
-        <input
-          class="cn-input"
-          type="password"
-          autocomplete="off"
-          placeholder={t("connectors.pasteKey", { name: props.label })}
-          aria-label={t("connectors.pasteKey", { name: props.label })}
-          value={secret()}
-          onInput={(e) => setSecret(e.currentTarget.value)}
-        />
-        <button class="cn-btn cn-btn--primary" type="submit" disabled={!secret() || busy() === `save:${props.id}`}>
-          {busy() === `save:${props.id}` ? t("connectors.saving") : keyFor(props.id) ? t("connectors.replaceKey") : t("connectors.save")}
-        </button>
-      </form>
-      <Show when={props.url}>
-        <a class="cn-link" href={props.url} target="_blank" rel="noopener noreferrer">
-          {t("connectors.getKey", { name: props.label })}
-        </a>
-      </Show>
-    </div>
-  );
-
-  const toggleProvider = (p: ProviderEntry) => {
-    setSecret("");
-    setOpenProvider(openProvider() === p.id ? null : p.id);
-  };
-  const toggleConnector = (c: ConnectorEntry) => {
     setSecret("");
     setOpenConnector(openConnector() === c.id ? null : c.id);
   };
