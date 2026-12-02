@@ -57,6 +57,7 @@ const enConnectors = {
     retest: "Test again",
     back: "All connectors",
     close: "Close",
+    back: "Back to connectors",
     botOn: "Telegram bot is on",
     botOff: "Turn on the Telegram bot",
     botNeedsKey: "Verify the bot token first.",

@@ -28,6 +28,7 @@ export const INTERNAL_PLUGIN_SETTINGS_PATH_PARAM = "__noxilPluginSettingsPath";
 export const INTERNAL_SKILLS_PATH_PARAM = "__noxilSkillsPath";
 export const INTERNAL_SKILL_SETTINGS_PATH_PARAM = "__noxilSkillSettingsPath";
 export const INTERNAL_TEMPLATES_PATH_PARAM = "__noxilTemplatesPath";
+export const INTERNAL_CONNECTORS_PATH_PARAM = "__noxilConnectorsPath";
 export const INTERNAL_WORKBOARD_PATH_PARAM = "__noxilWorkboardPath";
 export const CONTROL_UI_DOCUMENT_ROUTE_PATHS = {
   approval: "/approve",
@@ -382,6 +383,18 @@ export function memoryTabFromPath(pathname: string, basePath = ""): MemoryRouteT
   return segment === "memories" || segment === "dreams" || segment === "settings" ? segment : null;
 }
 
+export function pathForConnector(id: string, basePath = ""): string {
+  if (!/^[a-z0-9-]+$/u.test(id)) {
+    throw new Error("Invalid connector id for a route path.");
+  }
+  return `${pathForRoute("connectors", basePath)}/${id}`;
+}
+
+export function connectorIdFromPath(pathname: string, basePath = ""): string | null {
+  const segment = routePathSuffix(pathname, "connectors", basePath);
+  return segment && /^[a-z0-9-]+$/u.test(segment) ? segment : null;
+}
+
 function isLegacyPluginsDiscoveryPath(pathname: string, basePath = ""): boolean {
   const normalizedPath = normalizePath(pathname);
   return normalizedPath === `${pathForRoute("plugin-settings", basePath)}/discover`;
@@ -583,6 +596,7 @@ const DYNAMIC_ROUTE_PATH_PARAMS = {
   memory: INTERNAL_MEMORY_PATH_PARAM,
   plugins: INTERNAL_PLUGINS_PATH_PARAM,
   templates: INTERNAL_TEMPLATES_PATH_PARAM,
+  connectors: INTERNAL_CONNECTORS_PATH_PARAM,
   "plugin-settings": INTERNAL_PLUGIN_SETTINGS_PATH_PARAM,
   skills: INTERNAL_SKILLS_PATH_PARAM,
   "skill-settings": INTERNAL_SKILL_SETTINGS_PATH_PARAM,
@@ -607,6 +621,7 @@ const DYNAMIC_ROUTE_MATCHERS = [
   ["workboard", workboardBoardIdFromPath],
   ["memory", memoryTabFromPath],
   ["plugins", pluginCatalogIdFromPath],
+  ["connectors", connectorIdFromPath],
   ["plugins", isLegacyPluginsDiscoveryPath],
   ["plugin-settings", pluginSettingsIdFromPath],
   ["skills", isSkillsPagePath],
