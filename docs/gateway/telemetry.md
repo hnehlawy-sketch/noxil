@@ -100,7 +100,7 @@ a newer release appears within an hour of the daily check that found it.
 
 For testing or self-hosting, set `NOXIL_TELEMETRY_ENDPOINT` to your complete
 replacement endpoint URL. The public server source is available at
-[noxil/telemetry](https://github.com/hnehlawy-sketch/telemetry).
+[noxil/telemetry](https://github.com/openclaw/telemetry).
 
 ## Identifier-free installation counting
 

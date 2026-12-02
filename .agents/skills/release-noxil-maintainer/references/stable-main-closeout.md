@@ -143,7 +143,7 @@ NoxHub work and its owner/run/attempt as a separate follow-up.
 
 Pin main and release SHAs, then explicitly fetch missing audit blobs in batches of
 at most 1,024 through the existing source-acquisition owner
-([RRI691](https://github.com/hnehlawy-sketch/tideclaw/blob/main/release/retrospectives/2026.11.1.md#L875-L882)).
+([RRI691](https://github.com/openclaw/tideclaw/blob/main/release/retrospectives/2026.11.1.md#L875-L882)).
 Semantically compare release changes—including intermediate changes and merge
 resolutions—against pinned main with `git --no-lazy-fetch`; report missing content
 as an incomplete audit.

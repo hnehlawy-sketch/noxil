@@ -109,7 +109,7 @@ Existing auto/queue/admin and GraphQL-quota routes keep their own contracts; the
 explicit [prior-CI admin route](/reference/scripts/prior-ci) still uses the synchronous `/merge` endpoint.
 Async PUT and status GET prepend `-H 'X-Octopool-Require: merge-async-v1'` as the first
 API option, before `--hostname`. This requires the structural async merge guard in
-[Octopool PR #231](https://github.com/hnehlawy-sketch/octopool/pull/231): older protected wrappers reject the marker before rewriting or native
+[Octopool PR #231](https://github.com/openclaw/octopool/pull/231): older protected wrappers reject the marker before rewriting or native
 GitHub I/O. Upgrade Octopool if refused; never remove the marker or replay an
 uncertain intent. Native `gh` and empty rewrite policies pass the harmless header
 through without rewriting authority. No Worker deployment or credential change

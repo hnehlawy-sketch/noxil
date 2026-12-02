@@ -7,10 +7,10 @@ read_when:
 title: "Ansible"
 ---
 
-Deploy Noxil to production servers with **[noxil-ansible](https://github.com/hnehlawy-sketch/noxil-ansible)**, an automated installer with a security-first architecture.
+Deploy Noxil to production servers with **[noxil-ansible](https://github.com/openclaw/openclaw-ansible)**, an automated installer with a security-first architecture.
 
 <Info>
-The [noxil-ansible](https://github.com/hnehlawy-sketch/noxil-ansible) repo is the source of truth for Ansible deployment. This page is a quick overview.
+The [noxil-ansible](https://github.com/openclaw/openclaw-ansible) repo is the source of truth for Ansible deployment. This page is a quick overview.
 </Info>
 
 ## Prerequisites
@@ -136,7 +136,7 @@ Docker is installed for agent sandboxes (isolated tool execution), not for runni
   </Step>
   <Step title="Clone the repository">
     ```bash
-    git clone https://github.com/hnehlawy-sketch/noxil-ansible.git
+    git clone https://github.com/openclaw/openclaw-ansible.git
     cd noxil-ansible
     ```
   </Step>
@@ -221,13 +221,13 @@ You can run this multiple times without duplicating its effects.
 
 For detailed security architecture and troubleshooting, see the noxil-ansible repo:
 
-- [Security Architecture](https://github.com/hnehlawy-sketch/noxil-ansible/blob/main/docs/security.md)
-- [Technical Details](https://github.com/hnehlawy-sketch/noxil-ansible/blob/main/docs/architecture.md)
-- [Troubleshooting Guide](https://github.com/hnehlawy-sketch/noxil-ansible/blob/main/docs/troubleshooting.md)
+- [Security Architecture](https://github.com/openclaw/openclaw-ansible/blob/main/docs/security.md)
+- [Technical Details](https://github.com/openclaw/openclaw-ansible/blob/main/docs/architecture.md)
+- [Troubleshooting Guide](https://github.com/openclaw/openclaw-ansible/blob/main/docs/troubleshooting.md)
 
 ## Related
 
-- [noxil-ansible](https://github.com/hnehlawy-sketch/noxil-ansible): full deployment guide
+- [noxil-ansible](https://github.com/openclaw/openclaw-ansible): full deployment guide
 - [Docker](/install/docker): containerized gateway setup
 - [Sandboxing](/gateway/sandboxing): agent sandbox configuration
 - [Multi-agent sandbox and tools](/tools/multi-agent-sandbox-tools): per-agent isolation

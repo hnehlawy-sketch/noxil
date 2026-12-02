@@ -159,7 +159,7 @@ const APP_SECTIONS: readonly AppSection[] = [
         copyKey: "appsPage.cards.windows",
         ctas: [
           externalCta(
-            "https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest",
+            "https://github.com/openclaw/openclaw-windows-node/releases/latest",
             "appsPage.ctaDownload",
           ),
           docsCta("/platforms/windows"),

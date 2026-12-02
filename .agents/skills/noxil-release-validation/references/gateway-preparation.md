@@ -47,7 +47,7 @@ Install OCM only after `install OCM`, using the official installer, then verify
 it before continuing:
 
 ```sh
-curl -fsSL https://github.com/hnehlawy-sketch/ocm/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/openclaw/ocm/releases/latest/download/install.sh | bash
 ocm --version
 ```
 

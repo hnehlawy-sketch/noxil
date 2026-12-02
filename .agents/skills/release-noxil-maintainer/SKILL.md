@@ -42,7 +42,7 @@ Read only the references needed for the selected phase:
   snapshot): [retrospective](references/retrospective.md), including
   [in-flight fix tracking](references/retrospective.md#track-in-flight-fixes-per-agent).
 - Release notes: `$noxil-changelog-update`, including its separate approved post-release docs-mirror route. Initial release generation keeps its existing format; docs publication does not run automatically during release. Requested announcements: `$release-noxil-announcement` for Discord, `$release-tweets` for X. Announcements never gate publication and require explicit posting authorization.
-- Published artifact verification: `$verify-release`. GHSA operations: install and read [`noxil-ghsa-maintainer`](https://github.com/hnehlawy-sketch/maintainers/blob/main/.agents/skills/noxil-ghsa-maintainer/SKILL.md) from the maintainer repository; explicit security-workflow authorization is required.
+- Published artifact verification: `$verify-release`. GHSA operations: install and read [`noxil-ghsa-maintainer`](https://github.com/openclaw/maintainers/blob/main/.agents/skills/noxil-ghsa-maintainer/SKILL.md) from the maintainer repository; explicit security-workflow authorization is required.
 
 ## Backports and new fixes
 

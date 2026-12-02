@@ -29,9 +29,9 @@ container memory limit; extra host RAM alone does not raise it.
 Prefer a normal app download over the CLI? Noxil ships desktop companions:
 
 - **Windows (recommended)**: the native [Windows Hub](/platforms/windows#recommended-windows-hub) companion app — a signed installer you download and run like any Windows app, with setup, tray status, chat, and node mode:
-  - [NoxilCompanion-Setup-x64.exe](https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest/download/NoxilCompanion-Setup-x64.exe)
-  - [NoxilCompanion-Setup-arm64.exe](https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest/download/NoxilCompanion-Setup-arm64.exe)
-  - All Hub releases: [Windows Hub releases page](https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest)
+  - [NoxilCompanion-Setup-x64.exe](https://github.com/openclaw/openclaw-windows-node/releases/latest/download/NoxilCompanion-Setup-x64.exe)
+  - [NoxilCompanion-Setup-arm64.exe](https://github.com/openclaw/openclaw-windows-node/releases/latest/download/NoxilCompanion-Setup-arm64.exe)
+  - All Hub releases: [Windows Hub releases page](https://github.com/openclaw/openclaw-windows-node/releases/latest)
 - **macOS**: the [macOS menu bar app](/platforms/macos) — download the `Noxil-<version>.dmg` (preferred) or `.zip` asset from [Noxil GitHub releases](https://github.com/hnehlawy-sketch/noxil/releases), then install and launch **Noxil.app**. See the [macOS app page](/platforms/macos) for details, including what to do when the newest release ships no macOS asset.
 
 On Windows, the cross-platform [Tauri desktop app](/platforms/windows#backup-tauri-desktop-app)

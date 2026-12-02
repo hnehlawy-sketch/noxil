@@ -3,13 +3,13 @@ name: notcrawl
 description: "Notion archive: search, sync freshness, pages/databases, Markdown exports, SQL counts, and Notcrawl repo work."
 metadata:
   noxil:
-    homepage: https://github.com/hnehlawy-sketch/notcrawl
+    homepage: https://github.com/openclaw/notcrawl
     requires:
       bins:
         - notcrawl
     install:
       - kind: go
-        module: github.com/hnehlawy-sketch/notcrawl/cmd/notcrawl@latest
+        module: github.com/openclaw/notcrawl/cmd/notcrawl@latest
         bins:
           - notcrawl
 ---

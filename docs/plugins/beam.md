@@ -69,7 +69,7 @@ cloudflared access curl https://gateway.example.com/api/v1/beam/sessions \
   --data-binary @sanitized-beam.json
 ```
 
-The `beam` skill in [noxil/agent-skills](https://github.com/hnehlawy-sketch/agent-skills) handles local transcript discovery, redaction, Cloudflare Access login, and upload for Claude Code and Codex.
+The `beam` skill in [noxil/agent-skills](https://github.com/openclaw/agent-skills) handles local transcript discovery, redaction, Cloudflare Access login, and upload for Claude Code and Codex.
 
 ## Request
 
@@ -169,7 +169,7 @@ Both API versions share the same per-IP upload limits.
 An accepted v1 write may supersede a v2 revision even at the same source timestamp.
 Inspect the current head on a precondition failure. Packet-local speaker labels
 identify participants only within the imported packet and confer no Gateway identity.
-The bundled receiver uses the [standalone Beam packet schema and validator](https://github.com/hnehlawy-sketch/beam/tree/a4272c5bde4e52cdf87a1534447a6b98f3fb4a7b/schema).
+The bundled receiver uses the [standalone Beam packet schema and validator](https://github.com/openclaw/beam/tree/a4272c5bde4e52cdf87a1534447a6b98f3fb4a7b/schema).
 
 ### Release the reviewed revision
 

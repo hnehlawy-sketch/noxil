@@ -3563,7 +3563,7 @@ stage_bun() {
     TMPFILES+=("$work")
     archive="$work/bun.zip"
     run_quiet_step "Downloading Noxil Bun" download_file \
-        "${NOXIL_INSTALL_BUN_RELEASE_BASE_URL:-https://github.com/hnehlawy-sketch/bun/releases/download}/$BUN_TAG/$BUN_ASSET" "$archive"
+        "${NOXIL_INSTALL_BUN_RELEASE_BASE_URL:-https://github.com/openclaw/bun/releases/download}/$BUN_TAG/$BUN_ASSET" "$archive"
     if [[ "$(bun_sha256 "$archive")" != "$BUN_ARCHIVE_SHA" ]]; then
         ui_error "Bun archive checksum mismatch; no binary was executed. Retry or choose another published version."
         return 1

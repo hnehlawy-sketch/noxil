@@ -346,6 +346,6 @@ pnpm lobster:validators:check
 ```
 
 Upstream follow-up: port the generated fixed checks and request-scoped compiler
-hook to [noxil/lobster](https://github.com/hnehlawy-sketch/lobster), then remove this
+hook to [noxil/lobster](https://github.com/openclaw/lobster), then remove this
 patch and its exact-version guard when a published version passes the Lobster
 runner validation suite and the AOT/codegen-ban probe without the patch.

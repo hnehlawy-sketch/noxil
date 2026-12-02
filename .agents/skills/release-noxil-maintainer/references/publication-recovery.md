@@ -449,7 +449,7 @@ after an approved change.
 
 To promote an already-published core version to `extended-stable`, use
 `mode=promote_extended_stable` with an exact public final release tag after
-[noxil/releases#27](https://github.com/hnehlawy-sketch/releases/pull/27) is merged
+[noxil/releases#27](https://github.com/openclaw/releases/pull/27) is merged
 and available on the release repository's `main`:
 
 ```bash

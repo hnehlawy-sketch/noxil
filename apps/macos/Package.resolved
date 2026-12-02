@@ -4,7 +4,7 @@
     {
       "identity" : "axorcist",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hnehlawy-sketch/AXorcist.git",
+      "location" : "https://github.com/openclaw/AXorcist.git",
       "state" : {
         "revision" : "6322e77a934e42f95ec912a32bdc9af014b5524e",
         "version" : "0.2.2"
@@ -49,7 +49,7 @@
     {
       "identity" : "peekaboo",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hnehlawy-sketch/Peekaboo.git",
+      "location" : "https://github.com/openclaw/Peekaboo.git",
       "state" : {
         "revision" : "e08807d08c956471012b595a4d2bddb4dc8031ea",
         "version" : "4.9.6"

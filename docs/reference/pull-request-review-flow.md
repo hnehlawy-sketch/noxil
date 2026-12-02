@@ -43,12 +43,12 @@ exceptions are "Decide authority once" in the root `AGENTS.md`.
 
 ### Set up a local reviewer
 
-- **Autoreview:** follow the public [shared setup](https://github.com/hnehlawy-sketch/agent-skills#shared-autoreview)
-  and [autoreview skill](https://github.com/hnehlawy-sketch/agent-skills/tree/main/skills/autoreview).
+- **Autoreview:** follow the public [shared setup](https://github.com/openclaw/agent-skills#shared-autoreview)
+  and [autoreview skill](https://github.com/openclaw/agent-skills/tree/main/skills/autoreview).
   Read the full installed skill. After source updates, reinstall copy-mode skills
   using that setup guide. The helper's `--version` identifies its content, not a
   release or trusted proof of execution.
-- **ClawSweeper:** use the public [source-checkout setup and local skill](https://github.com/hnehlawy-sketch/clawsweeper/blob/main/.agents/skills/local-clawsweeper-review/SKILL.md).
+- **ClawSweeper:** use the public [source-checkout setup and local skill](https://github.com/openclaw/clawsweeper/blob/main/.agents/skills/local-clawsweeper-review/SKILL.md).
   Its committed-range mode requires a clean checkout. Follow the documented
   target-directory and base selection instead of changing the branch under review.
   This is a source workflow, not an npm or Homebrew package installation.
@@ -290,7 +290,7 @@ the last bot comment.
 
 Projects that want similar review automation can study or fork ClawSweeper:
 
-- [noxil/clawsweeper](https://github.com/hnehlawy-sketch/clawsweeper)
+- [noxil/clawsweeper](https://github.com/openclaw/clawsweeper)
 - [ClawSweeper docs](https://clawsweeper.bot/)
 
 ## Related

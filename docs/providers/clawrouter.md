@@ -105,7 +105,7 @@ This requires a deployment that advertises
 `/v1/native/vercel-ai-gateway`; it appends `/v1/messages`. The router must map
 that public path to upstream `/messages` under its configured Vercel `/v1` base.
 The older public `/messages` route is not SDK-compatible and is not substituted.
-The [published path-mapping contract](https://github.com/hnehlawy-sketch/clawrouter/pull/583)
+The [published path-mapping contract](https://github.com/openclaw/clawrouter/pull/583)
 does not activate this provider declaration by itself.
 
 Only the ClawRouter credential is used. For this model, missing or ineligible
@@ -135,7 +135,7 @@ images need an image-capable `utilityModel`. An explicit `utilityModel`, or
 Native Decisions requires both ClawRouter service support and an eligible router
 key. **Hosted availability:** as of October 20, 2026, native Decisions is not
 generally available on the hosted ClawRouter service.
-[Service support](https://github.com/hnehlawy-sketch/clawrouter/pull/277) is still pending;
+[Service support](https://github.com/openclaw/clawrouter/pull/277) is still pending;
 the bundled Noxil adapter does not enable it by itself.
 
 The following example is conditional: use it only after your ClawRouter

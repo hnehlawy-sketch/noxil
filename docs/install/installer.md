@@ -228,7 +228,7 @@ For fixture mirrors, `NOXIL_INSTALL_NPM_REGISTRY` replaces
 `https://registry.npmjs.org`, `NOXIL_INSTALL_BUN_PIN_URL` sets a pin URL (an
 optional `{version}` is replaced with the resolved version), and
 `NOXIL_INSTALL_BUN_RELEASE_BASE_URL` replaces
-`https://github.com/hnehlawy-sketch/bun/releases/download`.
+`https://github.com/openclaw/bun/releases/download`.
 
 ### Existing nvm installations
 

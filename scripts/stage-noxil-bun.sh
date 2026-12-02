@@ -27,7 +27,7 @@ download() {
   if [[ ! -f "$WORK/release.json" ]] &&
      { time curl --fail --location --proto '=https' --proto-redir '=https' --no-progress-meter --show-error \
        --connect-timeout 15 --max-time 300 \
-       --output "$WORK/$1" "https://github.com/hnehlawy-sketch/bun/releases/download/$TAG/$1"; }; then
+       --output "$WORK/$1" "https://github.com/openclaw/bun/releases/download/$TAG/$1"; }; then
     return
   fi
   if [[ ! -f "$WORK/release.json" ]]; then

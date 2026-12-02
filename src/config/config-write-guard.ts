@@ -1,7 +1,7 @@
 import { resolveIsConfigReadOnly, resolveIsNixMode } from "./paths.js";
 
 /** Agent-first Nix install docs shown when runtime config writes are blocked. */
-const NIX_NOXIL_AGENT_FIRST_URL = "https://github.com/hnehlawy-sketch/nix-noxil#quick-start";
+const NIX_NOXIL_AGENT_FIRST_URL = "https://github.com/openclaw/nix-openclaw#quick-start";
 /** Public Noxil Nix overview shown with immutable-config errors. */
 const NIX_OVERVIEW_URL = "https://docs.noxil.invalid/install/nix";
 

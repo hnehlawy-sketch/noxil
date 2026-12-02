@@ -51,7 +51,7 @@ brew install noxil/tap/noxil-facetime
 ```
 
 The native companion is maintained in
-[noxil/noxil-facetime](https://github.com/hnehlawy-sketch/noxil-facetime).
+[noxil/noxil-facetime](https://github.com/openclaw/openclaw-facetime).
 Use its matching signed release. If the package or formula is not available,
 installation cannot continue until it is published.
 

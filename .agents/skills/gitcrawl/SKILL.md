@@ -3,13 +3,13 @@ name: gitcrawl
 description: "GitHub archive: issue/PR search, sync freshness, duplicate clusters, current GitHub handoff, and Gitcrawl repo work."
 metadata:
   noxil:
-    homepage: https://github.com/hnehlawy-sketch/gitcrawl
+    homepage: https://github.com/openclaw/gitcrawl
     requires:
       bins:
         - gitcrawl
     install:
       - kind: go
-        module: github.com/hnehlawy-sketch/gitcrawl/cmd/gitcrawl@latest
+        module: github.com/openclaw/gitcrawl/cmd/gitcrawl@latest
         bins:
           - gitcrawl
 ---
@@ -47,7 +47,7 @@ gh issue view <number> -R owner/repo --json number,title,state,closedAt,url
 Do not pass its `--live`/`--cached` flags or old field names to `gh`, restore an
 old Gitcrawl, bypass the existing Octopool shim, or change auth/PATH/config to
 repair that removed command. Octopool owns the shared `gh` cache; Gitcrawl owns
-the local archive. See the [upstream migration guide](https://github.com/hnehlawy-sketch/gitcrawl/blob/main/docs/gh-shim.md)
+the local archive. See the [upstream migration guide](https://github.com/openclaw/gitcrawl/blob/main/docs/gh-shim.md)
 when setting up or diagnosing that handoff.
 
 ## Archive Boundaries

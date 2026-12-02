@@ -1231,7 +1231,7 @@ worktree. It leaves the source checkout's files and `HEAD` unchanged.
 Use `noxil update status` to inspect the current branch, version, and update availability.
 
 <Note>
-In Nix mode (`NOXIL_NIX_MODE=1`), mutating `noxil update` runs are disabled. Update the Nix source or flake input for this install instead; for nix-noxil, use the agent-first [Quick Start](https://github.com/hnehlawy-sketch/nix-noxil#quick-start). `noxil update status` remains read-only. `noxil update --dry-run` previews the flow without changing the installation. It records a skipped run only when the profile already has a runtime database.
+In Nix mode (`NOXIL_NIX_MODE=1`), mutating `noxil update` runs are disabled. Update the Nix source or flake input for this install instead; for nix-noxil, use the agent-first [Quick Start](https://github.com/openclaw/nix-openclaw#quick-start). `noxil update status` remains read-only. `noxil update --dry-run` previews the flow without changing the installation. It records a skipped run only when the profile already has a runtime database.
 </Note>
 
 <Warning>

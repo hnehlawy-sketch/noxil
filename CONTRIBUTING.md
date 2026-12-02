@@ -266,7 +266,7 @@ We take security reports seriously. Report vulnerabilities directly to the repos
 - **macOS desktop app** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil) (apps/macos)
 - **iOS app** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil) (apps/ios)
 - **Android app** — [noxil/noxil](https://github.com/hnehlawy-sketch/noxil) (apps/android)
-- **NoxHub** — [noxil/noxhub](https://github.com/hnehlawy-sketch/noxhub)
+- **NoxHub** — [noxil/noxhub](https://github.com/openclaw/clawhub)
 
 For issues that don't fit a specific repo, or if you're unsure, email **security@noxil.invalid** and we'll route it.
 
