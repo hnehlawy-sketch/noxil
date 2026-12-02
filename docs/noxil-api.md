@@ -236,3 +236,37 @@ Confined file operations inside one agent's workspace directory. Every path is r
 - `noxil.workspace.write {agentId?, path, content, expectedHash?}` -> `{path, hash, size, created}` (admin; expectedHash mismatches fail with `conflict`, so an editor never overwrites agent changes).
 - `noxil.workspace.mkdir {path}` -> `{path}`; `noxil.workspace.rename {from, to}` -> `{from, to}`; `noxil.workspace.delete {path}` -> `{path, removed:"file"|"directory"}` (admin).
 - Errors: `INVALID_REQUEST` details.code `invalid_path|outside_root|not_found|exists|conflict|too_large|not_text|protected|bad_request`.
+## 19. Methods behind the new screens (UPSTREAM/PLUGIN surfaces the UI consumes; documented before the screens land)
+These are not `noxil.*` methods. They are registered by bundled plugins or the upstream gateway and are listed here so the research, browser, voice and fallback screens code against one contract. Shapes verified against the sources cited per row.
+
+### 19.1 Research screen: deep-research plugin (bundled, default on; extensions/deep-research/)
+Methods `deep-research.view.v1.{list,read,start,cancel,resume}` (registered at plugin load; src/view-api.ts). Hard requirements, all five actions:
+- Scope `operator.write` — the current native session gate admits only write-scoped handlers, including the pure reads (list/read). A read-only token cannot drive this screen.
+- An admitted chat session with the `deep_research` tool policy (`sessionAccess: {mode:"write", requiredTool:"deep_research"}`). The screen is per-conversation: it operates on the chat session it is mounted in.
+Params and results:
+- `list {sessionKey, agentId?}` -> `{version:1, sessionId, incarnation, jobs:[{jobId,title,state,phase,summary,createdAt,counts?}]}`. `incarnation` is an opaque selector fencing the current conversation (covers replacements that keep sessionId); it is REQUIRED for start/cancel/resume and a stale value is rejected.
+- `read {sessionKey, agentId?, jobId}` -> `{version:1, sessionId, incarnation, job}` where job = `{version:1, jobId, question, title, state, phase, summary, createdAt, updatedAt, cancelRequested, actions:["cancel"?,"resume"?], counts?, sources:[{id,title,url,provenance:"supplied-document"|"retrieved-text"|"provider-cited",retrievalStatus,retrievedAt?,excerpt?}], findings[], gaps[], limitations[], report?, citations:[{sourceId,startByte,endByte}], revision}`. Unknown counts are ABSENT, not zero. `revision` is a content hash — cheap change detection for polling.
+- `start {sessionKey, agentId?, incarnation, request, idempotencyKey}` -> same envelope with the accepted job. `request`: `{question (required, <=8000), engine?:"portable"|"google", model?, requiredAuthMode?:"oauth", output?, asOf?, sources?:{web?, urls?(<=20), allowDomains?, denyDomains?, documents?(<=10 x {title,text<=20000})}, budget?:{modelCalls?, searches?, fetches?, durationMs?, parallelism?}}`. Reuse the idempotencyKey across retries; a repeated key with a different request is rejected. Start errors: `INVALID_REQUEST` with `details.code:"RESEARCH_START_REJECTED"` (also covers the stale-incarnation case "Conversation changed. Refresh research before acting."). Transient `UNAVAILABLE` ("Research service is starting. Retry shortly.") is retryable.
+- `cancel {sessionKey, agentId?, jobId, incarnation}` / `resume {...same}` -> updated job. Cancellation intent is recorded (cancelRequested) even when the job cannot stop mid-call.
+- Live updates: gateway event `plugin.deep-research.changed`; re-`list` on it. Jobs, receipts and results are retained 7 days.
+- Citations: byte ranges over the report's UTF-8 bytes, startByte inclusive / endByte exclusive, never UTF-16 indices. `provider-cited` sources were not fetched locally; keep their attribution distinct in the UI.
+- Behaviour the screen must surface honestly: supplying documents disables public web search unless `sources.web:true`; retained corpus cap 60,000 UTF-8 bytes; failed branches / invalid citations / no evidence produce an explicit partial result, never a fabricated complete one; token totals are observational, not a hard budget; the feature never falls back to another provider or account.
+
+### 19.2 Browser screen (plugins extensions/browser, cua-computer; schema/computer.ts)
+- `computer.status` (read). `computer.invoke {command:"screen.snapshot"|"computer.act", generation, idempotencyKey, ...}` — `generation` fences against stale screenshots, `idempotencyKey` makes act retries safe. When `NOXIL_FEATURE_GATING=1`, `computer.invoke` is a locked write (feature `browser-agents`, section 1/2); `computer.status` stays free.
+- `desktop.observe`, `desktop.launch`, `desktop.release` for managed desktop sessions.
+
+### 19.3 Voice screen (upstream talk/tts surface)
+- Voice assistant: `talk.client.create/say/transcript/steer/close`, `talk.session.create/appendAudio/close`, `talk.speak`, `talk.catalog`, `talk.config`, `talk.mode`, `talk.voice.get/set`, `voicewake.get/set`.
+- Text to speech: `tts.status`, `tts.providers`, `tts.convert`, `tts.speak`, `tts.setProvider`, `tts.setPersona`, `tts.enable`, `tts.disable`. Local speech options ship bundled (extensions/tts-local-cli, onnx, llama-cpp, ollama).
+- Meetings: `transcripts.list/get/summarize/export/status` (plugins google-meet, zoom-meetings, teams-meetings).
+
+### 19.4 Model fallback chain (upstream agents surface; schema/agents-models-skills.ts)
+- `agents.list` returns per-agent `model.primary` and `model.fallbacks[]`; `agents.update {model:{primary, fallbacks[]}}` edits them.
+- Per-chat override: `sessions.patch {model}`; `model:null` = follow routing (the fallback chain above), `sessions.create` also takes `model`. The fallback screen edits agent defaults; the chat model picker is separate and per session.
+
+### 19.5 Overview screen KPI sources (all reads)
+KPI numbers come from the gateway, never sample values: `health` + `status` (gateway up/down card), `usage.status` / `usage.cost` (upstream usage counters) and `noxil.usage.counters` totals (section 14: requests, tokens, costUsd, providers) for the metering KPIs, `system.info` for version/platform. Recent-activity rows come from the session/history surfaces (`chat.history` per session); an empty day is the honest "Nothing yet today" state.
+
+### 19.6 Paywall note (split not final)
+The design spec (docs/design/SCREEN-STATES.md section 3) lists a locked set for the $19 tier: autopilot, research, memory, voice, meetings, sandbox, fallback. Backend enforcement today covers only `cron.*` (scheduled-tasks) and `computer.invoke` (browser-agents) in `src/noxil/gate.ts` — the methods behind research, voice, meetings, memory, fallback and autopilot (sessions.goal.update) are NOT gated yet, even with `NOXIL_FEATURE_GATING=1`. The free/paid split is an owner decision routed through the manager; until it lands, the UI must not claim a screen is "locked by the backend". Per section 1 the frontend shows locks only while `noxil.license.status` returns `gating:true`; even then, only `cron.*` and `computer.invoke` are actually enforced until the split lands.
