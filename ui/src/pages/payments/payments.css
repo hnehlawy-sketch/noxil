@@ -1,17 +1,17 @@
 .pay-stack { display: grid; gap: 10px; margin-block-end: 14px; }
-.pay-card { display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--card, #fff); border: 1px solid #f0b429; box-shadow: 0 0 0 3px rgba(240, 180, 41, .18); }
+.pay-card { display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--warn, #f0b429); box-shadow: 0 0 0 3px rgba(240, 180, 41, .18); }
 .pay-card h2 { margin: 0; font-size: 16px; color: var(--text-strong, #0f1b3d); }
 .pay-card p { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
-.pay-tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: #fff4d6; color: #8a5a00; font-size: 12px; font-weight: 600; }
+.pay-tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--warn, #f0b429) 20%, var(--card, #fff)); color: var(--text-strong, #8a5a00); font-size: 12px; font-weight: 600; }
 .pay-detail { display: flex; gap: 8px; margin: 0; font-size: 13px; }
 .pay-detail dt { color: var(--muted, #6b7799); }
 .pay-detail dd { margin: 0; font-weight: 600; color: var(--text-strong, #0f1b3d); }
-.pay-sample { display: block; padding: 8px 10px; border-radius: 9px; background: #f4f6fb; font-size: 12px; overflow-wrap: anywhere; }
+.pay-sample { display: block; padding: 8px 10px; border-radius: 9px; background: var(--bg-hover, #f4f6fb); color: var(--text-strong, #0f1b3d); font-size: 12px; overflow-wrap: anywhere; }
 .pay-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.pay-btn { min-height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; }
-.pay-btn--allow { background: #1f56d6; border-color: #1f56d6; color: #fff; }
+.pay-btn { min-height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: var(--card, #fff); font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; }
+.pay-btn--allow { background: var(--primary, #1f56d6); border-color: var(--primary, #1f56d6); color: #fff; }
 .pay-btn:disabled { opacity: .5; cursor: default; }
-.pay-note { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; background: #f4f6fb; color: var(--text-strong, #0f1b3d); }
-.pay-note--ok { background: #e6f6ee; color: #0a7a4b; }
-.pay-note--bad { background: #ffe8eb; color: #c0362c; }
+.pay-note { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; background: var(--bg-hover, #f4f6fb); color: var(--text-strong, #0f1b3d); }
+.pay-note--ok { background: color-mix(in srgb, var(--ok, #0a7a4b) 14%, var(--card, #fff)); color: var(--ok, #0a7a4b); }
+.pay-note--bad { background: color-mix(in srgb, var(--destructive, #c0362c) 14%, var(--card, #fff)); color: var(--destructive, #c0362c); }
 @media (max-width: 640px) { .pay-actions .pay-btn { flex: 1 1 100%; } }
