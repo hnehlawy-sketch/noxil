@@ -31,6 +31,32 @@ export const sharedVitestExcludePatterns: readonly string[] = Object.freeze([
   vitestE2eTestGlob,
 ]);
 
+// Reads the named, documented skip list (noxil-devops/KNOWN-SKIPPED-TESTS.md): the fenced
+// block between the skip-list markers holds repo-relative test file paths excluded from the
+// blocking CI job. Advisory lanes leave the env var unset, so the files still run there.
+// Dependency-free and never throws: a missing or malformed file excludes nothing.
+export function loadSkipListedTestPaths(
+  env: Record<string, string | undefined> = process.env,
+): string[] {
+  const skipListPath = env.NOXIL_TEST_SKIP_LIST_FILE?.trim();
+  if (!skipListPath) {
+    return [];
+  }
+  try {
+    const text = fs.readFileSync(skipListPath, "utf8");
+    const match = text.match(/<!--\s*skip-list:start\s*-->\s*```\w*\n([\s\S]*?)```/);
+    if (!match) {
+      return [];
+    }
+    return match[1]
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.startsWith("#"));
+  } catch {
+    return [];
+  }
+}
+
 export function isSharedVitestExcludedPath(file: string, scopedDir = ""): boolean {
   const normalized = file.replaceAll("\\", "/");
   const scopedFile = scopedDir ? path.posix.relative(scopedDir, normalized) : normalized;

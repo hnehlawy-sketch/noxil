@@ -8,8 +8,10 @@ fail) in the advisory `test-tooling` / `test-extended` lanes, and the blocking j
 each exclusion. Triage class B lives in `KNOWN-ISSUES.md`; fix work removes entries here.
 
 Mechanism: the blocking `test` job sets `NOXIL_TEST_SKIP_LIST_FILE` to this file's path.
-`writeVitestIncludeFile` (scripts/test-projects.test-support.mts) reads the fenced list
-below and drops those exact files from the generated Vitest include files.
+`loadSkipListedTestPaths` (test/vitest/vitest.pattern-file.ts) reads the fenced list below
+and the unit-lane configs (unit-fast, unit-fast-isolated, and the unit.config family that
+includes unit-support) append those exact paths to their Vitest `exclude`, so the files
+never run in the blocking job. The advisory lanes leave the env var unset.
 
 <!-- skip-list:start -->
 ```text

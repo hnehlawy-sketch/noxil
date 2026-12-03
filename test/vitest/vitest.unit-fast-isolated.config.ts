@@ -5,6 +5,7 @@ import {
   loadPatternListFromEnv,
   matchesVitestGlob,
   narrowIncludePatternsForCli,
+  loadSkipListedTestPaths,
 } from "./vitest.pattern-file.ts";
 import { resolveRepoRootPath, sharedVitestConfig } from "./vitest.shared.config.ts";
 import { getUnitFastIsolatedTestFiles } from "./vitest.unit-fast-paths.mjs";
@@ -36,7 +37,7 @@ export function createUnitFastIsolatedVitestConfig(
       runner: undefined,
       setupFiles: [resolveRepoRootPath("test/setup.env.ts")],
       include: includeFromEnv ?? cliInclude ?? isolatedTestFiles,
-      exclude: sharedTest.exclude ?? [],
+      exclude: [...(sharedTest.exclude ?? []), ...loadSkipListedTestPaths(env)],
       passWithNoTests: true,
     },
   });
