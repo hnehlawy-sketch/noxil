@@ -94,3 +94,4 @@ noxil-connectors-page { display: block; height: 100%; overflow: auto; }
 .cn-card--click:hover { border-color: var(--primary, #1f56d6); transform: translateY(-2px); }
 .cn-card--click:active { transform: scale(.995); }
 .cn-card--click:focus-visible { outline: 2px solid var(--primary, #1f56d6); outline-offset: 2px; }
+.cn-head > .cn-btn { flex: none; white-space: nowrap; }
