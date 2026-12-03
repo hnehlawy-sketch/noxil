@@ -5,6 +5,7 @@ import { formatUiError } from "../../lib/format-error.ts";
 import { projectGateway } from "../../lib/reactive/application.ts";
 import { useApplication } from "../../lib/reactive/context.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
+import { PaymentApprovals } from "../payments/payment-approvals.tsx";
 import "./overview.css";
 
 registerEnglishCatalog(registerOverviewEnglish);
@@ -115,6 +116,7 @@ export function OverviewPage() {
             {t("overviewPage.refresh")}
           </button>
         </header>
+        <PaymentApprovals />
         <Show when={down()}>
           <div class="ov-banner" role="alert">
             <span>

@@ -54,6 +54,7 @@ const APP_ROUTE_DEFINITIONS = {
   "voice-settings": { path: "/voice" },
   "browser-agent": { path: "/browser" },
   fallbacks: { path: "/fallbacks" },
+  elite: { path: "/elite" },
   metering: { path: "/metering" },
   "model-store": { path: "/models" },
   engine: { path: "/engine" },

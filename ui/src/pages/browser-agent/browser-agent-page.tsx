@@ -4,6 +4,7 @@ import { formatUiError } from "../../lib/format-error.ts";
 import { projectGateway } from "../../lib/reactive/application.ts";
 import { useApplication } from "../../lib/reactive/context.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
+import { PaymentApprovals } from "../payments/payment-approvals.tsx";
 import "./browser-agent.css";
 
 registerEnglishCatalog(registerBrowserAgentEnglish);
@@ -116,6 +117,7 @@ export function BrowserAgentPage() {
           <h1>{t("browserAgent.title")}</h1>
           <p>{t("browserAgent.intro")}</p>
         </header>
+        <PaymentApprovals />
         <div class="ba-pay" role="note">{t("browserAgent.payNote")}</div>
         <div class="ba-grid">
           <section class="ba-card">
