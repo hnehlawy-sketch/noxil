@@ -884,7 +884,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           $version = $env:RELEASE_TAG.Substring(1)
           $signature = Get-AuthenticodeSignature -LiteralPath "dist/windows/Noxil-$version-windows-x86_64.exe"
-          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -cne 'CN=Noxil, O=Noxil, L=Mill Valley, S=California, C=US' -or -not $signature.TimeStamperCertificate) {
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -cne 'CN=OpenClaw Foundation, O=OpenClaw Foundation, L=Mill Valley, S=California, C=US' -or -not $signature.TimeStamperCertificate) {
             throw "Expected a valid Noxil Authenticode signature"
           }
 
