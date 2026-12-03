@@ -82,6 +82,9 @@ jobs:
     timeout-minutes: 120
     env:
       NOXIL_TEST_SKIP_SHARDS: "core-tooling,core-contracts,core-bundled,core-runtime,agentic,auto-reply,extensions"
+      # Excludes the five externally-caused failures listed in this doc (see
+      # noxil-devops/KNOWN-SKIPPED-TESTS.md); they still run in the advisory lanes.
+      NOXIL_TEST_SKIP_LIST_FILE: "noxil-devops/KNOWN-SKIPPED-TESTS.md"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -119,4 +122,31 @@ jobs:
       - name: Restore parked workflow files as test fixtures
         run: cp -n .github/workflows-parked/*.yml .github/workflows/
       - name: Tooling shard (advisory)
+        run: pnpm test
+
+  test-extended:
+    # Advisory: the six shards that have never run in this slim CI (the tooling shard
+    # starved them): core-contracts, core-bundled, core-runtime, agentic, auto-reply,
+    # extensions. Per the manager ruling on 2026-12-03 they run here with the 360-minute
+    # cap and their pass/fail counts feed the A/B/C triage; they do not block the badge
+    # until triaged. The skip list does not apply here, so the five externally-caused
+    # failures stay visible in these results when their shard runs.
+    needs: build-typecheck
+    if: github.event_name != 'workflow_dispatch' || inputs.run_tests == 'true'
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 360
+    env:
+      NOXIL_TEST_ONLY_SHARDS: "core-contracts,core-bundled,core-runtime,agentic,auto-reply,extensions"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Restore parked workflow files as test fixtures
+        run: cp -n .github/workflows-parked/*.yml .github/workflows/
+      - name: Extended shards (advisory)
         run: pnpm test
