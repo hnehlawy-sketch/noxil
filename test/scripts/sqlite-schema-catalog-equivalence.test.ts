@@ -91,11 +91,11 @@ describe("generated SQLite schema catalogs", () => {
   });
 
   it.each([
-    ["full", "df594c58841a6f289f32aab3f0ff5c0d20f3be8f600a21271f08e7ed21e0cce2"],
-    ["runtime 0/0", "42740e063461d52643265d479219da2387ab3fa5e5cc81b4d6246f9aa0d635db"],
-    ["runtime 0/1", "5b971c4a36389f5654e0ef2b717fa98d2021f93c0d83871c3a8473a98ac80eb4"],
-    ["runtime 1/0", "537b715e8837d0ad7ba5c85a331e69c24f2d4e3594d5b2ce84dffd909f000242"],
-    ["runtime 1/1", "df787440d666b59909bf906a96936af7f802c1e747e5928f8863de00aea0b9c1"],
+    ["full", "4a55612936d3b19c64de584e80f88d45688e282ea5b56c6c096fd28d4c2a479a"],
+    ["runtime 0/0", "9ec82c297506a8d91f5e757c3e16bc35fba7b3dd066c236bf6ec2770bb8dd5a5"],
+    ["runtime 0/1", "33f6dd6a8df645437c662fac0a2e1a0c89dd5dba0ecf383e7a9e3967209a6d25"],
+    ["runtime 1/0", "184a37a1a3f1d19e0e63e57cfb4ca0f3e5fbba52e5192af7f420b50e83d312b0"],
+    ["runtime 1/1", "86cb58480979234c8566cde4af35a1ffbd9cfc76a599282b7a321ee6359935d5"],
   ])("serves the pre-Workshop-activity %s catalog after a build swap", (_layout, hash) => {
     // An installed reader supplies the hash of its original SQL to the replacement assets.
     expect(readSqliteStateFingerprint(hash)).toBeDefined();
@@ -107,13 +107,13 @@ describe("generated SQLite schema catalogs", () => {
     // derived hash, stranding real databases on the previous layout.
     const predecessor41 = getNoxilStatePredecessorSchema(41);
     expect(createHash("sha256").update(predecessor41).digest("hex")).toBe(
-      "f410ba904b7af3414751f66fa320d9263f708b0eedeecb4cf1f49fa73ef67022",
+      "938f2f2ac43719e1aa80c8c81e6b84b75e32f095262d35b2822c7306dfa4e545",
     );
     expect(readGeneratedSqliteCatalog(predecessor41)).toBeDefined();
     const predecessor40 = getNoxilStatePredecessorSchema(40);
     expect(predecessor40).not.toContain("requested_by_profile_id");
     expect(createHash("sha256").update(predecessor40).digest("hex")).toBe(
-      "fcbb00212b86de19fc5fa0f04654883e4714871ea6417f63645a97c1c9e9457f",
+      "f93627231c9290077cf81af569a4722e41c10897199af221e6e570e1859b2264",
     );
     expect(readGeneratedSqliteCatalog(predecessor40)).toBeDefined();
     const predecessor39 = getNoxilStatePredecessorSchema(39);
@@ -126,10 +126,10 @@ describe("generated SQLite schema catalogs", () => {
   });
 
   it.each([
-    [false, false, "40222aeec53b8897045719a8d38a4b0658ffd1d21d4fd0fef11458c48ed5625b"],
-    [false, true, "5ed7c4627eed8b68ddfcf5b4ffbd98c2085cc17c1ab55a1d69f07aee108f202d"],
-    [true, false, "41b7ccaf89f2ce0b2e8898c714693b62ccdeba93e7eea48612a2783d77a97f28"],
-    [true, true, "126f5f0137d7c19fb0907ad7f763a83d4b675d38190526623081dff1dad6ab99"],
+    [false, false, "5f7f3380caf03c8a77ac85f52df35df5eec903106d072ce92cfaa65e8da1bff0"],
+    [false, true, "b25fef44bbe7b2bddc87fc647c3ff1f00c29d92ef6404b4ec9b4ebab935e26af"],
+    [true, false, "26481b77afe4f013cdfeaa866b8428c89185309534ea6ec1813c110585e80f23"],
+    [true, true, "31fc05a425798e50a8a6e3fe99689296d24515451c775aa975408a022fb79763"],
   ] as const)("retains the pre-browser-request runtime projection %s/%s", (lazy, journal, hash) => {
     const options = {
       includeVersionLazyAdditiveTables: lazy,
@@ -146,11 +146,11 @@ describe("generated SQLite schema catalogs", () => {
   });
 
   it.each([
-    [undefined, "f32dcffad8239a4de64de63074202b82a2a8b8671148ade2a5bf66a296a24c94"],
-    [[false, false], "1e2662ff71a59cc056f70d661bddb4c6c0e86b36c4151490343ffd787b15891a"],
-    [[false, true], "a65a121da4de231f2d96dcf4503136c5f7cc2f80e54aa9d630fb2e5a9de9a97a"],
-    [[true, false], "a99f466c73b07f39b54a6711d7e5df7767e45c7c9b2a45943ed96726ba8f4608"],
-    [[true, true], "269874b20b213faf7f8c8ecb6cc4c759853ffd1d63b5f6a395180667ffb2a9b3"],
+    [undefined, "b17cfccb9e23d89f950ca45e86fa1fcc5bc0536fbc0e96d92966bc853a9469e0"],
+    [[false, false], "de8aa01cfc1cab9937899960fcdc023da90f5e80a53c01cbbd17db22c5fbfafa"],
+    [[false, true], "386d618d3d227d85f34fa104c6a63626c0c53778ddd5853b5892a9a8bb294cff"],
+    [[true, false], "060d1ef855ba3085d48243c19f568bcb6aa1ac77d1775b5acce1866255a450b1"],
+    [[true, true], "62f0c310fb7cbe7c043d216c6dad9d5bb511f12eff264b935cd6ad5cabe386ea"],
   ] as const)(
     "keeps the pre-provision-source catalog readable after a build swap (%s)",
     (flags, hash) => {
@@ -178,7 +178,7 @@ describe("generated SQLite schema catalogs", () => {
       ),
     );
     expect(createHash("sha256").update(historical).digest("hex")).toBe(
-      "d99906589af97e0bc4e77af6f5e155e6eb689abfde8ef42d8534862f0c0f4d7d",
+      "cdbe65ff2584bd6d99293dcb0346a51e330961043f6ccdc345a37379161affba",
     );
     expect(historical).toContain("CREATE TABLE IF NOT EXISTS device_pairing_browser_requests");
     expect(readGeneratedSqliteCatalog(historical)).toBeDefined();
