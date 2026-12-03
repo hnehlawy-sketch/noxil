@@ -45,10 +45,11 @@ export function loadSkipListedTestPaths(
   try {
     const text = fs.readFileSync(skipListPath, "utf8");
     const match = text.match(/<!--\s*skip-list:start\s*-->\s*```\w*\n([\s\S]*?)```/);
-    if (!match) {
+    const list = match?.[1];
+    if (!list) {
       return [];
     }
-    return match[1]
+    return list
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line.length > 0 && !line.startsWith("#"));
