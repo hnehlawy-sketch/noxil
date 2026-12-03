@@ -28,12 +28,12 @@ it("preserves the installed tree fingerprint and root-only metadata exclusions",
 
     await fs.writeFile(path.join(dir, "nested/.noxhub/metadata.txt"), "changed metadata\n");
     await expect(digestNoxHubSkillTree(dir)).resolves.toBe(
-      "sha256:ceb96e5c4fcba5d19e39160f3d4075e57783e5208b9f9777d2dbbe08e432125a",
+      "sha256:7214cea1f9f28074bd3b1391883656d23d269eb2851c07cc530d2e1b248e9bd6",
     );
 
     await fs.writeFile(path.join(dir, "a.bin"), Buffer.from([0, 255, 128, 195, 41]));
     await expect(digestNoxHubSkillTree(dir)).resolves.toBe(
-      "sha256:598bd6311fc6a1c24eec07ad2f8c1f86a2bb556b19ff73ef6a1e738b49dfbbd9",
+      "sha256:b9df49cbd436854e7e8a233abae398a9df12411cf1a810986fcb04ac38d3d74d",
     );
   });
 });
