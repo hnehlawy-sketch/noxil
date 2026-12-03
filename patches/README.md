@@ -67,9 +67,9 @@ The published integrity is `sha512-lAGpH0zXT1ZdaPefP1KK/MvxwihOlu7VGQ7p4wbhD9OhN
 
 | Target | Published SHA-256 | Patched SHA-256 |
 | --- | --- | --- |
-| `build/src/McpPage.js` | `70f22c6f6d4e721e001de5167d4dab7b012b4c024d5e5d89b480c85c1c2a163a` | `313ce4bfaaea85ab3c57a0bb8f4ad23c093ad33f25407170b2bef6f1654b30b8` |
-| `build/src/NOXIL_PATCH_NOTICE.md` | Added | `c490fb032360cf26141c4a8d72c6ab4587613051619aa88c346662eaaa6daee5` |
-| `build/src/TextSnapshot.js` | `a8d830eebe70a4a0dda162d24e1ef5c83d334b09b72b6491e8ddd380da76e9c4` | `21be06826da0dafaadf712b1dc689f6f07c63042a0b6ee30c4afca9a0d616963` |
+| `build/src/McpPage.js` | `70f22c6f6d4e721e001de5167d4dab7b012b4c024d5e5d89b480c85c1c2a163a` | `a546608d4abc90ce3f6a500f7c2f61db73086aca16a513bff0055fdf0db6f55c` |
+| `build/src/NOXIL_PATCH_NOTICE.md` | Added | `7e3baa0ee634acd02b756fbcd25719b1448281134cdc6ba26bf29fa66b5a101b` |
+| `build/src/TextSnapshot.js` | `a8d830eebe70a4a0dda162d24e1ef5c83d334b09b72b6491e8ddd380da76e9c4` | `40232146934abcf75d62f6eaa953a83beabdd7f58f2649ca67c659c11757aba8` |
 | `build/src/third_party/index.js` | `e1752f75684b672362dc3ae77a399407c509b76471fca08f967fc44fe2cb267b` | Unchanged |
 
 The root package bundles this patched dependency so npm installations preserve the same bytes as pnpm source installs. Browser launches the packaged CLI directly with the runtime running Noxil, Node or Bun. Remove this patch, its registration, and the patch-specific package checks when a published upstream version passes `pnpm test:e2e:browser-mcp` and the installed-package stdio proof, including renderer replacement, cross-origin frames, cancellation, and snapshot → wait → action.
