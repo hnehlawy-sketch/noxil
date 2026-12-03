@@ -207,7 +207,7 @@
   font-weight: 700;
   font-size: 14px;
   color: #fff;
-  cursor: pointer;
+  cursor: var(--cursor-action);
   background: linear-gradient(90deg, #1f56d6, #19c2f0);
   box-shadow: 0 14px 30px -14px rgba(31, 86, 214, 0.8);
   overflow: hidden;

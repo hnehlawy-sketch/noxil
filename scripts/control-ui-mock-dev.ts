@@ -1040,7 +1040,7 @@ function buildConfigMocks(
     agents: { defaults: { thinkingDefault: "medium" } },
     commands: { native: "auto", nativeSkills: "auto" },
     models: { mode: "merge" },
-    ui: { prefs: { locale: "en", ...(process.env.NOXIL_MOCK_THEME_MODE ? { themeMode: process.env.NOXIL_MOCK_THEME_MODE } : {}) } },
+    ui: { prefs: { locale: process.env.NOXIL_MOCK_LOCALE ?? "en", ...(process.env.NOXIL_MOCK_THEME_MODE ? { themeMode: process.env.NOXIL_MOCK_THEME_MODE } : {}) } },
     ...(options.swarmEnabled ? { tools: { swarm: true } } : {}),
     ...(options.workboardEnabled ? { plugins: { entries: { workboard: { enabled: true } } } } : {}),
     channels: {
