@@ -1,8 +1,8 @@
 .pay-stack { display: grid; gap: 10px; margin-block-end: 14px; }
-.pay-card { display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--card, #fff); border: 1px solid var(--warn, #f0b429); box-shadow: 0 0 0 3px rgba(240, 180, 41, .18); }
+.pay-card { display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--card, #fff); border: 1px solid #f0b429; box-shadow: 0 0 0 3px rgba(240, 180, 41, .18); }
 .pay-card h2 { margin: 0; font-size: 16px; color: var(--text-strong, #0f1b3d); }
 .pay-card p { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
-.pay-tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--warn, #f0b429) 20%, var(--card, #fff)); color: var(--text-strong, #8a5a00); font-size: 12px; font-weight: 600; }
+.pay-tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: #fff4d6; color: #8a5a00; font-size: 12px; font-weight: 600; }
 .pay-detail { display: flex; gap: 8px; margin: 0; font-size: 13px; }
 .pay-detail dt { color: var(--muted, #6b7799); }
 .pay-detail dd { margin: 0; font-weight: 600; color: var(--text-strong, #0f1b3d); }
