@@ -6391,6 +6391,48 @@ function expandVitestIncludePatterns(includePatterns: string[], cwd: string) {
   );
 }
 
+function loadSkipListedTestPaths(): string[] {
+  // NOXIL_TEST_SKIP_LIST_FILE names a repo doc whose fenced skip-list block holds
+  // repo-relative test file paths excluded from this run (noxil-devops/KNOWN-SKIPPED-TESTS.md).
+  const skipListPath = process.env.NOXIL_TEST_SKIP_LIST_FILE?.trim();
+  if (!skipListPath) {
+    return [];
+  }
+  try {
+    const text = fs.readFileSync(skipListPath, "utf8");
+    const match = text.match(/<!--\s*skip-list:start\s*-->\s*```\w*\n([\s\S]*?)```/);
+    if (!match) {
+      return [];
+    }
+    return match[1]
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0 && !line.startsWith("#"));
+  } catch {
+    return [];
+  }
+}
+
+function filterSkipListedPatterns(expandedPatterns: string[]): string[] {
+  const skipListed = loadSkipListedTestPaths();
+  if (skipListed.length === 0) {
+    return expandedPatterns;
+  }
+  const kept = expandedPatterns.filter((pattern) => {
+    const normalized = pattern.replace(/\\/g, "/");
+    return !skipListed.some(
+      (rel) => normalized === rel || normalized.endsWith(`/${rel}`),
+    );
+  });
+  const removed = expandedPatterns.length - kept.length;
+  if (removed > 0) {
+    console.error(
+      `[test] skip-list: excluded ${removed} known-failing file(s) listed in ${process.env.NOXIL_TEST_SKIP_LIST_FILE}`,
+    );
+  }
+  return kept;
+}
+
 export function writeVitestIncludeFile(
   filePath: string,
   includePatterns: string[],
@@ -6402,7 +6444,7 @@ export function writeVitestIncludeFile(
     options.expandGlobs === false
       ? includePatterns
       : expandVitestIncludePatterns(includePatterns, options.cwd ?? process.cwd());
-  fs.writeFileSync(filePath, `${JSON.stringify(expandedPatterns, null, 2)}\n`);
+  fs.writeFileSync(filePath, `${JSON.stringify(filterSkipListedPatterns(expandedPatterns), null, 2)}\n`);
 }
 
 function shellQuote(value: string) {

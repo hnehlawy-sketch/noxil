@@ -66,6 +66,13 @@ passes on main.
 - `src/skills/loading/sherpa-onnx-tts-bin.test.ts` (unit-fast): TTS binary availability.
 - `packages/memory-host-sdk/src/host/config-utils.test.ts` (unit-support): EEXIST race, flaky;
   passes on rerun.
+
+The five externally-caused failures above (three release-baseline files, sherpa-onnx-tts-bin,
+memory-host-sdk config-utils) are the named skip list in `KNOWN-SKIPPED-TESTS.md`: the blocking
+unit job excludes exactly those files via `NOXIL_TEST_SKIP_LIST_FILE`, and they still run in the
+advisory lanes. The pr-merge five and `sqlite-schema-catalog-equivalence.test.ts` were fixed on
+2026-12-03 (committed lockfile fixture; regenerated catalogs with updated layout hashes), so the
+blocking job is green except the listed set, per the manager ruling.
 - `test/scripts/sqlite-schema-catalog-equivalence.test.ts` (unit-fast): committed generated
   postgres catalog is stale after the rename; hold until a green run shows state tests passing
   with the regenerated catalog (regeneration reorders one CREATE TABLE and shifts offsets; no
