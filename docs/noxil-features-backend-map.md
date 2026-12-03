@@ -76,3 +76,6 @@ Coding workspace file ops (confined to the agent workspace; hash-checked writes)
 
 ## Payment approvals
 Spending guard for the browser agent: `noxil.payments.pending`, `noxil.payments.approve`, `noxil.payments.deny` (src/noxil/payments/). Payment-like `computer.invoke` actions are refused until approved.
+
+## ELITE AI
+Best-model routing with the user's own keys, toggle and priority list: `noxil.elite.get`, `noxil.elite.set` (src/noxil/elite/).

@@ -239,6 +239,12 @@ Hani's rule: no spending by default. Any `computer.invoke` `computer.act` that t
 - `noxil.payments.approve {id}` -> `{ok,id,expiresInMs}` (admin). One use, valid 10 minutes; the agent's retry of the identical action passes once. `noxil.payments.deny {id}` -> `{ok,id}` (admin); the same action then fails with `payment_denied`.
 - Detection is by string content, so it can raise a false positive (one extra tap); it cannot see a plain pixel click with no label, so UI and agent prompts must still route purchases through labelled elements.
 
+## 17d. ELITE AI (IMPLEMENTED: src/noxil/elite/; ordering hook in src/noxil/router/router.ts)
+Free, no lock, no hosted cost: best-model routing over the user's own provider keys. When on, text routing tries providers in the user's priority list first, then the rest strongest-first (higher costTier), and falls through to the next provider on any error or rate limit; attempts are reported as before. When off the router keeps cheapest-first.
+- `noxil.elite.get` -> `{enabled, priority:[providerId], unknownProviders:[providerId]}` (read).
+- `noxil.elite.set {enabled:boolean, priority?:[providerId]}` -> `{enabled, priority}` (admin; max 32, no duplicates).
+Applies to everything that goes through `routerDeps()` (router.complete, tasks, evals). Per-agent model chains remain `noxil.fallbacks.*`.
+
 ## 18. Coding workspace file ops (IMPLEMENTED: src/noxil/workspace/ops.ts; handlers in src/gateway/server-methods/noxil.ts)
 Confined file operations inside one agent's workspace directory. Every path is relative POSIX-style; `..`, absolute paths and symlinked components are rejected. Root = the agent's workspace dir (`agentId` param, default = configured default agent).
 - `noxil.workspace.tree {agentId?, path?, depth?}` -> `{entries:[{path,name,kind,size?,updatedAtMs?}], truncated}` (read; max 5000 entries; node_modules and .git skipped).
