@@ -163,8 +163,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  cross-spawn: '>=7.1.0'
-  ws: '>=8.23.0'
+  cross-spawn: ^7.1.0
+  ws: ^8.23.0
   undici: ^8.12.2
   joi: ^18.3.1
   '@lancedb/lancedb>@huggingface/transformers': '-'
@@ -455,7 +455,7 @@ importers:
         specifier: 0.27.1
         version: 0.27.1
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
       yaml:
         specifier: 2.9.1
@@ -990,7 +990,7 @@ importers:
         specifier: workspace:*
         version: link:../..
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
 
   extensions/cloudflare:
@@ -1040,7 +1040,7 @@ importers:
         specifier: 1.4.3
         version: 1.4.3
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
       zod:
         specifier: 4.6.7
@@ -1250,7 +1250,7 @@ importers:
         specifier: ^8.12.2
         version: 8.12.4
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
       zod:
         specifier: 4.6.7
@@ -2136,7 +2136,7 @@ importers:
         specifier: 0.25.2
         version: 0.25.2(supports-color@10.2.2)
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
       zod:
         specifier: 4.6.7
@@ -2260,7 +2260,7 @@ importers:
         specifier: 7.8.5
         version: 7.8.5
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
       yaml:
         specifier: 2.9.1
@@ -2836,7 +2836,7 @@ importers:
         specifier: 1.4.3
         version: 1.4.3
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
     devDependencies:
       '@noxil/plugin-sdk':
@@ -2981,7 +2981,7 @@ importers:
         specifier: 2.5.0
         version: 2.5.0
       ws:
-        specifier: '>=8.23.0'
+        specifier: ^8.23.0
         version: 8.23.0
     devDependencies:
       '@noxil/normalization-core':
@@ -4101,7 +4101,7 @@ packages:
   '@d-fischer/isomorphic-ws@7.0.2':
     resolution: {integrity: sha512-xK+qIJUF0ne3dsjq5Y3BviQ4M+gx9dzkN+dPP7abBMje4YRfow+X9jBgeEoTe5e+Q6+8hI9R0b37Okkk8Vf0hQ==}
     peerDependencies:
-      ws: '>=8.23.0'
+      ws: ^8.23.0
 
   '@d-fischer/logger@4.2.4':
     resolution: {integrity: sha512-TFMZ/SVW8xyQtyJw9Rcuci4betSKy0qbQn2B5+1+72vVXeO8Qb1pYvuwF5qr0vDGundmSWq7W8r19nVPnXXSvA==}
@@ -9724,7 +9724,7 @@ packages:
       '@smithy/signature-v4': '>=5.4.0 <6'
       google-auth-library: '>=9.15.1 <12'
       undici: ^8.12.2
-      ws: '>=8.23.0'
+      ws: ^8.23.0
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-node':
