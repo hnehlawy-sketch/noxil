@@ -1,0 +1,8 @@
+.cn-banner { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 10px; font-size: 13px; }
+.cn-banner--fail { background: #fdecec; color: #a42a22; border: 1px solid #f3b9b5; }
+.cn-banner--ok { background: #e6f7ef; color: #0a7a4b; border: 1px solid #b6e4cd; }
+.cn-last4 { font-family: ui-monospace, monospace; letter-spacing: 1px; }
+.cn-input--filled { border-color: var(--accent, #2f5bea); }
+.cn-input--bad { border-color: #d6453d; }
+.cn-input:disabled { opacity: 0.6; cursor: not-allowed; }
+.cn-required { font-size: 12px; color: #7a8194; margin-top: -4px; }

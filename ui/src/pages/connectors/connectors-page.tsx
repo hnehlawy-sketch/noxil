@@ -10,6 +10,7 @@ import { useApplication } from "../../lib/reactive/context.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
 import { CONNECTORS, type ConnectorEntry } from "./catalog.ts";
 import "./connectors.css";
+import "./connector-states.css";
 
 registerEnglishCatalog(registerConnectorsEnglish);
 
@@ -39,6 +40,7 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
   const [backend, setBackend] = createSignal<Record<string, BackendConnector>>({});
   const [extra, setExtra] = createSignal<Record<string, string>>({});
   const [msg, setMsg] = createSignal<Record<string, string>>({});
+  const [fail, setFail] = createSignal<Record<string, string>>({});
   const [loading, setLoading] = createSignal(false);
   const [error, setError] = createSignal("");
   const [notice] = createSignal("");
@@ -114,11 +116,26 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
       }
       const fields = extraFieldsOf(b);
       const ex = fields.length ? Object.fromEntries(fields.map((f) => [f.key, extra()[`${c.id}:${f.key}`] ?? ""])) : undefined;
-      const res = await request<{ connected?: boolean; error?: string } | null>("noxil.connectors.connect", ex ? { id: c.id, extra: ex } : { id: c.id });
-      setMsg({ ...msg(), [c.id]: res?.connected ? t("connectors.verified") : t("connectors.verifyFailed", { error: res?.error ?? "unknown" }) });
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("__timeout")), 30_000);
+      });
+      const res = await Promise.race([
+        request<{ connected?: boolean; error?: string } | null>("noxil.connectors.connect", ex ? { id: c.id, extra: ex } : { id: c.id }),
+        timeout,
+      ]).finally(() => clearTimeout(timer));
+      if (res?.connected) {
+        setFail({ ...fail(), [c.id]: "" });
+        setMsg({ ...msg(), [c.id]: t("connectors.verified") });
+      } else {
+        setFail({ ...fail(), [c.id]: res?.error ?? t("connectors.failUnknown") });
+        setMsg({ ...msg(), [c.id]: "" });
+      }
       await load();
     } catch (e) {
-      setMsg({ ...msg(), [c.id]: t("connectors.verifyFailed", { error: formatUiError(e) }) });
+      const reason = e instanceof Error && e.message === "__timeout" ? t("connectors.failTimeout") : formatUiError(e);
+      setFail({ ...fail(), [c.id]: reason });
+      setMsg({ ...msg(), [c.id]: "" });
     } finally {
       setBusy("");
     }
@@ -217,6 +234,20 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
                         <ol class="cn-steps">
                           <For each={c().steps}>{(_step, n) => <li>{t(`connectors.cat_${i18nId(c().id)}_s${n()}`)}</li>}</For>
                         </ol>
+                          <Show when={fail()[c().id]}>
+                            <div class="cn-banner cn-banner--fail" role="alert">
+                              <b>{t("connectors.failTitle")}</b>
+                              <span>{fail()[c().id]}</span>
+                            </div>
+                          </Show>
+                          <Show when={status(c()).tone === "ok" && !fail()[c().id]}>
+                            <div class="cn-banner cn-banner--ok" role="status">
+                              <b>{t("connectors.connected")}</b>
+                              <Show when={keyFor(keyId(c(), backend()[c().id]))?.hint}>
+                                <span class="cn-last4">{"••••" + (keyFor(keyId(c(), backend()[c().id]))?.hint ?? "").slice(-4)}</span>
+                              </Show>
+                            </div>
+                          </Show>
                           <Show when={backend()[c().id]?.connection?.detail}>
                             <p class="cn-note">{backend()[c().id]?.connection?.detail}</p>
                           </Show>
@@ -232,20 +263,27 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
                           >
                             <For each={extraFieldsOf(backend()[c().id])}>
                               {(f) => (
+                                <>
                                 <input
-                                  class="cn-input"
+                                  class={{ "cn-input": true, "cn-input--filled": Boolean(extra()[`${c().id}:${f.key}`]), "cn-input--bad": Boolean(fail()[c().id]) && !extra()[`${c().id}:${f.key}`] }}
+                                  disabled={busy() === `verify:${c().id}`}
                                   aria-label={f.label}
                                   placeholder={f.label}
                                   value={extra()[`${c().id}:${f.key}`] ?? ""}
                                   onInput={(e) => setExtra({ ...extra(), [`${c().id}:${f.key}`]: e.currentTarget.value })}
                                 />
+                                <Show when={secret() && !extra()[`${c().id}:${f.key}`]}>
+                                  <span class="cn-required">{t("connectors.required")}</span>
+                                </Show>
+                                </>
                               )}
                             </For>
                             <label class="cn-label" for="cn-secret">{t("connectors.keyLabel", { name: c().label })}</label>
                             <div class="cn-secret">
                               <input
                                 id="cn-secret"
-                                class="cn-input"
+                                class={{ "cn-input": true, "cn-input--filled": Boolean(secret()), "cn-input--bad": Boolean(fail()[c().id]) }}
+                                disabled={busy() === `verify:${c().id}`}
                                 type={showSecret() ? "text" : "password"}
                                 autocomplete="off"
                                 placeholder={keyFor(keyId(c(), backend()[c().id])) ? t("connectors.replaceKey") : t("connectors.pasteKey", { name: c().label })}
@@ -268,7 +306,7 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
                                 type="submit"
                                 disabled={(!secret() && !keyFor(keyId(c(), backend()[c().id]))) || busy() === `verify:${c().id}`}
                               >
-                                {busy() === `verify:${c().id}` ? t("connectors.verifying") : t("connectors.verify")}
+                                {busy() === `verify:${c().id}` ? t("connectors.checking") : fail()[c().id] ? t("connectors.tryAgain") : t("connectors.verify")}
                               </button>
                               <Show when={backend()[c().id]?.connection}>
                                 <button class="cn-btn" type="button" onClick={() => void retest(c())}>{t("connectors.retest")}</button>
