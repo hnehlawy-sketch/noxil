@@ -2525,7 +2525,7 @@
     "undici": "8.12.4",
     "web-push": "3.6.7",
     "web-tree-sitter": "0.27.1",
-    "ws": "8.22.0",
+    "ws": "8.23.0",
     "yaml": "2.9.1",
     "zod": "4.6.7",
     "zod-to-json-schema": "3.25.2"
