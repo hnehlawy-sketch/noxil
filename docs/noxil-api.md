@@ -233,6 +233,12 @@ Desktop launcher side (IMPLEMENTED: src/noxil/channels/launcher-env.ts): before 
 ## 17b. Sandbox screen state (IMPLEMENTED: src/noxil/sandbox/status.ts)
 - `noxil.sandbox.status` -> `{available, docker:{state:"ready"|"not-installed"|"daemon-down"|"unknown", version?}, config:{mode:"off"|"non-main"|"all", backend|null, workspaceAccess|null}, state:"unavailable"|"off"|"active", hint?}` (read). Read-only: it reports whether the upstream agent sandbox (`agents.defaults.sandbox`) can run here; changing mode goes through `config.patch`, isolated environments through `environments.*`. Not gated by the license yet (see section 19).
 
+## 17c. Payment approvals (IMPLEMENTED: src/noxil/payments/; guard runs in src/gateway/server-methods.ts before dispatch)
+Hani's rule: no spending by default. Any `computer.invoke` `computer.act` that types a Luhn-valid card number, touches a card field label (cvv, expiry, card number, iban...) or clicks/types a purchase label (pay, place order, checkout, subscribe, donate; Arabic equivalents) is refused with `FORBIDDEN` details `{code:"payment_approval_required", approvalId}` until the user approves that exact action. There is no setting that disables this guard.
+- `noxil.payments.pending` -> `{pending:[{id,signal,sample,createdAt}]}` (read). Show these as "Allow this payment action?" cards.
+- `noxil.payments.approve {id}` -> `{ok,id,expiresInMs}` (admin). One use, valid 10 minutes; the agent's retry of the identical action passes once. `noxil.payments.deny {id}` -> `{ok,id}` (admin); the same action then fails with `payment_denied`.
+- Detection is by string content, so it can raise a false positive (one extra tap); it cannot see a plain pixel click with no label, so UI and agent prompts must still route purchases through labelled elements.
+
 ## 18. Coding workspace file ops (IMPLEMENTED: src/noxil/workspace/ops.ts; handlers in src/gateway/server-methods/noxil.ts)
 Confined file operations inside one agent's workspace directory. Every path is relative POSIX-style; `..`, absolute paths and symlinked components are rejected. Root = the agent's workspace dir (`agentId` param, default = configured default agent).
 - `noxil.workspace.tree {agentId?, path?, depth?}` -> `{entries:[{path,name,kind,size?,updatedAtMs?}], truncated}` (read; max 5000 entries; node_modules and .git skipped).

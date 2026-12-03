@@ -50,6 +50,7 @@ import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from
 import { getNoxilPairingStore } from "../../noxil/pairing/service.js";
 import { NoxilPairingError, pairingQrPayload } from "../../noxil/pairing/store.js";
 import { getNoxilChannelsStore } from "../../noxil/channels/service.js";
+import { getNoxilPaymentApprovals } from "../../noxil/payments/service.js";
 import { buildSandboxStatus, probeDocker } from "../../noxil/sandbox/status.js";
 import { mutateConfigFileWithRetry } from "../../config/config.js";
 import {
@@ -593,6 +594,22 @@ export const noxilHandlers: GatewayRequestHandlers = {
   "noxil.sandbox.status": async ({ respond, context }) => {
     const cfg = (context as unknown as WsCtx["context"]).getRuntimeConfig() as { agents?: { defaults?: { sandbox?: Record<string, unknown> } } };
     respond(true, buildSandboxStatus(cfg.agents?.defaults?.sandbox, await probeDocker()));
+  },
+  // Spending guard: payment-like computer.invoke actions are blocked until the user approves that exact action.
+  "noxil.payments.pending": async ({ respond }) => {
+    respond(true, { pending: getNoxilPaymentApprovals().pending().map(({ id, signal, sample, createdAt }) => ({ id, signal, sample, createdAt })) });
+  },
+  "noxil.payments.approve": async ({ params, respond }) => {
+    const id = str(params, "id");
+    const rec = id ? getNoxilPaymentApprovals().decide(id, "approved") : null;
+    if (!rec) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "no pending payment approval with that id (it may have expired)", { details: { code: "not_found" } }));
+    respond(true, { ok: true, id: rec.id, expiresInMs: 600_000 });
+  },
+  "noxil.payments.deny": async ({ params, respond }) => {
+    const id = str(params, "id");
+    const rec = id ? getNoxilPaymentApprovals().decide(id, "denied") : null;
+    if (!rec) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "no pending payment approval with that id (it may have expired)", { details: { code: "not_found" } }));
+    respond(true, { ok: true, id: rec.id });
   },
   "noxil.hardware.probe": async ({ respond }) => {
     lastProbe = await probeHardware();

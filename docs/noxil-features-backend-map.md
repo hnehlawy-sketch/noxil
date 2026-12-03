@@ -73,3 +73,6 @@ Provider preset catalog (~30 popular hosted providers + locals) with one-call re
 QR pairing for the future Android app: short-lived single-use setup codes with a QR-ready payload, redeem for long-lived device tokens (stored hashed), device list/revoke: `noxil.pairing.issueCode`, `noxil.pairing.redeem`, `noxil.pairing.listDevices`, `noxil.pairing.revokeDevice` (src/noxil/pairing/).
 Telegram channel wiring (only chat channel): verified enable from a saved bot token, launcher env handoff to the upstream bot plugin, status/disable: `noxil.channels.status`, `noxil.channels.enable`, `noxil.channels.disable` (src/noxil/channels/).
 Coding workspace file ops (confined to the agent workspace; hash-checked writes): `noxil.workspace.tree`, `noxil.workspace.read`, `noxil.workspace.search`, `noxil.workspace.write`, `noxil.workspace.mkdir`, `noxil.workspace.rename`, `noxil.workspace.delete` (src/noxil/workspace/ops.ts).
+
+## Payment approvals
+Spending guard for the browser agent: `noxil.payments.pending`, `noxil.payments.approve`, `noxil.payments.deny` (src/noxil/payments/). Payment-like `computer.invoke` actions are refused until approved.

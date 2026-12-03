@@ -49,6 +49,7 @@ import {
 } from "./server-methods/core-handlers.js";
 import { prepareGatewayRequestHandler } from "./server-methods/lazy-core-handlers.js";
 import { noxilFeatureGateError } from "../noxil/service.js";
+import { noxilPaymentGuard } from "../noxil/payments/guard.js";
 import { authorizeGatewayRequestPreDispatch } from "./server-methods/request-authorization.js";
 import { isTargetedNonSafeGatewayRestartRequest } from "./server-methods/restart-request.js";
 import {
@@ -401,6 +402,11 @@ export async function handleGatewayRequest(
       const noxilLock = await noxilFeatureGateError(req.method);
       if (noxilLock) {
         respond(false, undefined, errorShape(ErrorCodes.FORBIDDEN, noxilLock.message, { details: noxilLock.details }));
+        return;
+      }
+      const paymentBlock = noxilPaymentGuard(req.method, req.params);
+      if (paymentBlock) {
+        respond(false, undefined, errorShape(ErrorCodes.FORBIDDEN, paymentBlock.message, { details: paymentBlock.details }));
         return;
       }
       const handler = methodRegistry.getHandler(req.method) as GatewayRequestHandler | undefined;
