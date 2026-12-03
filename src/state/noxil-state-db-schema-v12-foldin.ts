@@ -4,7 +4,7 @@ import { tableExists } from "./noxil-state-db-schema-helpers.js";
 export const FOLDED_SINGLETON_STATE_TABLES_V12 = [
   "skill_curator_state",
   "update_check_state",
-  "noxhub_promotions_feed_state",
+  "clawhub_promotions_feed_state",
   "model_catalog_remote",
   "voicewake_triggers",
   "voicewake_routing_routes",
