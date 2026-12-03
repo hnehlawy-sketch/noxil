@@ -94,11 +94,6 @@ jobs:
       # tests read them as fixtures, so copy them in on this runner only (never committed, never run).
       - name: Restore parked workflow files as test fixtures
         run: cp -n .github/workflows-parked/*.yml .github/workflows/
-      # The committed src/state/postgres-schema.generated/* stamps were produced before the rename and no
-      # longer match the sources, so the state tests report "no generated catalog". Regenerate on the
-      # runner only (not committed) until the generated files are refreshed in a reviewed commit.
-      - name: Regenerate postgres schema catalog (runner only)
-        run: pnpm db:postgres:gen
       - name: Test suite (unit lanes, blocking)
         run: pnpm test
 
