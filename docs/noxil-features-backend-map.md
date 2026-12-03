@@ -36,6 +36,7 @@ Bundled plugin `deep-research` (default on). Gateway view methods registered by 
 Voice assistant: `talk.client.create`, `talk.client.say`, `talk.client.transcript`, `talk.client.steer`, `talk.client.close`, `talk.session.create`, `talk.session.appendAudio`, `talk.session.close`, `talk.speak`, `talk.catalog`, `talk.config`, `talk.mode`, `talk.voice.get`, `talk.voice.set`, `voicewake.get`, `voicewake.set`. Text to speech: `tts.status`, `tts.providers`, `tts.convert`, `tts.speak`, `tts.setProvider`, `tts.setPersona`, `tts.enable`, `tts.disable`. Meetings and transcripts: `transcripts.list`, `transcripts.get`, `transcripts.summarize`, `transcripts.export`, `transcripts.status`. Meeting plugins: extensions/google-meet, zoom-meetings, teams-meetings. Local speech options exist (extensions/tts-local-cli, onnx, llama-cpp, ollama).
 
 ## Sandbox
+Screen state (Docker availability + configured mode, read-only): `noxil.sandbox.status` (src/noxil/sandbox/status.ts).
 Per-agent sandbox settings live in config (`config.get`, `config.patch`, `config.schema.lookup`; agent defaults key `sandbox`, schema src/config/zod-schema.agent-runtime.ts). Approvals: `exec.approvals.get`, `exec.approvals.set`, `exec.approval.list`, `exec.approval.resolve`. Terminal tells you if a shell is confined (`confined` in `terminal.list`). Isolated environments: `environments.list`, `environments.create`, `environments.status`, `environments.destroy`, `environments.session.exec`.
 
 ## Channels

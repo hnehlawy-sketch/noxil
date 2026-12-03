@@ -228,6 +228,11 @@ Intended pairing with section 12 connectors (for the Telegram card): the connect
 - `noxil.channels.enable {channel?:"telegram", keyProvider?}` -> verifies the saved bot token live (getMe), then records the wiring -> `{telegram, bot, restartRequired:true}` (admin). `restartRequired` is literal: the desktop launcher resolves the key id and passes `TELEGRAM_BOT_TOKEN` when it spawns the gateway, so the channel goes live on next gateway start. Errors: `INVALID_REQUEST` details.code `auth` (no token saved / token rejected).
 - `noxil.channels.disable` -> `{ok, restartRequired:true}` (admin). The token stays in the key manager.
 
+Desktop launcher side (IMPLEMENTED: src/noxil/channels/launcher-env.ts): before spawning the gateway the launcher calls `resolveChannelEnv({channelsDir, resolveKey})`, which returns `{env:{TELEGRAM_BOT_TOKEN}}` only when Telegram is enabled and the saved key is present and well-formed; otherwise `{env:{}, skipped:"disabled"|"no-key-ref"|"key-missing"|"key-error"}`. The token is never written to disk or logged.
+
+## 17b. Sandbox screen state (IMPLEMENTED: src/noxil/sandbox/status.ts)
+- `noxil.sandbox.status` -> `{available, docker:{state:"ready"|"not-installed"|"daemon-down"|"unknown", version?}, config:{mode:"off"|"non-main"|"all", backend|null, workspaceAccess|null}, state:"unavailable"|"off"|"active", hint?}` (read). Read-only: it reports whether the upstream agent sandbox (`agents.defaults.sandbox`) can run here; changing mode goes through `config.patch`, isolated environments through `environments.*`. Not gated by the license yet (see section 19).
+
 ## 18. Coding workspace file ops (IMPLEMENTED: src/noxil/workspace/ops.ts; handlers in src/gateway/server-methods/noxil.ts)
 Confined file operations inside one agent's workspace directory. Every path is relative POSIX-style; `..`, absolute paths and symlinked components are rejected. Root = the agent's workspace dir (`agentId` param, default = configured default agent).
 - `noxil.workspace.tree {agentId?, path?, depth?}` -> `{entries:[{path,name,kind,size?,updatedAtMs?}], truncated}` (read; max 5000 entries; node_modules and .git skipped).

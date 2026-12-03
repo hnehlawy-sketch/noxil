@@ -50,6 +50,7 @@ import { CUSTOM_PROVIDER_DRAFT, getProviderPreset, NOXIL_PROVIDER_PRESETS } from
 import { getNoxilPairingStore } from "../../noxil/pairing/service.js";
 import { NoxilPairingError, pairingQrPayload } from "../../noxil/pairing/store.js";
 import { getNoxilChannelsStore } from "../../noxil/channels/service.js";
+import { buildSandboxStatus, probeDocker } from "../../noxil/sandbox/status.js";
 import { mutateConfigFileWithRetry } from "../../config/config.js";
 import {
   applyFallbackChain,
@@ -587,6 +588,11 @@ export const noxilHandlers: GatewayRequestHandlers = {
   "noxil.channels.disable": async ({ respond }) => {
     getNoxilChannelsStore().disable("telegram");
     respond(true, { ok: true, restartRequired: true });
+  },
+  // Sandbox screen state (read-only): Docker availability plus agents.defaults.sandbox config.
+  "noxil.sandbox.status": async ({ respond, context }) => {
+    const cfg = (context as unknown as WsCtx["context"]).getRuntimeConfig() as { agents?: { defaults?: { sandbox?: Record<string, unknown> } } };
+    respond(true, buildSandboxStatus(cfg.agents?.defaults?.sandbox, await probeDocker()));
   },
   "noxil.hardware.probe": async ({ respond }) => {
     lastProbe = await probeHardware();
