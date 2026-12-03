@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS gateway_origin_device_tokens (
   return checkedFrozenText(
     sql,
     "shared state v24",
-    "5f38933c2e5dda65693fe3ab7998e0afbb9351d5d1b42ae0f76b4f9a7b37a417",
+    "a9c9cd7b133eb26292e92644612e7f635f8e1f61e1203a70abf48efc259ab903",
   );
 }
 
