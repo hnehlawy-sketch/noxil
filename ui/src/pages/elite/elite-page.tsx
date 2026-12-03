@@ -61,7 +61,7 @@ export function ElitePage() {
   const ref = (_el: HTMLElement) => {
     if (!started) {
       started = true;
-      void load();
+      queueMicrotask(() => void load());
     }
   };
 

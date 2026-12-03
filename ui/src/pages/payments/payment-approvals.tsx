@@ -65,7 +65,7 @@ export function PaymentApprovals() {
   let timer: ReturnType<typeof setInterval> | undefined;
   const ref = (el: HTMLElement) => {
     if (timer !== undefined) return;
-    void refresh();
+    queueMicrotask(() => void refresh());
     timer = setInterval(() => {
       // Stop polling once the card leaves the page.
       if (!el.isConnected) {

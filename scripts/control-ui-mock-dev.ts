@@ -4036,9 +4036,8 @@ async function waitForShutdown(): Promise<void> {
 
 const options = parseArgs(process.argv.slice(2));
 const scenario = await createChatPickerScenario(options.fixture);
-if (options.operatorScopes) {
-  scenario.operatorScopes = options.operatorScopes;
-}
+// Settings pages (agents, memory) need admin scopes to render real data; pass --operator-scopes to test limited access.
+scenario.operatorScopes = options.operatorScopes ?? ["operator.admin", "operator.read", "operator.write", "operator.approvals"];
 // Vite replaces its deps cache when fixture plugins or mode change. Concurrent
 // mocks need separate owners so one startup cannot invalidate another's modules.
 const cacheRoot = path.join(repoRoot, ".artifacts", "control-ui-mock-vite");

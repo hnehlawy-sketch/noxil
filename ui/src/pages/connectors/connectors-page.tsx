@@ -91,7 +91,7 @@ export function ConnectorsPage(props: { routeData?: ConnectorsRouteData }) {
   const ref = (_el: HTMLElement) => {
     if (!loaded) {
       loaded = true;
-      void load();
+      queueMicrotask(() => void load());
     }
   };
 

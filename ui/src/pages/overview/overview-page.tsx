@@ -78,7 +78,7 @@ export function OverviewPage() {
   const ref = (_el: HTMLElement) => {
     if (!loaded) {
       loaded = true;
-      void load();
+      queueMicrotask(() => void load());
     }
   };
 
