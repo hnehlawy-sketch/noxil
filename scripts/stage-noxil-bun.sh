@@ -34,7 +34,7 @@ download() {
     echo "WARN: Bun release download failed; trying the GitHub asset API" >&2
     time curl --fail --location --proto '=https' --proto-redir '=https' --no-progress-meter --show-error \
       --connect-timeout 15 --max-time 30 --retry 2 --retry-max-time 60 \
-      --output "$WORK/release.json" "https://api.github.com/repos/noxil/bun/releases/tags/$TAG"
+      --output "$WORK/release.json" "https://api.github.com/repos/openclaw/bun/releases/tags/$TAG"
   fi
   local asset_id
   asset_id="$(node - "$WORK/release.json" "$TAG" "$1" <<'JS'
@@ -50,7 +50,7 @@ JS
   time curl --fail --location --proto '=https' --proto-redir '=https' --no-progress-meter --show-error \
     --connect-timeout 15 --max-time 300 --retry 7 --retry-max-time 300 \
     --header 'Accept: application/octet-stream' \
-    --output "$WORK/$1" "https://api.github.com/repos/noxil/bun/releases/assets/$asset_id"
+    --output "$WORK/$1" "https://api.github.com/repos/openclaw/bun/releases/assets/$asset_id"
 }
 # The release metadata and independent source pin must agree before any payload runs.
 validate_release_metadata() {
@@ -71,7 +71,7 @@ function checksum(name) {
 const bytes = fs.readFileSync(`${work}/manifest.json`);
 assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), checksum('manifest.json'), 'Bun manifest sha256 mismatch');
 const manifest = JSON.parse(bytes);
-assert.equal(manifest.repository, 'noxil/bun', 'Bun release repository mismatch');
+assert.equal(manifest.repository, 'openclaw/bun', 'Bun release repository mismatch');
 assert.equal(manifest.tag, pin.tag, 'Bun release tag mismatch');
 assert.equal(manifest.bun.commit, pin.commit, 'Bun release commit mismatch');
 assert.equal(manifest.bun.revision, pin.revision, 'Bun release revision mismatch');
