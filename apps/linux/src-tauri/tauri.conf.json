@@ -27,7 +27,7 @@
       }
     },
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRDODJFMzU1QTQ0MUMwNkYKUldSdndFR2tWZU9DVE9RYnlIcHFoNG1xUlQzUlloa0plQmZjY0dPbHpjWlEzWFozdmt0cHBlY2gK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI3Mzk1MDBBQTIxMTc1MTkKUldRWmRSR2lDbEE1dDlUWFZDb2I2emhnNlpML0FpT0dON3diZElVYWNDU20waC91b240bnR4L1AK",
       "endpoints": [
         "https://github.com/hnehlawy-sketch/noxil/releases/latest/download/latest.json"
       ]

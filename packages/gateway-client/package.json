@@ -68,7 +68,7 @@
     "@noble/hashes": "2.4.0",
     "@noxil/gateway-protocol": "workspace:*",
     "ipaddr.js": "2.5.0",
-    "ws": "8.22.0"
+    "ws": "8.23.0"
   },
   "devDependencies": {
     "@noxil/normalization-core": "workspace:*"
