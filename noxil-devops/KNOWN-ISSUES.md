@@ -49,3 +49,31 @@ Revisit only if these fixtures are ever meant to resolve against real repositori
 - `ui/src/pages/chat/components/chat-github-references.test.tsx`
 - `ui/src/pages/chat/components/chat-pull-requests.browser.test.tsx`
 - `ui/src/pages/projects/projects-page.test.tsx`
+
+## Class B: known-failing tests carried deliberately (2026-12-03)
+
+These fail in the unit lanes and are accepted for now; each is list-only (no edits without a
+manager ruling). Verified still failing in run 46984068470; everything else in the unit lanes
+passes on main.
+
+- `test/scripts/pr-merge-auto-recovery.test.ts`, `pr-merge-head-drift.test.ts`,
+  `pr-merge-prior-ci-pagination.test.ts`, `pr-merge-prior-ci-rest-observation.test.ts`,
+  `pr-push-routing.test.ts` (unit-fast-isolated): ENOENT on the gitignored
+  `.github/actions/setup-security-review/package-lock.json`; fixtures assume a generated file.
+- `test/scripts/full-release-publication-inputs.test.ts`, `plugin-npm-receipt-recovery.test.ts`,
+  `release-upgrade-baseline.test.ts` (unit-fast / unit-fast-isolated): release-baseline scripts,
+  folded into the packaging plan.
+- `src/skills/loading/sherpa-onnx-tts-bin.test.ts` (unit-fast): TTS binary availability.
+- `packages/memory-host-sdk/src/host/config-utils.test.ts` (unit-support): EEXIST race, flaky;
+  passes on rerun.
+- `test/scripts/sqlite-schema-catalog-equivalence.test.ts` (unit-fast): committed generated
+  postgres catalog is stale after the rename; hold until a green run shows state tests passing
+  with the regenerated catalog (regeneration reorders one CREATE TABLE and shifts offsets; no
+  table, column or query text changes).
+
+## Never-run shards (2026-12-03)
+
+core-contracts, core-bundled, core-runtime, agentic, auto-reply and extensions have never run in
+this slim CI: `pnpm test` schedules shards serially and the tooling shard was killed by the job
+timeout before they started. They are skipped in the blocking test job until their state is
+triaged; deciding where they run (second advisory lane vs upstream's own gating) is open.
