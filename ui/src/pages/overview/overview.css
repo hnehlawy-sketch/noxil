@@ -3,17 +3,17 @@ noxil-overview-page { display: block; height: 100%; overflow: auto; }
 .ov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .ov-head h1 { margin: 0 0 4px; font-size: 24px; color: var(--text-strong, #0f1b3d); }
 .ov-head p { margin: 0; font-size: 13px; color: var(--muted, #6b7799); }
-.ov-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border, #e3e7f2); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; }
+.ov-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border, #e3e7f2); background: var(--card, #fff); font: inherit; font-size: 13px; font-weight: 600; color: var(--text-strong, #0f1b3d); cursor: pointer; }
 .ov-btn svg { width: 15px; height: 15px; flex: none; }
-.ov-btn:hover:not(:disabled) { background: #f3f6fd; } .ov-btn:disabled { opacity: .5; cursor: default; }
-.ov-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 12px; border: 1px solid #f1c3be; background: #fdf1f0; color: #8f2a22; font-size: 14px; }
+.ov-btn:hover:not(:disabled) { background: var(--bg-hover, #f3f6fd); } .ov-btn:disabled { opacity: .5; cursor: default; }
+.ov-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--destructive, #f1c3be); background: #fdf1f0; color: #8f2a22; font-size: 14px; }
 .ov-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .ov-card { display: grid; gap: 6px; align-content: start; padding: 16px; background: var(--card, #fff); border: 1px solid var(--border, #e3e7f2); border-radius: 14px; }
 .ov-card h2 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted, #6b7799); }
 .ov-num { font-size: 26px; font-weight: 700; color: var(--text-strong, #0f1b3d); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: plaintext; }
 .ov-sub { font-size: 12px; color: var(--muted, #6b7799); }
-.ov-card--danger { border-color: #f1c3be; } .ov-card--danger .ov-num { color: #c0362c; }
-.ov-card--ok .ov-num { color: #0a7a4b; }
+.ov-card--danger { border-color: var(--destructive, #f1c3be); } .ov-card--danger .ov-num { color: var(--destructive, #c0362c); }
+.ov-card--ok .ov-num { color: var(--ok, #0a7a4b); }
 .ov-dim { opacity: .5; }
 .ov-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .ov-skel { height: 30px; border-radius: 8px; background: linear-gradient(90deg, #eef1f9, #f7f9fe, #eef1f9); background-size: 200% 100%; animation: ov-shimmer 1.2s linear infinite; }
