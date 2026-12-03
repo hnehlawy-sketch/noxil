@@ -14,7 +14,7 @@
   "devDependencies": {
     "@noxil/plugin-sdk": "workspace:*",
     "noxil": "workspace:*",
-    "ws": "8.22.0"
+    "ws": "8.23.0"
   },
   "peerDependencies": {
     "noxil": ">=2026.11.12"
