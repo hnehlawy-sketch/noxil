@@ -246,6 +246,30 @@ function renameLegacyPath(source: string, target: string, kind: "directory" | "f
   }
 }
 
+export const LEGACY_STATE_COPY_NOTICE = "We copied your old OpenClaw data. The original is still there.";
+
+/** Copy, never move: the legacy dir stays untouched. Publish via a sibling temp dir so a failure leaves no partial target. */
+function copyLegacyStateDir(source: string, target: string) {
+  const staging = `${target}.copying-${process.pid}`;
+  try {
+    fs.rmSync(staging, { recursive: true, force: true });
+    fs.cpSync(source, staging, {
+      recursive: true,
+      errorOnExist: true,
+      force: false,
+      verbatimSymlinks: true,
+      preserveTimestamps: true,
+    });
+    renameLegacyPath(staging, target, "directory");
+  } catch (cause) {
+    fs.rmSync(staging, { recursive: true, force: true });
+    throw new Error(
+      `Could not copy legacy state ${source} → ${target}; the original was not changed. Stop Noxil and inspect both paths before retrying Doctor.`,
+      { cause },
+    );
+  }
+}
+
 type StateDirMigrationParams = {
   env?: NodeJS.ProcessEnv;
   homedir?: () => string;
@@ -278,15 +302,20 @@ function migrateLegacyStateDirRoot(params: StateDirMigrationParams): StateDirMig
   );
   const changes: string[] = [];
   const warnings: string[] = [];
-  const result = () => ({ migrated: changes.length > 0, skipped: !paths, changes, warnings });
+  const notices: string[] = [];
+  const result = () => ({
+    migrated: changes.length > 0,
+    skipped: !paths,
+    changes,
+    warnings,
+    ...(notices.length > 0 ? { notices } : {}),
+  });
   if (!paths) {
     return result();
   }
   const { source, target } = paths;
   if (lstatIfPresent(target)) {
-    warnings.push(
-      `Both ${source} and ${target} exist; leave them unchanged and move the legacy data manually before rerunning Doctor.`,
-    );
+    // The new state dir already exists: leave both untouched.
     return result();
   }
   if (!lstatIfPresent(source)?.isDirectory()) {
@@ -311,9 +340,10 @@ function migrateLegacyStateDirRoot(params: StateDirMigrationParams): StateDirMig
     warnings.push(pluginInstallWarning);
     return result();
   }
-  renameLegacyPath(source, target, "directory");
+  copyLegacyStateDir(source, target);
   clearPluginMetadataLifecycleCaches();
-  changes.push(`State dir: ${source} → ${target}`);
+  changes.push(`State dir: copied ${source} → ${target} (original left in place)`);
+  notices.push(LEGACY_STATE_COPY_NOTICE);
   // Configured absolute/tilde locators are not rewritten by the directory owner.
   // Keep their preserved credential bytes recoverable without restoring a legacy alias.
   const movedOAuthDirs = new Set(

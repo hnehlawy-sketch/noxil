@@ -7,7 +7,7 @@ let { autoMigrateLegacyStateDir } = await import("./state-migrations.state-dir.j
 function stateDirFixture(root: string) {
   return {
     root,
-    legacyDir: path.join(root, ".noxil"),
+    legacyDir: path.join(root, ".openclaw"),
     targetDir: path.join(root, ".noxil"),
     read: (file: string) => fs.readFileSync(file, "utf8"),
     write: (file: string, bytes: string | Buffer) => {
@@ -57,7 +57,7 @@ it.each(["config", "environment"])(
       const configPath = path.join(legacyDir, "noxil.json");
       const configBytes = JSON.stringify(
         selection === "config"
-          ? { env: { vars: { NOXIL_OAUTH_DIR: "~/.noxil/oauth$old" } } }
+          ? { env: { vars: { NOXIL_OAUTH_DIR: "~/.openclaw/oauth$old" } } }
           : {},
       );
       write(configPath, configBytes);
@@ -71,7 +71,10 @@ it.each(["config", "environment"])(
       ]);
       expect(result.warnings[0]).toContain(oauthDir);
       expect(result.warnings[0]).toContain("update the configured NOXIL_OAUTH_DIR");
-      expect(fs.existsSync(legacyDir)).toBe(false);
+      expect(fs.existsSync(legacyDir)).toBe(true);
+      expect(fs.readFileSync(path.join(oauthDir, "auth-profiles", `${"a".repeat(32)}.json`))).toEqual(
+        sidecarBytes,
+      );
       expect(
         fs.readFileSync(path.join(movedOAuthDir, "auth-profiles", `${"a".repeat(32)}.json`)),
       ).toEqual(sidecarBytes);
@@ -104,9 +107,8 @@ it("preserves both directories when the canonical root already exists", () =>
     const result = await migrate();
 
     expect(result).toMatchObject({ migrated: false, skipped: false, changes: [] });
-    expect(result.warnings).toEqual([
-      `Both ${legacyDir} and ${targetDir} exist; leave them unchanged and move the legacy data manually before rerunning Doctor.`,
-    ]);
+    expect(result.warnings).toEqual([]);
+    expect(result.notices).toBeUndefined();
     expect(fs.lstatSync(legacyDir).isDirectory()).toBe(true);
     expect(fs.readdirSync(legacyDir)).toEqual([]);
     expect(read(path.join(targetDir, "noxil.json"))).toBe("{}");
@@ -132,10 +134,48 @@ it.each([
     write(path.join(legacyDir, "marker.txt"), "ok");
     write(sourcePath, source);
     expect(await migrate()).toMatchObject({ migrated: true, skipped: false, warnings: [] });
-    expect(fs.existsSync(legacyDir)).toBe(false);
+    expect(fs.readFileSync(sourcePath)).toEqual(Buffer.from(source));
     expect(fs.readFileSync(path.join(targetDir, relative))).toEqual(Buffer.from(source));
     expect(fs.readFileSync(path.join(targetDir, "marker.txt"), "utf8")).toBe("ok");
     expect(fs.existsSync(`${sourcePath}.migrated`)).toBe(false);
     expect(fs.existsSync(path.join(targetDir, "state", "noxil.sqlite"))).toBe(false);
   }),
 );
+
+it("copies an old-only state dir, keeps the original, and reports one plain notice", () =>
+  withStateDirFixture(async ({ legacyDir, targetDir, write, read, migrate }) => {
+    write(path.join(legacyDir, "marker.txt"), "old");
+    const result = await migrate();
+    expect(result).toMatchObject({
+      migrated: true,
+      skipped: false,
+      warnings: [],
+      notices: ["We copied your old OpenClaw data. The original is still there."],
+    });
+    expect(read(path.join(legacyDir, "marker.txt"))).toBe("old");
+    expect(read(path.join(targetDir, "marker.txt"))).toBe("old");
+    expect(fs.readdirSync(path.dirname(targetDir)).filter((n) => n.includes(".copying-"))).toEqual(
+      [],
+    );
+  }));
+
+it("does nothing when only the new state dir exists", () =>
+  withStateDirFixture(async ({ legacyDir, targetDir, write, read, migrate }) => {
+    write(path.join(targetDir, "marker.txt"), "new");
+    const result = await migrate();
+    expect(result).toMatchObject({ migrated: false, changes: [], warnings: [] });
+    expect(result.notices).toBeUndefined();
+    expect(fs.existsSync(legacyDir)).toBe(false);
+    expect(read(path.join(targetDir, "marker.txt"))).toBe("new");
+  }));
+
+it("does nothing when both state dirs exist", () =>
+  withStateDirFixture(async ({ legacyDir, targetDir, write, read, migrate }) => {
+    write(path.join(legacyDir, "marker.txt"), "old");
+    write(path.join(targetDir, "marker.txt"), "new");
+    const result = await migrate();
+    expect(result).toMatchObject({ migrated: false, changes: [], warnings: [] });
+    expect(result.notices).toBeUndefined();
+    expect(read(path.join(legacyDir, "marker.txt"))).toBe("old");
+    expect(read(path.join(targetDir, "marker.txt"))).toBe("new");
+  }));
