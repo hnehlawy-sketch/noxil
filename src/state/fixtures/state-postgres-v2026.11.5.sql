@@ -230,7 +230,7 @@ CREATE TABLE "channel_pairing_requests" (
   PRIMARY KEY ("channel_key", "account_id", "request_id")
 );
 
-CREATE TABLE "noxhub_promotion_claims" (
+CREATE TABLE "clawhub_promotion_claims" (
   "slug" text COLLATE "C" NOT NULL,
   "provider" text COLLATE "C",
   "model_keys_json" text COLLATE "C" NOT NULL,

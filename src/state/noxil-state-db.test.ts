@@ -270,7 +270,7 @@ const LEGACY_AMBIENT_WATCH_PREFIX = "ambient-group-watch:";
 const FOLDED_STATE_TABLES_V12 = [
   "skill_curator_state",
   "update_check_state",
-  "noxhub_promotions_feed_state",
+  "clawhub_promotions_feed_state",
   "model_catalog_remote",
   "voicewake_triggers",
   "voicewake_routing_config",
@@ -1041,7 +1041,7 @@ describe("noxil state database", () => {
         INSERT INTO skill_curator_state (
           id, last_attempt_at_ms, last_success_at_ms, last_error, last_result_json
         ) VALUES (1, 10, 20, NULL, '{"cached":true}');
-        INSERT INTO noxhub_promotions_feed_state (
+        INSERT INTO clawhub_promotions_feed_state (
           state_key, payload_json, updated_at_ms
         ) VALUES ('default', '{"cached":true}', 30);
         INSERT INTO model_catalog_remote (

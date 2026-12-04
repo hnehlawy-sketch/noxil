@@ -115,10 +115,11 @@ fixture.describe("Settings rhythm", () => {
     expect(g.searchInput.textStart).toBe(g.itemLabel.x);
   });
 
-  it("puts back, title and the agent avatar on one header row within the panel insets", async () => {
+  it("puts back, title and the agent caret on one header row within the panel insets", async () => {
     const g = await fixture.withPage("header", fixtureHtml, readGeometry);
     expect([g.back.width, g.back.height, g.agentTrigger.height, g.avatar.width]).toEqual([
-      32, 32, 32, 24,
+      // The header picker is a caret alone (avatar hidden by design, see settings.css).
+      32, 32, 32, 0,
     ]);
     const center = (box: Box) => box.y + box.height / 2;
     expect(center(g.title)).toBeCloseTo(center(g.back), 0);

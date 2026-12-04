@@ -132,7 +132,7 @@ const migrationTables: Readonly<
       "config_machine_state",
       "skill_curator_state",
       "update_check_state",
-      "noxhub_promotions_feed_state",
+      "clawhub_promotions_feed_state",
       "model_catalog_remote",
       "voicewake_triggers",
       "voicewake_routing_routes",

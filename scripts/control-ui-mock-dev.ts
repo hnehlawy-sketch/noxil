@@ -1040,7 +1040,7 @@ function buildConfigMocks(
     agents: { defaults: { thinkingDefault: "medium" } },
     commands: { native: "auto", nativeSkills: "auto" },
     models: { mode: "merge" },
-    ui: { prefs: { locale: "en" } },
+    ui: { prefs: { locale: process.env.NOXIL_MOCK_LOCALE ?? "en", ...(process.env.NOXIL_MOCK_THEME_MODE ? { themeMode: process.env.NOXIL_MOCK_THEME_MODE } : {}) } },
     ...(options.swarmEnabled ? { tools: { swarm: true } } : {}),
     ...(options.workboardEnabled ? { plugins: { entries: { workboard: { enabled: true } } } } : {}),
     channels: {
@@ -2819,6 +2819,18 @@ async function createChatPickerScenario(
       "tools.effective": MCP_EFFECTIVE_TOOLS,
       "noxil.chat.history": custodianHistory,
       "noxil.changes.list": custodianChanges,
+      // Noxil screens: fallbacks, connectors, keys and channel status fixtures for the mock.
+      "noxil.fallbacks.get": { agentId: "main", primary: "anthropic/claude-sonnet-4-6", fallbacks: ["openai/gpt-5.2", "google/gemini-3-pro"] },
+      "noxil.fallbacks.set": { agentId: "main", primary: "anthropic/claude-sonnet-4-6", fallbacks: ["openai/gpt-5.2", "google/gemini-3-pro"] },
+      "noxil.fallbacks.test": { results: [{ id: "anthropic/claude-sonnet-4-6", ok: true, ms: 640 }, { id: "openai/gpt-5.2", ok: false, error: "Token was rejected" }, { id: "google/gemini-3-pro", ok: true, ms: 910 }] },
+      "noxil.keys.list": { keys: [] },
+      "noxil.payments.pending": { pending: [{ id: "pay-1", signal: "purchase-button", sample: "Place your order", createdAt: baseTime - 90_000 }, { id: "pay-2", signal: "card-number", sample: "4242 4242 4242 4242", createdAt: baseTime - 30_000 }] },
+      "noxil.payments.approve": { ok: true, id: "pay-1", expiresInMs: 600_000 },
+      "noxil.payments.deny": { ok: true, id: "pay-2" },
+      "noxil.elite.get": { enabled: true, priority: ["anthropic", "openai", "old-provider"], unknownProviders: ["old-provider"] },
+      "noxil.elite.set": { enabled: true, priority: ["anthropic", "openai"] },
+      "noxil.providers.list": { providers: [{ id: "anthropic" }, { id: "openai" }, { id: "google" }, { id: "groq" }] },
+      "noxil.channels.status": { telegram: { enabled: false, keySaved: false } },
       // The sidebar recovers pending questions through question.list after the
       // hello handshake, so this remains visible after a mock-page refresh.
       "question.list": {
@@ -3856,7 +3868,7 @@ async function createMockGatewayPlugin(
       </script>`;
       return html.replace(
         "</head>",
-        `${attachmentThemeToggle}    <script data-noxil-control-ui-mock-storage>\n      try {\n        localStorage.setItem("noxil.i18n.locale", "en");\n      } catch {}\n    </script>\n    <script data-noxil-control-ui-mock-gateway>\n${sameOriginGatewayScript}\n${initScript}\n${statefulInitScript}\n    </script>\n${rosterPreferenceScript}\n  </head>`,
+        `${attachmentThemeToggle}    <script data-noxil-control-ui-mock-storage>\n      try {\n        localStorage.setItem("noxil.i18n.locale", "${process.env.NOXIL_MOCK_LOCALE ?? "en"}");\n      } catch {}\n    </script>\n    <script data-noxil-control-ui-mock-gateway>\n${sameOriginGatewayScript}\n${initScript}\n${statefulInitScript}\n    </script>\n${rosterPreferenceScript}\n  </head>`,
       );
     },
   };
@@ -4024,9 +4036,8 @@ async function waitForShutdown(): Promise<void> {
 
 const options = parseArgs(process.argv.slice(2));
 const scenario = await createChatPickerScenario(options.fixture);
-if (options.operatorScopes) {
-  scenario.operatorScopes = options.operatorScopes;
-}
+// Settings pages (agents, memory) need admin scopes to render real data; pass --operator-scopes to test limited access.
+scenario.operatorScopes = options.operatorScopes ?? ["operator.admin", "operator.read", "operator.write", "operator.approvals"];
 // Vite replaces its deps cache when fixture plugins or mode change. Concurrent
 // mocks need separate owners so one startup cannot invalidate another's modules.
 const cacheRoot = path.join(repoRoot, ".artifacts", "control-ui-mock-vite");

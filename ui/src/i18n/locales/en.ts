@@ -38,6 +38,12 @@ type EnglishCatalog = TranslationMap & {
   connectors: TranslationMap;
   engine: TranslationMap;
   modelStore: TranslationMap;
+  overviewPage: TranslationMap;
+  voiceSettings: TranslationMap;
+  fallbacks: TranslationMap;
+  elite: TranslationMap;
+  payments: TranslationMap;
+  browserAgent: TranslationMap;
   metering: TranslationMap;
   linkReader: TranslationMap;
   noxilId: TranslationMap;
@@ -512,6 +518,12 @@ const startupEnglish = {
   connectors: {},
   engine: {},
   modelStore: {},
+  overviewPage: {},
+  voiceSettings: {},
+  fallbacks: {},
+  elite: {},
+  payments: {},
+  browserAgent: {},
   metering: {},
   sessionHovercard: {
     ariaLabel: "Session information",
@@ -1048,6 +1060,11 @@ const startupEnglish = {
     providers: "AI providers",
     engine: "Local engine",
     modelStore: "Model store",
+    overview: "Overview",
+    voiceSettings: "Voice",
+    fallbacks: "Model backups",
+    elite: "ELITE AI",
+    browserAgent: "Browser",
     metering: "Usage and cost",
     chat: "Chat",
     dashboards: "Dashboards",

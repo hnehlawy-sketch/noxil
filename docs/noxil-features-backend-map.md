@@ -36,6 +36,7 @@ Bundled plugin `deep-research` (default on). Gateway view methods registered by 
 Voice assistant: `talk.client.create`, `talk.client.say`, `talk.client.transcript`, `talk.client.steer`, `talk.client.close`, `talk.session.create`, `talk.session.appendAudio`, `talk.session.close`, `talk.speak`, `talk.catalog`, `talk.config`, `talk.mode`, `talk.voice.get`, `talk.voice.set`, `voicewake.get`, `voicewake.set`. Text to speech: `tts.status`, `tts.providers`, `tts.convert`, `tts.speak`, `tts.setProvider`, `tts.setPersona`, `tts.enable`, `tts.disable`. Meetings and transcripts: `transcripts.list`, `transcripts.get`, `transcripts.summarize`, `transcripts.export`, `transcripts.status`. Meeting plugins: extensions/google-meet, zoom-meetings, teams-meetings. Local speech options exist (extensions/tts-local-cli, onnx, llama-cpp, ollama).
 
 ## Sandbox
+Screen state (Docker availability + configured mode, read-only): `noxil.sandbox.status` (src/noxil/sandbox/status.ts).
 Per-agent sandbox settings live in config (`config.get`, `config.patch`, `config.schema.lookup`; agent defaults key `sandbox`, schema src/config/zod-schema.agent-runtime.ts). Approvals: `exec.approvals.get`, `exec.approvals.set`, `exec.approval.list`, `exec.approval.resolve`. Terminal tells you if a shell is confined (`confined` in `terminal.list`). Isolated environments: `environments.list`, `environments.create`, `environments.status`, `environments.destroy`, `environments.session.exec`.
 
 ## Channels
@@ -72,3 +73,9 @@ Provider preset catalog (~30 popular hosted providers + locals) with one-call re
 QR pairing for the future Android app: short-lived single-use setup codes with a QR-ready payload, redeem for long-lived device tokens (stored hashed), device list/revoke: `noxil.pairing.issueCode`, `noxil.pairing.redeem`, `noxil.pairing.listDevices`, `noxil.pairing.revokeDevice` (src/noxil/pairing/).
 Telegram channel wiring (only chat channel): verified enable from a saved bot token, launcher env handoff to the upstream bot plugin, status/disable: `noxil.channels.status`, `noxil.channels.enable`, `noxil.channels.disable` (src/noxil/channels/).
 Coding workspace file ops (confined to the agent workspace; hash-checked writes): `noxil.workspace.tree`, `noxil.workspace.read`, `noxil.workspace.search`, `noxil.workspace.write`, `noxil.workspace.mkdir`, `noxil.workspace.rename`, `noxil.workspace.delete` (src/noxil/workspace/ops.ts).
+
+## Payment approvals
+Spending guard for the browser agent: `noxil.payments.pending`, `noxil.payments.approve`, `noxil.payments.deny` (src/noxil/payments/). Payment-like `computer.invoke` actions are refused until approved.
+
+## ELITE AI
+Best-model routing with the user's own keys, toggle and priority list: `noxil.elite.get`, `noxil.elite.set` (src/noxil/elite/).
