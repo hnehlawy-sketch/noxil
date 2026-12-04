@@ -241,7 +241,7 @@ export const unverifiedWeatherVerification: NoxHubSkillVerificationResponse = {
   signature: null,
   provenance: {
     source: "unavailable",
-    url: "https://github.com/hnehlawy-sketch/skills/tree/unverified/weather",
+    url: "https://github.com/noxil/skills/tree/unverified/weather",
   },
 };
 
