@@ -176,7 +176,11 @@ export function DailyChartCompact(props: {
   const [hover, setHover] = createSignal<{ index: number } | null>(null);
   // The narrowest phones have room for five date labels, not seven.
   const narrow = createMediaQuery("(max-width: 360px)");
-  const labelEvery = createMemo(() => Math.max(1, Math.ceil(dates().length / (narrow() ? 5 : 7))));
+  // Arabic date labels are wider than Latin ones, so show fewer of them.
+  const wideLabels = () => document.documentElement.lang.toLowerCase().startsWith("ar");
+  const labelEvery = createMemo(() =>
+    Math.max(1, Math.ceil(dates().length / (narrow() ? (wideLabels() ? 3 : 5) : wideLabels() ? 5 : 7))),
+  );
   const dimmed = (index: number) => {
     const active = hover();
     return active

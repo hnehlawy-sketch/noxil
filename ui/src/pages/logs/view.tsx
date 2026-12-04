@@ -727,7 +727,19 @@ export function LogsView(props: LogsProps) {
             <div class="logs-footer">
               <Show when={props.file}>
                 {(file) => (
-                  <span class="logs-footer__file">{t("gatewayLogs.file", { file: file() })}</span>
+                  <span class="logs-footer__file">
+                    {(() => {
+                      // Keep the path left-to-right inside a right-to-left sentence.
+                      const [before, after] = t("gatewayLogs.file", { file: "\u0001" }).split("\u0001");
+                      return (
+                        <>
+                          {before}
+                          <bdi dir="ltr">{file()}</bdi>
+                          {after}
+                        </>
+                      );
+                    })()}
+                  </span>
                 )}
               </Show>
               <Show when={props.truncated}>
