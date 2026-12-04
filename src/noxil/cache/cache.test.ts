@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { cacheKey, cacheLimitsFromEnv, openCacheStore } from "./store.js";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "noxil-cache-test-"));
@@ -42,6 +42,23 @@ describe("cache store", () => {
     fs.writeFileSync(f, JSON.stringify(data));
     expect(s.get("u1", "k1")).toBeNull();
     expect(s.stats("u1").entries).toBe(0);
+  });
+  it("LRU tie-break: same-millisecond entries evict in least-recently-used order", () => {
+    // Frozen clock: every set/get shares one millisecond, so recency must come from order, not time.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
+    try {
+      const s = openCacheStore(tmp(), { maxEntries: 2, ttlSeconds: 3600, maxResponseChars: 1000 });
+      s.set("u1", entry("a"));
+      s.set("u1", entry("b"));
+      expect(s.get("u1", "a")).not.toBeNull(); // a is now most recent
+      s.set("u1", entry("c")); // must evict b
+      expect(s.get("u1", "b")).toBeNull();
+      expect(s.get("u1", "a")).not.toBeNull();
+      expect(s.get("u1", "c")).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("LRU evicts least recently used beyond maxEntries", () => {
     const s = openCacheStore(tmp(), { maxEntries: 3, ttlSeconds: 3600, maxResponseChars: 1000 });

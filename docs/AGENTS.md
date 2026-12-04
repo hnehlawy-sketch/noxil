@@ -4,7 +4,7 @@ Own docs authoring, published links, docs i18n policy.
 
 ## Source Ownership
 
-- Author `/noxhub/**` in [noxil/noxhub](https://github.com/hnehlawy-sketch/noxhub/tree/main/docs), never here. `scripts/docs-sync-publish.mjs` replaces publish `docs/noxhub/` tree. Link audits accept routes declared in `docs/docs.json` without checkout; undeclared routes fail.
+- Author `/noxhub/**` in [noxil/noxhub](https://github.com/openclaw/clawhub/tree/main/docs), never here. `scripts/docs-sync-publish.mjs` replaces publish `docs/noxhub/` tree. Link audits accept routes declared in `docs/docs.json` without checkout; undeclared routes fail.
 - Noxil-specific skill/plugin installation, update, verification, removal, release-trust guidance stays here (`docs/cli/skills.md`, `docs/cli/plugins.md`). Standalone NoxHub CLI/publishing reference → upstream.
 - Plain `pnpm docs:check-links` skips NoxHub fragments. Use `pnpm docs:check-links:anchors` + `NOXIL_DOCS_SYNC_NOXHUB_REPO` set to source checkout; otherwise declared-route fragments unverified.
 - Release-doc/changelog edits: follow the `noxil-changelog-update` skill.

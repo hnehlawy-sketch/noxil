@@ -19,6 +19,8 @@ minimumReleaseAgeExclude:
   - "tokenjuice@0.11.2"
   # Reviewed uirouter 0.1.3 release; remove after 2026-12-02T06:20:29.322Z.
   - "@openclaw/uirouter@0.1.3"
+  # Reviewed cross-spawn 7.1.0 release (manager-approved security bump); remove after 2026-12-05T18:48:48.179Z.
+  - "cross-spawn@7.1.0"
   # Solid itself is exempt from the release-age gate (Peter, 2026-10-11).
   - "solid-js"
   - "@solidjs/*"
@@ -50,6 +52,14 @@ verifyDepsBeforeRun: false
 blockExoticSubdeps: true
 
 overrides:
+  # Security bump (manager-approved 2026-12-03): GHSA-ghv9-86vm-4v8m command injection, fixed in 7.1.0
+  "cross-spawn": "^7.1.0"
+  # Security bump (manager-approved 2026-12-03): GHSA-37g9-w4hg-h9qr memory-exhaustion DoS, fixed in 8.23.0
+  "ws": "$ws"
+  # Security bump (manager-approved 2026-12-03): GHSA-2m5v-pch6-74hx + 7 more, fixed in 8.12.2; lifts mailauth tree to the already-used 8.12.4
+  "undici": "$undici"
+  # Security bump (manager-approved 2026-12-03): GHSA-4528-x5fx-h6hg prototype pollution via messages language/rename keys, fixed in 18.3.1
+  "joi": "^18.3.1"
   # Memory LanceDB supplies vectors; WhatsApp prepares thumbnails with Rastermill.
   "@lancedb/lancedb>@huggingface/transformers": "-"
   "baileys>sharp": "-"

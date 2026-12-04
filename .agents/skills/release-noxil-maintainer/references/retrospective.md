@@ -84,11 +84,11 @@ changes then reach the active release branch per the shared release boundaries.
 
 Unresolved follow-ups do not require a separate release-wide tracking issue.
 Do not duplicate the ledger in an umbrella issue, as happened with the
-[beta.2 duplicate tracker](https://github.com/hnehlawy-sketch/tideclaw/issues/32).
+[beta.2 duplicate tracker](https://github.com/openclaw/tideclaw/issues/32).
 
 ## Track in-flight fixes per agent
 
-Use the [shared tracker issue body](https://github.com/hnehlawy-sketch/tideclaw/issues/11)
+Use the [shared tracker issue body](https://github.com/openclaw/tideclaw/issues/11)
 only for per-agent active claims and status linked to ledger entries, not a
 second findings tracker or repository progress commits.
 Before editing, freshly read the body and merge only your own section,

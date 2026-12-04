@@ -42,8 +42,8 @@ it("preserves admission charges for every UTF-16 code unit and surrogate boundar
   };
   const check = (key: string) => {
     request.command = { type: "machineState.read", input: { key } };
-    // Field names, slots, type, environment and paths contribute 85 bytes.
-    expect(requestBytes(request)).toBe(85 + Buffer.byteLength(JSON.stringify(key)));
+    // Field names, slots, type, environment and paths contribute 82 bytes.
+    expect(requestBytes(request)).toBe(82 + Buffer.byteLength(JSON.stringify(key)));
   };
   for (let code = 0; code <= 0xffff; code++) {
     check(String.fromCharCode(code));
@@ -140,7 +140,7 @@ it("matches the original structural charge for randomized captured payloads", ()
         location: "",
         checkFreshAdmission: false,
       }),
-    ).toBe(original(command) + 18); // The required environment key is charged even when empty.
+    ).toBe(original(command) + 15); // The required environment key is charged even when empty.
   }
 });
 
@@ -174,32 +174,32 @@ it("reuses readonly engine charges across interleaved contexts while measuring c
     checkFreshAdmission: false,
     command: { type: "machineState.read", input: { key: "key" } },
   };
-  // The existing request costs 90 bytes; the eight SQLite family selections cost 232.
-  expect(requestBytes(request)).toBe(322);
+  // The existing request costs 87 bytes; the eight SQLite family selections cost 232.
+  expect(requestBytes(request)).toBe(319);
   expect(
     requestBytes({
       ...request,
       context: { ...request.context, databaseEngineSelection: otherSelection },
     }),
-  ).toBe(324);
+  ).toBe(321);
   request.context = { ...request.context, environment: { NOXIL_STATE_DIR: "/s", MORE: "中" } };
-  expect(requestBytes(request)).toBe(329);
+  expect(requestBytes(request)).toBe(326);
   request.context.environment = { NOXIL_STATE_DIR: "/s", MORE: "中🌙" };
-  expect(requestBytes(request)).toBe(333);
+  expect(requestBytes(request)).toBe(330);
   expect(
     requestBytes({
       ...request,
       context: { ...request.context, databaseEngineSelection: otherSelection },
     }),
-  ).toBe(335);
+  ).toBe(332);
   expect(readEngines).toHaveBeenCalledOnce();
   expect(otherEngines).toHaveBeenCalledOnce();
 
   // Offline porting replaces the families on its existing task-scoped holder.
   request.context.databaseEngineSelection = { effectiveEngines: engines };
-  expect(requestBytes(request)).toBe(333);
+  expect(requestBytes(request)).toBe(330);
   Object.assign(request.context.databaseEngineSelection, {
     effectiveEngines: Object.freeze({ ...engines, state: "postgres" }),
   });
-  expect(requestBytes(request)).toBe(335);
+  expect(requestBytes(request)).toBe(332);
 });

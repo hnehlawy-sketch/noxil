@@ -609,7 +609,7 @@ or another agent's discovery. A corrupt saved bundle leaves the accepted
 generation serving.
 
 The hosted file is published from the public
-[`noxil/catalog`](https://github.com/hnehlawy-sketch/catalog) GitHub repository.
+[`noxil/catalog`](https://github.com/openclaw/catalog) GitHub repository.
 At publish time, it also hydrates model ids and metadata from models.dev for
 providers whose owning plugin explicitly opts in with
 [`modelCatalog.modelsDev`](/plugins/manifest/models#modelcatalog-reference). Each mapping

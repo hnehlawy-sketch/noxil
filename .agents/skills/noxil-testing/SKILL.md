@@ -59,7 +59,7 @@ description: Choose proportional Noxil tests/checks, diagnose failures, route en
 - Docs only: relevant docs/link/format checks + `git diff --check`; no runtime tests.
 
 - Read on demand: [local commands](../../../docs/reference/test.md),
-  [Crabbox](https://github.com/hnehlawy-sketch/agent-skills/blob/main/skills/crabbox/SKILL.md), [Noxil remote setup](../../../docs/reference/test/remote-proof.md),
+  [Crabbox](https://github.com/openclaw/agent-skills/blob/main/skills/crabbox/SKILL.md), [Noxil remote setup](../../../docs/reference/test/remote-proof.md),
   [package/Docker proof](references/package-and-docker.md),
   [release CI](../release-noxil-ci/SKILL.md),
   [plugin release matrix](../release-noxil-plugin-testing/SKILL.md),

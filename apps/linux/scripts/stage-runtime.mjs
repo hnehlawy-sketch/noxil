@@ -41,7 +41,7 @@ export async function stageWindowsRuntime(work, target, pin) {
     return false;
   }
   const download = async (name) => {
-    const response = await fetch(`https://github.com/hnehlawy-sketch/bun/releases/download/${encodeURIComponent(pin.tag)}/${encodeURIComponent(name)}`, {
+    const response = await fetch(`https://github.com/openclaw/bun/releases/download/${encodeURIComponent(pin.tag)}/${encodeURIComponent(name)}`, {
       signal: AbortSignal.timeout(300_000),
     });
     if (!response.ok) {
@@ -58,7 +58,7 @@ export async function stageWindowsRuntime(work, target, pin) {
   const manifestBytes = await download("manifest.json");
   assert.equal(digest(manifestBytes), checksum("manifest.json"), "Bun manifest sha256 mismatch");
   const manifest = JSON.parse(manifestBytes);
-  assert.equal(manifest.repository, "noxil/bun", "Bun release repository mismatch");
+  assert.equal(manifest.repository, "openclaw/bun", "Bun release repository mismatch");
   assert.equal(manifest.tag, pin.tag, "Bun release tag mismatch");
   assert.equal(manifest.bun.commit, pin.commit, "Bun release commit mismatch");
   assert.equal(manifest.bun.revision, pin.revision, "Bun release revision mismatch");

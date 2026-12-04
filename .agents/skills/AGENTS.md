@@ -5,8 +5,8 @@ the repository-specific parts of review and release validation.
 
 | Workflow                                                                     | Canonical source                                                  |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Portable review, handoff, transcripts, and remote validation                 | [noxil/agent-skills](https://github.com/hnehlawy-sketch/agent-skills) |
-| Team deployment, private release operations, and organization administration | [noxil/maintainers](https://github.com/hnehlawy-sketch/maintainers)   |
+| Portable review, handoff, transcripts, and remote validation                 | [noxil/agent-skills](https://github.com/openclaw/agent-skills) |
+| Team deployment, private release operations, and organization administration | [noxil/maintainers](https://github.com/openclaw/maintainers)   |
 | Noxil product and contributor workflows                                   | This directory                                                    |
 
 ## Maintainer setup
@@ -20,7 +20,7 @@ python3 scripts/install-skills autoreview crabbox
 ```
 
 Install the required private workflow from `noxil/maintainers` using its
-[installation guide](https://github.com/hnehlawy-sketch/maintainers/blob/main/.agents/skills/AGENTS.md#install-before-use):
+[installation guide](https://github.com/openclaw/maintainers/blob/main/.agents/skills/AGENTS.md#install-before-use):
 `update-team-server` for Team updates, `noxil-secret-scanning-maintainer` for
 secret-scanning maintenance, or `noxil-ghsa-maintainer` for repository security
 advisories.

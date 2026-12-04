@@ -13,7 +13,7 @@ it("pins the real pre-prompt-context parser fixture", () => {
   );
   expect(
     createHash("sha1").update(`blob ${source.byteLength}\0`).update(source).digest("hex"),
-  ).toBe("680d91c1650988fadebec7f3cb9d85af07dd57ce");
+  ).toBe("ad8b58a479c9eb9f2cc2a67dd780885a36dd6763");
 });
 
 it.each([

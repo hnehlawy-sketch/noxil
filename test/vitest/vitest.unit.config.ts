@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vitest/config";
-import { loadPatternListFromEnv, narrowIncludePatternsForCli } from "./vitest.pattern-file.ts";
+import { loadSkipListedTestPaths, loadPatternListFromEnv, narrowIncludePatternsForCli } from "./vitest.pattern-file.ts";
 import { shouldPassWithNoTestsForCliIncludes } from "./vitest.scoped-config.ts";
 import {
   nonIsolatedRunnerPath,
@@ -24,7 +24,10 @@ const exclude = sharedTest.exclude ?? [];
 export function loadExtraExcludePatternsFromEnv(
   env: Record<string, string | undefined> = process.env,
 ): string[] {
-  return loadPatternListFromEnv("NOXIL_VITEST_EXTRA_EXCLUDE_FILE", env) ?? [];
+  return [
+    ...(loadPatternListFromEnv("NOXIL_VITEST_EXTRA_EXCLUDE_FILE", env) ?? []),
+    ...loadSkipListedTestPaths(env),
+  ];
 }
 
 const defaultUnitCoverageRoots = ["src", "packages", "test"] as const;

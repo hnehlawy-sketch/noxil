@@ -6,7 +6,7 @@ description: "Inspect ClawSweeper reports, request reviews, diagnose queue or di
 # ClawSweeper
 
 ClawSweeper reviews issues and pull requests across Noxil repositories.
-Its canonical source is [noxil/clawsweeper](https://github.com/hnehlawy-sketch/clawsweeper).
+Its canonical source is [noxil/clawsweeper](https://github.com/openclaw/clawsweeper).
 Resolve the actual local checkout instead of assuming its path.
 
 ## Start

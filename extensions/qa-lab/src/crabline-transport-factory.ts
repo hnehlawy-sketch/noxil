@@ -14,7 +14,7 @@ export function createQaCrablineTransportAdapterFactory(
         throw new Error("Crabline QA transport factory requires an owning bus state");
       }
       const [
-        { resolveNoxilCrablineChannelDriverSelection },
+        { resolveOpenClawCrablineChannelDriverSelection: resolveNoxilCrablineChannelDriverSelection },
         { createQaCrablineTransportDefinition },
       ] = await Promise.all([import("@openclaw/crabline"), import("./crabline-transport.js")]);
       const selection = resolveNoxilCrablineChannelDriverSelection({

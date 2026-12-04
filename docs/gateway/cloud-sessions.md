@@ -17,7 +17,7 @@ Sessions can run in three places, and every one of them uses the same session, t
 | ----------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------- |
 | Gateway (default) | The host running `noxil gateway`                                               | Everyday sessions                                           | —                 |
 | Paired device     | Your own hardware, connected once with `noxil connect`                         | Spare Macs, build boxes, servers you already own            | `operator.write`  |
-| Cloud worker      | A throwaway machine leased through [Crabbox](https://github.com/hnehlawy-sketch/crabbox) | Burst capacity, long jobs, isolation from your own machines | `operator.admin`  |
+| Cloud worker      | A throwaway machine leased through [Crabbox](https://github.com/openclaw/crabbox) | Burst capacity, long jobs, isolation from your own machines | `operator.admin`  |
 
 In all remote placements, model inference stays proxied through the Gateway — provider credentials never reach the remote machine — and completed work is retained with the Gateway as accepted repository checkpoints or changes in a Gateway-source managed worktree. Both the Noxil runtime (`worker-turn`) and Codex (`remote-exec`) can use the same destinations.
 

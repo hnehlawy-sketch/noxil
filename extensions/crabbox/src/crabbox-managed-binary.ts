@@ -10,7 +10,7 @@ import type { CrabboxCommandRunner } from "./crabbox-worker-command.js";
 
 export const CRABBOX_MIN_VERSION = "0.83.2";
 export const CRABBOX_NONBLOCKING_CAPTURE_VERSION = "0.79.0";
-const RELEASE_URL = `https://github.com/hnehlawy-sketch/crabbox/releases/download/v${CRABBOX_MIN_VERSION}`;
+const RELEASE_URL = `https://github.com/openclaw/crabbox/releases/download/v${CRABBOX_MIN_VERSION}`;
 const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
 // Gateway startup contention can delay an otherwise healthy executable probe.
 const VERSION_TIMEOUT_MS = 30_000;

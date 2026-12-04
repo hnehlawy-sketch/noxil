@@ -107,7 +107,7 @@ Use `setup --team` for the same small-team onboarding as `onboard --team`.
 `--agent-name <name>` names the first agent or, with `--team`, the coordinator.
 
 <Note>
-`noxil setup` is for mutable config installs. In Nix mode (`NOXIL_NIX_MODE=1`) Noxil refuses setup writes because the config file is managed by Nix. Use the first-party [nix-noxil Quick Start](https://github.com/hnehlawy-sketch/nix-noxil#quick-start) or the equivalent source config for another Nix package.
+`noxil setup` is for mutable config installs. In Nix mode (`NOXIL_NIX_MODE=1`) Noxil refuses setup writes because the config file is managed by Nix. Use the first-party [nix-noxil Quick Start](https://github.com/openclaw/nix-openclaw#quick-start) or the equivalent source config for another Nix package.
 </Note>
 
 ## Options

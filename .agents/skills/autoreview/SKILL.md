@@ -5,12 +5,12 @@ description: Structured code review through the shared Noxil agent-skills instal
 
 # Auto Review
 
-Use the canonical [autoreview skill](https://github.com/hnehlawy-sketch/agent-skills/tree/main/skills/autoreview).
+Use the canonical [autoreview skill](https://github.com/openclaw/agent-skills/tree/main/skills/autoreview).
 Read the complete installed `~/.agents/skills/autoreview/SKILL.md` and the references
 it requires before reviewing. If installed at another operator-selected location,
 use that installation. This repository entrypoint contains no review implementation.
 
-If the skill is missing, reuse or clone `https://github.com/hnehlawy-sketch/agent-skills`
+If the skill is missing, reuse or clone `https://github.com/openclaw/agent-skills`
 and run `python3 scripts/install-skills autoreview` from that checkout. On Windows,
 use `python`; `--mode copy` is available when symlinks are unavailable.
 

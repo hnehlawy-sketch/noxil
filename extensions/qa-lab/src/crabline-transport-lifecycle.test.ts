@@ -1,6 +1,6 @@
 import {
-  startNoxilCrablineAdapter,
-  type StartNoxilCrablineAdapterParams,
+  startOpenClawCrablineAdapter as startNoxilCrablineAdapter,
+  type StartOpenClawCrablineAdapterParams as StartNoxilCrablineAdapterParams,
 } from "@openclaw/crabline";
 import { withTempDir } from "noxil/plugin-sdk/test-env";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -14,7 +14,7 @@ vi.mock("@openclaw/crabline", async (importOriginal) => {
   return {
     ...actual,
     // Capture the public observer while preserving the real server, arguments, and events.
-    startNoxilCrablineAdapter: vi.fn(actual.startNoxilCrablineAdapter),
+    startOpenClawCrablineAdapter: vi.fn(actual.startOpenClawCrablineAdapter),
   };
 });
 

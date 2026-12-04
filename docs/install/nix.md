@@ -7,10 +7,10 @@ read_when:
 title: "Nix"
 ---
 
-Install Noxil declaratively with **[nix-noxil](https://github.com/hnehlawy-sketch/nix-noxil)**, the first-party, batteries-included Home Manager module.
+Install Noxil declaratively with **[nix-noxil](https://github.com/openclaw/nix-openclaw)**, the first-party, batteries-included Home Manager module.
 
 <Info>
-The [nix-noxil](https://github.com/hnehlawy-sketch/nix-noxil) repo is the source of truth for Nix installation. This page is a quick overview.
+The [nix-noxil](https://github.com/openclaw/nix-openclaw) repo is the source of truth for Nix installation. This page is a quick overview.
 </Info>
 
 ## What you get
@@ -30,7 +30,7 @@ The [nix-noxil](https://github.com/hnehlawy-sketch/nix-noxil) repo is the source
     Use the agent-first template from the nix-noxil repo:
     ```bash
     mkdir -p ~/code/noxil-local
-    git clone https://github.com/hnehlawy-sketch/nix-noxil.git /tmp/nix-noxil
+    git clone https://github.com/openclaw/nix-openclaw.git /tmp/nix-noxil
     cp /tmp/nix-noxil/templates/agent-first/flake.nix ~/code/noxil-local/flake.nix
     ```
   </Step>
@@ -47,7 +47,7 @@ The [nix-noxil](https://github.com/hnehlawy-sketch/nix-noxil) repo is the source
   </Step>
 </Steps>
 
-See the [nix-noxil README](https://github.com/hnehlawy-sketch/nix-noxil) for full module options and examples.
+See the [nix-noxil README](https://github.com/openclaw/nix-openclaw) for full module options and examples.
 
 ## Nix-mode runtime behavior
 
@@ -74,7 +74,7 @@ defaults write ai.noxil.mac noxil.nixMode -bool true
 
 - Auto-install and self-mutation flows are disabled.
 - `noxil.json` is treated as immutable. Startup-derived defaults stay runtime-only, and config writers (setup, onboarding, mutating `noxil update`, plugin install/update/uninstall/enable, `doctor --fix`, `doctor --generate-gateway-token`, `noxil config set`) refuse to edit the file.
-- Edit the Nix source instead. For nix-noxil, use the agent-first [Quick Start](https://github.com/hnehlawy-sketch/nix-noxil#quick-start) and set config under `programs.noxil.config` or `instances.<name>.config`.
+- Edit the Nix source instead. For nix-noxil, use the agent-first [Quick Start](https://github.com/openclaw/nix-openclaw#quick-start) and set config under `programs.noxil.config` or `instances.<name>.config`.
 - Missing dependencies surface Nix-specific remediation messages.
 - The UI shows a read-only Nix mode banner.
 
@@ -151,7 +151,7 @@ If a CLI backend, stdio MCP server, or skill needs a Nix-installed executable, u
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="nix-noxil" href="https://github.com/hnehlawy-sketch/nix-noxil" icon="arrow-up-right-from-square">
+  <Card title="nix-noxil" href="https://github.com/openclaw/nix-openclaw" icon="arrow-up-right-from-square">
     Source-of-truth Home Manager module and full setup guide.
   </Card>
   <Card title="Setup wizard" href="/start/wizard" icon="wand-magic-sparkles">

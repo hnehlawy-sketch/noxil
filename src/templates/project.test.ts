@@ -14,7 +14,7 @@ import { TemplateProjectError, createTemplateProject, validateTemplateProject } 
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const GOLDEN_ARTIFACT_INTEGRITY =
-  "sha256:0928d2e38435cec0af38ab3c63fd69880165ea18f708443801bf84eb3f9d73a0";
+  "sha256:322a4b79fa3ca3018e132a48564c21abd6aff6ba6bc7a4111082f9ed1c092eae";
 const goldenProject = join(process.cwd(), "test", "fixtures", "templates", "project-v1");
 
 async function replaceManifest(root: string, from: string, to: string) {

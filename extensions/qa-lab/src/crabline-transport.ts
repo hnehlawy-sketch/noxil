@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
-  createNoxilCrablineChannelReportNotes,
-  runNoxilCrablineProviderReadiness,
-  startNoxilCrablineAdapter,
-  type NoxilCrablineChannelDriverSelection,
+  createOpenClawCrablineChannelReportNotes as createNoxilCrablineChannelReportNotes,
+  runOpenClawCrablineProviderReadiness as runNoxilCrablineProviderReadiness,
+  startOpenClawCrablineAdapter as startNoxilCrablineAdapter,
+  type OpenClawCrablineChannelDriverSelection as NoxilCrablineChannelDriverSelection,
 } from "@openclaw/crabline";
 import type { NoxilConfig } from "noxil/plugin-sdk/config-contracts";
 import {
@@ -668,7 +668,7 @@ export async function createQaCrablineTransportAdapter(params: {
             },
           ],
           reportNotes: [
-            ...createNoxilCrablineChannelReportNotes(selection),
+            ...createOpenClawCrablineChannelReportNotes(selection),
             "Provider readiness records the strict startup check before Gateway traffic; the same provider instance passed its final health check.",
             `Full unmodified runtime transcript: ${path.relative(outputDir, adapter.manifest.recorderPath)}.`,
           ],

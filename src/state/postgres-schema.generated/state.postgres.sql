@@ -230,15 +230,6 @@ CREATE TABLE "channel_pairing_requests" (
   PRIMARY KEY ("channel_key", "account_id", "request_id")
 );
 
-CREATE TABLE "noxhub_promotion_claims" (
-  "slug" text COLLATE "C" NOT NULL,
-  "provider" text COLLATE "C",
-  "model_keys_json" text COLLATE "C" NOT NULL,
-  "ends_at_ms" bigint NOT NULL,
-  "claimed_at_ms" bigint NOT NULL,
-  PRIMARY KEY ("slug")
-);
-
 CREATE TABLE "config_health_entries" (
   "config_path" text COLLATE "C" NOT NULL,
   "last_known_good_json" text COLLATE "C",
@@ -639,6 +630,15 @@ CREATE TABLE "native_hook_relay_bridges" (
   "expires_at_ms" bigint NOT NULL,
   "updated_at_ms" bigint NOT NULL,
   PRIMARY KEY ("relay_id")
+);
+
+CREATE TABLE "noxhub_promotion_claims" (
+  "slug" text COLLATE "C" NOT NULL,
+  "provider" text COLLATE "C",
+  "model_keys_json" text COLLATE "C" NOT NULL,
+  "ends_at_ms" bigint NOT NULL,
+  "claimed_at_ms" bigint NOT NULL,
+  PRIMARY KEY ("slug")
 );
 
 CREATE TABLE "official_external_plugin_catalog_snapshots" (

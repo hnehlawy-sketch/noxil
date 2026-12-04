@@ -467,7 +467,7 @@ jobs:
             --max-time 180 \
             --retry 8 --retry-max-time 180 --retry-all-errors --retry-connrefused \
             -o "$ocm_archive" \
-            "https://github.com/hnehlawy-sketch/ocm/releases/download/${OCM_VERSION}/ocm-x86_64-unknown-linux-gnu.tar.gz"
+            "https://github.com/openclaw/ocm/releases/download/${OCM_VERSION}/ocm-x86_64-unknown-linux-gnu.tar.gz"
           echo "${OCM_LINUX_X64_SHA256}  ${ocm_archive}" | sha256sum -c -
           tar -xzf "$ocm_archive" -C "${RUNNER_TEMP}/ocm-install"
           install -m 0755 "${RUNNER_TEMP}/ocm-install/ocm" "$HOME/.local/bin/ocm"
@@ -922,7 +922,7 @@ jobs:
 
           reports = ".artifacts/clawgrit-baseline"
           Path(reports).mkdir(parents=True, exist_ok=True)
-          remote = "https://github.com/hnehlawy-sketch/clawgrit-reports.git"
+          remote = "https://github.com/openclaw/clawgrit-reports.git"
           token = os.environ.pop("GH_TOKEN")
           print("::add-mask::" + base64.b64encode(f"x-access-token:{token}".encode()).decode(), flush=True)
           checkout_environment.update(git_auth_environment(remote, token))
@@ -1458,7 +1458,7 @@ jobs:
 
           python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" init -b main
           python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" config core.hooksPath /dev/null
-          python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" remote add origin "https://github.com/hnehlawy-sketch/clawgrit-reports.git"
+          python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" remote add origin "https://github.com/openclaw/clawgrit-reports.git"
           python3 -I -S "$CI_GIT_OWNER" --policy - "$reports_root" "$annotation" <<'PYTHON'
           import base64
           import os
@@ -1466,7 +1466,7 @@ jobs:
           from ci_git_owner import checkout_environment, fetch, git_auth_environment, GitFailure, FetchTimeout
           token = os.environ.pop("GH_TOKEN")
           print("::add-mask::" + base64.b64encode(f"x-access-token:{token}".encode()).decode(), flush=True)
-          checkout_environment.update(git_auth_environment("https://github.com/hnehlawy-sketch/clawgrit-reports.git", token))
+          checkout_environment.update(git_auth_environment("https://github.com/openclaw/clawgrit-reports.git", token))
           del token
           try:
               fetch(sys.argv[3], "main", max_attempts=3, retry_failures=True)
@@ -1484,7 +1484,7 @@ jobs:
           fi
           run_slug="${GITHUB_RUN_ID}-${PRODUCER_ATTEMPT}"
           dest_rel="noxil-performance/${ref_slug}/${run_slug}/${LANE_ID}"
-          report_url="https://github.com/hnehlawy-sketch/clawgrit-reports/tree/main/${dest_rel}"
+          report_url="https://github.com/openclaw/clawgrit-reports/tree/main/${dest_rel}"
           existing_report="$(python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" ls-tree --name-only HEAD -- "${dest_rel}/report.json")"
           if [[ -n "$existing_report" ]]; then
             {

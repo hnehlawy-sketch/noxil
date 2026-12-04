@@ -48,8 +48,8 @@ describe("node join link and proof", () => {
       },
     };
     // Independently calculated using Python hashlib + sorted compact JSON.
-    expect(await nodeVerificationCode(parts)).toBe("168017");
-    expect(fixture.node_invite.verification_code).toBe("168017");
+    expect(await nodeVerificationCode(parts)).toBe("518258");
+    expect(fixture.node_invite.verification_code).toBe("518258");
     for (const changed of [
       { ...parts, claw_id: "00".repeat(16) },
       { ...parts, invite_id: "00".repeat(16) },
@@ -57,7 +57,7 @@ describe("node join link and proof", () => {
       { ...parts, description: { ...parts.description, commands: ["camera.snap"] } },
       { ...parts, description: { ...parts.description, caps: ["camera"] } },
     ]) {
-      expect(await nodeVerificationCode(changed)).not.toBe("168017");
+      expect(await nodeVerificationCode(changed)).not.toBe("518258");
     }
   });
 

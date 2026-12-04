@@ -266,7 +266,7 @@ is disabled.
 
 See [Hosted catalog updates](/concepts/models#hosted-catalog-updates) for the
 update lifecycle. The public change history is in
-[`noxil/catalog`](https://github.com/hnehlawy-sketch/catalog).
+[`noxil/catalog`](https://github.com/openclaw/catalog).
 
 ### Set default / image model
 

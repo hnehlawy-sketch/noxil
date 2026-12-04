@@ -57,7 +57,6 @@ const tableNames: readonly (readonly [string, readonly string[]])[] = [
     "channel_pairing_requests",
     ["idx_channel_pairing_requests_code", "idx_channel_pairing_requests_created"],
   ],
-  ["noxhub_promotion_claims", []],
   ["config_health_entries", []],
   ["config_machine_state", []],
   ["config_revision_keys", []],
@@ -172,6 +171,7 @@ const tableNames: readonly (readonly [string, readonly string[]])[] = [
     "node_worker_turns",
     ["idx_node_worker_turns_active_owner", "idx_node_worker_turns_terminal_completed"],
   ],
+  ["noxhub_promotion_claims", []],
   [
     "official_external_plugin_catalog_snapshots",
     ["idx_official_external_plugin_catalog_snapshots_updated"],
@@ -392,9 +392,9 @@ const tableNames: readonly (readonly [string, readonly string[]])[] = [
 ];
 const fingerprints: Readonly<Record<string, CatalogReference>> = {
   // state
-  "67f44246fa105b4fd3b35c746c90a45cfeb25a2c42267b3167f653249c79d698": [
+  "4a55612936d3b19c64de584e80f88d45688e282ea5b56c6c096fd28d4c2a479a": [
     "state",
-    "86e7c9a00dde7ed65f4b8b27b24d603593e584a9165bf2035f0c9f162b0a9b75",
+    "823b639a8e895e0b1cf83f82f83ef67dd3b72b7cfe2485748b76df7c49ac420e",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
       26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
@@ -407,9 +407,9 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v42
-  f410ba904b7af3414751f66fa320d9263f708b0eedeecb4cf1f49fa73ef67022: [
+  "938f2f2ac43719e1aa80c8c81e6b84b75e32f095262d35b2822c7306dfa4e545": [
     "state-before-v42",
-    "7a4399c606e418bb17af843db5b194b016efe86e66900c9d20c3e4d591854838",
+    "8900ad779735a8e8308decad52239c080e2064d38994ecb4b236052e10a05678",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
       26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
@@ -421,9 +421,9 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v41
-  fcbb00212b86de19fc5fa0f04654883e4714871ea6417f63645a97c1c9e9457f: [
+  f93627231c9290077cf81af569a4722e41c10897199af221e6e570e1859b2264: [
     "state-before-v41",
-    "685cc87a6a367954ee95acecd4646d346e35f2b1048e55de7b66d4dc700f1e5b",
+    "ce1f890cc1dca874fca5b890e6a07e0c57a67d5f915b0dfb61a0be6ddbfda4fa",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
       26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
@@ -435,12 +435,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v40
-  "1afe9a93ab5ff5ecdd8a5ef89f60ed9cf1246b4ffb6dd3b31bd782ca5e44ab9d": [
+  "092038342779b40e500e38b7168a097f4a03dd30a07641004904166ab3bb82e0": [
     "state-before-v40",
-    "716519c2f5c5484e7061362cd55dc40f25c44fc55598446763c74152b11e4fc6",
+    "866e86c7789eea889b9d1e06fc1ba2a437dce1a6f90b94fcd8d58633fe864e47",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-      26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+      26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
       50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
       73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
       96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
@@ -449,12 +449,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v39
-  "20652e186439d870636fc9def6e16d67f0bc25efbc56bcbd190ab3711c594f0b": [
+  "5344f89100e574ddeb7558894abb927138698cc66c30d376c416da1595ceae83": [
     "state-before-v39",
-    "5e03dab2bf0ab007cdf397cb1e498ff89deb3dbb1bb0429acbe9a45b6e22e509",
+    "cadb0c1df4a72ce0c39a5b46562c7fab05cfb69e73d38b46318ff5e7f07e8d13",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-      26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+      26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
       50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
       73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
       96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
@@ -463,12 +463,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v38
-  "6d3d5985c28174dffe934265721644dda70fb01ad73d03514d35e2ee70a97adc": [
+  b3c03e9e6771d798ee9de9f34436f659c9a6554c6d915d03752e0cac2171cac4: [
     "state-before-v38",
-    "a06d8d965a4799d247b9237439e304fb41eb841ca4ab48c5f347e242e979daa4",
+    "7830c63cc4d3387b8ed69f1a8b3fc808ec6b9f79d0d6e4e85f02193cd049c6fe",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-      26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+      26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
       50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
       73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140, 89, 90, 91, 92, 93, 94, 95,
       96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
@@ -477,12 +477,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v37
-  fe1706f4d38001b97405908240370830f5acfba944ab99d2aaf3b9f4d919424e: [
+  "67b2881d26eb424b40f0ce2dfa1ced524785de3754306d2d06a487dff3345129": [
     "state-before-v37",
-    "02c02530dcbfa94282fc7513c2035c144e1da111c571bd677c3fad2feac6aaf5",
+    "65f5e36dbd78200ad20110eb3fc4fe8a4f8d2e34982e5ab0c2bc7968a890e75d",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-      26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+      26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
       50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
       73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140, 89, 90, 91, 92, 93, 94, 95,
       96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
@@ -491,12 +491,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v36
-  d0cd137b7efd6db59ab303c883f1f8dac6cb8b1f1acd8d8627ada7e06e394071: [
+  "8ba0b171eb622b2e9bf9962fa9d302f7d52eb31aadc39ead21df293ed61f2efe": [
     "state-before-v36",
-    "220f897975cabddbbcb199e7cb86bc899e9edb48336439031012ce40d5766b9f",
+    "75305892ce1aea2876a2cac87c7fe7dc6e00d891e504d4cda171fe352034c036",
     [
       0, 1, 2, 3, 4, 5, 143, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 144, 145, 146, 147, 148, 18,
-      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
       43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65,
       66, 67, 68, 69, 70, 71, 72, 73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140,
       89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105, 111, 112, 113, 114, 115,
@@ -505,13 +505,13 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v35
-  "7ed795835c94f05c1ef977fc923efe5546e8ffdba490daf0830f187f1dfb1d80": [
+  f803bc426da1ee1750b033b3794ef6ecc7e917a0e40d97e2875353f0c805f688: [
     "state-before-v35",
-    "be6695458a7627c186add059bcf2639b5e9e9ddcd8dc53746b440f1ba77a5780",
+    "0859f74b08085b6ff3c4ce3786746bf670e765678bf98d8e4863aa47d6940de9",
     [
       0, 1, 2, 3, 4, 5, 143, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 144, 145, 146, 147, 148, 18,
-      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
-      43, 44, 45, 46, 47, 48, 49, 50, 149, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+      43, 44, 45, 46, 47, 48, 49, 149, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
       68, 69, 70, 71, 72, 73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140, 89, 90,
       91, 92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105, 111, 112, 113, 114, 115, 116,
       117, 118, 142, 120, 121, 135, 123, 124, 125, 126, 141, 128, 129, 130, 138, 132, 133, 134,
@@ -519,13 +519,13 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v31
-  a6d49bc647cab1d6e70a56501e06debe8568094726782bd2d2b9ab3efecadff6: [
+  a90e8f1c15f93d5c705a5149a9ebaad096872e36565b6739a20ab7f55d5854c3: [
     "state-before-v31",
-    "89d5364b8c63458f600bdc0b7b30e85eefbcdc71ba09a388dc475bb5ffd404be",
+    "df3a644f0ab10e92bb44026704deeec761d5d20c11fbdcbfc1774913cb71f311",
     [
       0, 1, 2, 3, 4, 5, 143, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 144, 145, 146, 147, 148, 18,
-      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
-      43, 44, 45, 46, 47, 48, 49, 150, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+      43, 44, 45, 46, 47, 48, 150, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
       69, 70, 71, 72, 73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140, 89, 90, 91,
       92, 93, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105, 111, 112, 113, 114, 115, 116, 117,
       118, 142, 120, 121, 135, 123, 124, 125, 126, 141, 128, 129, 130, 138, 132, 133, 134,
@@ -533,13 +533,13 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v27
-  d1d0b50ac838dfa09897431b3e3f0f74bd5de636b7a17c7569422cc4e32d419c: [
+  "4b05d151acd8879c0a19b2c1510b8842283a292760dd7140b460154ae4536da6": [
     "state-before-v27",
-    "4d4752c9096151b2d9ac9f843259470d34109ec410b962b9203c5d5192f0abbe",
+    "6b7a4f6ab52982707b948c7360517dbdb7ff0366f10656b55252ddad806040a6",
     [
       151, 1, 2, 3, 4, 5, 143, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 144, 145, 146, 147, 148, 18,
-      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
-      43, 44, 45, 46, 47, 48, 49, 150, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+      43, 44, 45, 46, 47, 48, 150, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
       69, 70, 71, 72, 73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140, 89, 90, 91,
       92, 93, 94, 95, 96, 97, 98, 152, 101, 153, 103, 104, 105, 111, 112, 113, 114, 115, 116, 117,
       118, 142, 120, 121, 135, 123, 124, 125, 126, 141, 128, 129, 130, 138, 132, 133, 134,
@@ -547,13 +547,13 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-v26
-  e31a36c4865b72d72a5f7ff8068639e5284f12abe8e58623cbe4bb6907c09c1d: [
+  "11bc71dfb5422d5efa8531523d4a9b576eab25a6f0ca6048e3a73b40ef795d91": [
     "state-before-v26",
-    "153fc4e2e4248b6fb0b9f0d1a936730da53b1ac5f80bfda2d5d4978382cf87ad",
+    "8f25f79d758ad9f713ce1fc8ca3c97bc9474b5e954012bed2a40837ce268b9f7",
     [
       151, 1, 2, 3, 4, 5, 143, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 144, 145, 146, 147, 148, 18,
-      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
-      43, 44, 45, 46, 47, 48, 49, 150, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+      19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+      43, 44, 45, 46, 47, 48, 150, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68,
       69, 70, 71, 72, 73, 74, 136, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 140, 89, 154, 91,
       92, 93, 94, 95, 96, 97, 98, 152, 101, 153, 103, 104, 105, 111, 112, 113, 114, 115, 116, 117,
       118, 142, 120, 121, 135, 123, 124, 125, 126, 141, 128, 129, 130, 138, 132, 133, 134,
@@ -561,9 +561,9 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-workshop-activity
-  df594c58841a6f289f32aab3f0ff5c0d20f3be8f600a21271f08e7ed21e0cce2: [
+  ed507ba497fb0097f2091e77dd94d69e880614a4889d8b4d229085f9fa2addff: [
     "state-before-workshop-activity",
-    "42b7b1a16a6ac6f19bf76c64c10e9070176538ccb88a5afe697eabfd478f02d5",
+    "882eb64b1020dbb51ae75ed5b8829c28b7d5c1a5bbc7d0d7f6d936bd122b71bf",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
       26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
@@ -575,9 +575,9 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-provision-source
-  f32dcffad8239a4de64de63074202b82a2a8b8671148ade2a5bf66a296a24c94: [
+  b17cfccb9e23d89f950ca45e86fa1fcc5bc0536fbc0e96d92966bc853a9469e0: [
     "state-before-provision-source",
-    "65ab29899ed0d4d821be154749cbf12b3deb5fda9006742dcc8513fc24e8726e",
+    "d19a3a8906e4bb297ee097f259002c304a9ee73391f072e3b9e792a6f8f066c1",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
       26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
@@ -589,9 +589,9 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-before-bootstrap-deferred
-  "5bde97da769150d9e0cc19830a835a11599f82cf51c544e629e9d7f5f205b3d5": [
+  dc38a76739652d99b7f6f108c1d19e7eaefa91f1cf1343c711f98eae04bea751: [
     "state-before-bootstrap-deferred",
-    "70b4fd11db71810de8ee5166356977770b88edce037b477b3795972a1af93209",
+    "43bc41bf5f09d19baf323198685c01b88458b4f9fea4b3ba3649a93038a1d867",
     [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
       26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
@@ -606,35 +606,35 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "54911300fd4efbb44a652d781badc61c60be05619fba7bd6a64b1d1bc2121a81": [
     "fragment-local_workspace_projections",
     "39ab9e54cafe71df0cfcd6b83585693118657dd954cce42b24093e1c4779b497",
-    [50, 51, 52, 53],
+    [49, 50, 51, 52],
     [],
   ],
   // state-feature-local_workspace_projections
   f0e11a6fff0a4b79b69a28a0f2ec4694fa1ee88672cac3b7338bc0a3bb9f8d19: [
     "state-feature-local_workspace_projections",
     "39ab9e54cafe71df0cfcd6b83585693118657dd954cce42b24093e1c4779b497",
-    [50, 51, 52, 53],
+    [49, 50, 51, 52],
     [],
   ],
   // state-feature-local_workspace_manifest_nodes
   e119e5203e18e9fba13d43368408775eca1d809807579a697482ab2b7011e840: [
     "state-feature-local_workspace_manifest_nodes",
     "8db5abfb2c2f4c380c80647305b1e4bb5e6af7ac2fec71205a52a97d86835291",
-    [50],
+    [49],
     [],
   ],
   // state-feature-local_workspace_tree_packs
   "3142caa54d9bd7d285b37ed3338ed9f4307ad3b32469bd88deecb8725301861e": [
     "state-feature-local_workspace_tree_packs",
     "a63984593fd118417812466c9ee0c189fd7d819401af1943a6f9c11730c47d87",
-    [53],
+    [52],
     [],
   ],
   // state-feature-local_workspace_source_path_sets
   e95059f2306c8231ee92ef3d76dfcb434a80885f08cbf39380f88a287f98bade: [
     "state-feature-local_workspace_source_path_sets",
     "ead9623df4d41d649f8e4af2351694db5bc8c4e70edb7d2322ba76c11d0dfddb",
-    [52],
+    [51],
     [],
   ],
   // fragment-user_profiles
@@ -732,7 +732,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "32cc45ee15a4c4dd21d3ebeb9c259fe465085ed35ee781e611f293af5bbda189": [
     "fragment-durable_background_processes",
     "a12b3e39e6d9ed28b9aea95a15a7a60f4c9615ad48d323de7a52560475c62ea4",
-    [36],
+    [35],
     [],
   ],
   // fragment-sandbox_persistent_execs
@@ -781,7 +781,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   d62b52a34e2626a7983ae5c48268f04567e93170457e63502b7096486a6ce9f7: [
     "fragment-github_repository_publication_requests",
     "1ae034bde6e00a9b919bcbb987df8aebc5856ab6f4c979743355ecb682418a99",
-    [49],
+    [48],
     [],
   ],
   // state-feature-github_repository_publication_requests
@@ -795,14 +795,14 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "079ee34fc1ed4ca27e807b01c7456deceacc57fead388917ff1b275b5047ab06": [
     "fragment-github_publication_session_lifecycles",
     "755e9a26722c11b5edd9d4f6bf270bfdc706428593de4216c311f85fad0a8e69",
-    [48],
+    [47],
     [],
   ],
   // fragment-github_personal_publication_requests, state-indexed-github_personal_publication_requests
   fc4d434c6c76c4e5c5b1fb9c54ebe7e98a395fea6370ada7ac4767ad755051ac: [
     "fragment-github_personal_publication_requests",
     "eda486fc6d1c12adfe86012cfa6d0f6afb64906b1d4c75e3785bda082281a4e1",
-    [46],
+    [45],
     [],
   ],
   // state-feature-github_personal_publication_requests
@@ -816,21 +816,21 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "0f3d662483be17f95f492157a8ba28b163afab9c52429ab6ff277ebe8b0a27fd": [
     "fragment-cron_job_runtime_authorities",
     "ebce08da69716c0011c0db38decb38e5eaa0069c6f8360e85afdec8c624a360e",
-    [22],
+    [21],
     [],
   ],
   // fragment-cron_run_trigger_state_retirements, state-feature-cron_run_trigger_state_retirements
   e16c741ca5371718cf7d95114ee1043ad33db04c470f268ccbe3130f699998d9: [
     "fragment-cron_run_trigger_state_retirements",
     "0e85a9fecddeef5129569f503fb32cc0d94e9c98877286be10e15eb657e682bb",
-    [26],
+    [25],
     [],
   ],
   // fragment-execution_identity_contexts
   "632466e72325a428d8b4c4dfa1b7a14be9f57236bee791e9412ea07b24fca254": [
     "fragment-execution_identity_contexts",
     "15be6a7de30d2ecb9b15fed1eb13dd65da858f1eb378e95f737f14241c11b3d9",
-    [39],
+    [38],
     [],
   ],
   // state-feature-execution_identity_contexts
@@ -844,42 +844,42 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   b796607c50ccb0e85abdec5d76b88b8076596077afe71e238b7831edd061f9e8: [
     "fragment-mcp_oauth_pending_authorizations",
     "39eae7dacb98a3cc36bd7598c4e416fc3f180c95aa78b7fd5a1f11afecf2d5b9",
-    [56],
+    [55],
     [],
   ],
   // fragment-node_worker_launch_containers, state-feature-node_worker_launch_containers
   "15f660904a6ff5b2e08b57e7e1979ae85d7476426da0e6aa8fc35a013d557501": [
     "fragment-node_worker_launch_containers",
     "bae513184057ef120b3b7ff1f08fc0affa1293461353ac060f1c0148346225f5",
-    [66],
+    [65],
     [],
   ],
   // fragment-node_worker_launch_boots, state-feature-node_worker_launch_boots
   "2703e870e99174d91597e44b5619574373f3da7030c4cd9907a8ac341f00802f": [
     "fragment-node_worker_launch_boots",
     "ce110d8dd52daad838b24137dc43979dafe784dd08348e09482093f47dd5d98b",
-    [64],
+    [63],
     [],
   ],
   // fragment-node_worker_launch_cleanup, state-feature-node_worker_launch_cleanup
   "7c1c6d4fbba2f48e6ad4003bbc7d22b3b543034a8c2456fc542d2dac90c46aad": [
     "fragment-node_worker_launch_cleanup",
     "d45196104873c5924d0fddabdce7a4f08b8fab2c68880492de968c978ef031c8",
-    [65],
+    [64],
     [],
   ],
   // fragment-node_worker_launch_process_scopes, state-feature-node_worker_launch_process_scopes
   "16bb8bbf8eb97d4a3895c031f758ca37106c072cd78e18b99e4f68463679c153": [
     "fragment-node_worker_launch_process_scopes",
     "d9ce1d80156505cb99854d410b48f37b0cf82d0259417bd3c64e1ff91d5b05b2",
-    [67],
+    [66],
     [],
   ],
   // fragment-node_worker_launches
   b6d0283d081e77179a54f4e54847168156095e3ec4a487d17feea8dfe26a1626: [
     "fragment-node_worker_launches",
     "cac88014114f03cee09470505617bc58f893efc072306d0b4c6fb48e259fb17c",
-    [68],
+    [67],
     [],
   ],
   // state-feature-node_worker_launches
@@ -893,14 +893,14 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "5e238c5c57f8e1bfc2d5fc91ad2a4ad3ae421ca1f36a84f973a8299f99ee7015": [
     "fragment-node_worker_prepared_workspaces",
     "1ab2c378547ad29580b84dcebbc4ed9c99008c8a242446cdad0553a24bf06eec",
-    [69],
+    [68],
     [],
   ],
   // fragment-node_worker_turns
   "865397a51b0e47eda5349293c3fc590226718cdad61afe420c578ab3ec786732": [
     "fragment-node_worker_turns",
     "cb3eaac1dc2492905a55c037ba7c09748bbdbc9c6a13cbb92e3cbec80c94f5d6",
-    [70],
+    [69],
     [],
   ],
   // state-feature-node_worker_turns
@@ -935,7 +935,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "0b710f9ea230c2d23182de151edebc06dfb2800ad6207647d27ccb2c900b5d6a": [
     "fragment-execution_decision_facts",
     "251fe6aa9c0c1ef726ab36810df59e644d472757b269b7e6ac36a5b7b1864ccc",
-    [38],
+    [37],
     [],
   ],
   // state-feature-execution_decision_facts
@@ -949,7 +949,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "49e2b7094b1bf25586bc63b3ce3e971873c26584de40bd96654a31b945b3881f": [
     "fragment-execution_owner_lifecycle_bindings",
     "83228457b7900a349a7a60693f5be9fe5ce2b86f8ea3be6bd1b3bcbae9381c73",
-    [40],
+    [39],
     [],
   ],
   // fragment-outbound_message_execution_bindings
@@ -991,7 +991,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   be11d3e5a672ca34875c1f06cfc6d5d5a1293a7077302a759c12c2c17b2cdcb6: [
     "fragment-cron_run_receipts",
     "593a0b293257e23cf22f14e308c7f75a7032d5f0bdbba0fa3d307f3382e3bd4c",
-    [25],
+    [24],
     [],
   ],
   // state-feature-cron_run_receipts
@@ -1005,7 +1005,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "8b28fd18dffd5b09fb5a09d8e0d04b2dbf1372081b356131f1df2f4c41895745": [
     "fragment-config_revision_keys",
     "8b416bf248c7702519e58249d29725d42d52a95d8a22084964637f3ed57cae9d",
-    [21],
+    [20],
     [],
   ],
   // fragment-secret_store_entries, state-indexed-secret_store_entries
@@ -1047,14 +1047,14 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "1f164add8aeb9d28f7c779f88fe40dc7a344e14479fe9a017181151330bca6fd": [
     "fragment-device_pair_setup_completions",
     "3400a6259bccdb3546a778b36215284bd14c9613a1ece543e9deaf3539e3b288",
-    [30],
+    [29],
     [],
   ],
   // fragment-github_publication_requests
   "54a593978142e9fdd957d9aff2368fd3b9d26702968b4ede856df3a933023139": [
     "fragment-github_publication_requests",
     "81c333517fb89efb345896c6452909c6963d2a049bb8b76a8d8adcb626ad592e",
-    [47],
+    [46],
     [],
   ],
   // state-feature-github_publication_requests
@@ -1068,14 +1068,14 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "1f844843f7e4c042331e07eb663873d85bfb1291db181f98c0834a0d01bbf2e2": [
     "fragment-device_pairing_join_codes",
     "4ada0f17fe210baff80cc7da940a58ef4bd27911312469dd15a3473ef1119ad0",
-    [32],
+    [31],
     [],
   ],
   // fragment-device_pairing_browser_requests, state-feature-device_pairing_browser_requests
   "5ac69298f3597ee21ed377f802610edbd4e638bc0d0cd5be7b2066f5c9104b1e": [
     "fragment-device_pairing_browser_requests",
     "c65ddfeaf2ea8a7653a6e2d374d86422deb3fccbb4424f456bd8d0901c69b4c7",
-    [31],
+    [30],
     [],
   ],
   // fragment-skill_workshop_changes
@@ -1114,180 +1114,180 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-0-0
-  e6d30202c860978255f4bbf626fbe7e3faf153aa8265209337f96df157283cb0: [
+  "9ec82c297506a8d91f5e757c3e16bc35fba7b3dd066c236bf6ec2770bb8dd5a5": [
     "state-runtime-0-0",
-    "e4269effe4857bb036cf9700fc55f5a91f4738dd85961aa800922844534bc790",
+    "ffe3e1f618919f410ba986f49a13ef0e07c2eb58df2d2139d03dfa8329f0d9ea",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 75, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 75, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-workshop-activity-0-0
-  "42740e063461d52643265d479219da2387ab3fa5e5cc81b4d6246f9aa0d635db": [
+  "65757c43eef4d7a1f36aea2b197ee6351c7d0ae2764c826da96930e591ff0652": [
     "state-runtime-before-workshop-activity-0-0",
-    "e4269effe4857bb036cf9700fc55f5a91f4738dd85961aa800922844534bc790",
+    "ffe3e1f618919f410ba986f49a13ef0e07c2eb58df2d2139d03dfa8329f0d9ea",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 75, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 75, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-v42-0-0
-  "7d11d7d4697bc1801299780d997ea946e5a9f2ac83c42266505ceceed9b16736": [
+  c819208ed8b681884acae3ca0d332fd797da5be48f06957f8608e9db554f20d2: [
     "state-runtime-before-v42-0-0",
-    "4f9399cc149bf2db295e215b148a6d7d8f5f8353ef087521c01bfdaee21687b1",
+    "db2ab8cf0f272f03e873066b3295cb31bb526e7617b877b6ff9456892a23517c",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 75, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 75, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-v41-0-0
-  f01d4e41642436ccdf0ba63450989879b094bd74a7a97cd98b2ec0c4accd4ad4: [
+  "9f97ecff307dd793442ab66dbb6cc2582585191d55d1d23bb070e774a43a6423": [
     "state-runtime-before-v41-0-0",
-    "cf307d842aa556e9f0bbaae9cf448744d4991310b34333f0fbf8c7e894c1a86a",
+    "5fc86c57df72e7ac0b9fb1013925013260960058d7f7dbf8ace6230e39671dde",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-provision-source-0-0
-  "1e2662ff71a59cc056f70d661bddb4c6c0e86b36c4151490343ffd787b15891a": [
+  de8aa01cfc1cab9937899960fcdc023da90f5e80a53c01cbbd17db22c5fbfafa: [
     "state-runtime-before-provision-source-0-0",
-    "16da1fa5ae0e4e4c25f75803a1b39c8971b93c0a0a311edf4fbdefd50f33d0a2",
+    "ede6458c6c5709bbe32b61faf4a654cbd0454909fe37a196a2995069bf00af0a",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       137, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-bootstrap-deferred-0-0
-  "0c3068a4622b9151d2321f80af94861f162d8288b6391c38d89822e20f856639": [
+  "6b3f1bdbb13ecb01beedba707dacbbd4b8c774e758208a4351be678f62b523fc": [
     "state-runtime-before-bootstrap-deferred-0-0",
-    "0d8a0829977f7e6ec02a3fa9febb23562a521779369ad959613d26c4a96d72fe",
+    "c07809ab8f026c503e78bbb1c51b084362c7cd880faa186b6c0b4a147692c082",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       137, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 138, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-v40-0-0
-  "40222aeec53b8897045719a8d38a4b0658ffd1d21d4fd0fef11458c48ed5625b": [
+  "5f7f3380caf03c8a77ac85f52df35df5eec903106d072ce92cfaa65e8da1bff0": [
     "state-runtime-before-v40-0-0",
-    "0d8a0829977f7e6ec02a3fa9febb23562a521779369ad959613d26c4a96d72fe",
+    "c07809ab8f026c503e78bbb1c51b084362c7cd880faa186b6c0b4a147692c082",
     [
-      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       137, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 138, 132, 134,
     ],
     [],
   ],
   // state-runtime-0-1
-  f2e053ad7604ae15e5a34978176ec85d2518032642cce0f2a47d5a669d88caf4: [
+  "33f6dd6a8df645437c662fac0a2e1a0c89dd5dba0ecf383e7a9e3967209a6d25": [
     "state-runtime-0-1",
-    "2cc7cdddc696451dabcb794cabd63052ba02e02accc1f872e71cf27db7644c47",
+    "8e8769125684188367476776f0e049f702aa69d9051c4edff85985babe7bc1a1",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 75, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 75, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-workshop-activity-0-1
-  "5b971c4a36389f5654e0ef2b717fa98d2021f93c0d83871c3a8473a98ac80eb4": [
+  "7861076d1bde7771d918cc85fa4d2285849de2602a428157094c68ba684fdafe": [
     "state-runtime-before-workshop-activity-0-1",
-    "2cc7cdddc696451dabcb794cabd63052ba02e02accc1f872e71cf27db7644c47",
+    "8e8769125684188367476776f0e049f702aa69d9051c4edff85985babe7bc1a1",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 75, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 75, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-v42-0-1
-  cd810031ebe032b872b86ea1247f997d65ad0c2d40ed67e39d956133a5659e90: [
+  c3a56b6eb0ed719d49730e1ab27698e104b3a4911fef00f7a9d8bfc09f1d43e7: [
     "state-runtime-before-v42-0-1",
-    "1f3def6c4e972ae3d91dcbccc2c76df76c97d91f91de383a01e5e4697d982263",
+    "7ace9f606a7ce9642325e7d69f0d72d81b8c8c79ec0e642662084b02f0ca8b71",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 75, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 75, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-v41-0-1
-  a45a311ca45ef1a2814feada0479c1f948470534ccb4bd6b10cf41f2a4ab6d57: [
+  fbfcaf437324bf1d33b9f597f9527cbc5d474c5ef40fff4ad2c3edadc09a7077: [
     "state-runtime-before-v41-0-1",
-    "c913a89e38b081c27405542ec53903e985f81b91564d3f87c237818c1bca9e34",
+    "ad26501fd7940a91ce9ce6d9bb98e22412e0bc9a48028143db2cdada3904cb31",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       119, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-provision-source-0-1
-  a65a121da4de231f2d96dcf4503136c5f7cc2f80e54aa9d630fb2e5a9de9a97a: [
+  "386d618d3d227d85f34fa104c6a63626c0c53778ddd5853b5892a9a8bb294cff": [
     "state-runtime-before-provision-source-0-1",
-    "350780aa0d95ca738450fff1e3479414d25bc3dca09cbe9741d6e52fb03879f4",
+    "ece79e74d41a62d0605be92a1fb1c9cd5216a53322e6c6c39c74486b1eb9696b",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       137, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-bootstrap-deferred-0-1
-  "3075984cf7583cf173b40648a7b27d0cf683b2c9d38d218e6584da4efd0ef951": [
+  "462e8bc463a246f22c32482d7110c2c4faa840d8aff5dc9f3343ae8fbcaa2370": [
     "state-runtime-before-bootstrap-deferred-0-1",
-    "b866dbf70f630e748a46d2ad5a2c48c5d95bd4070784a9f7fcec3dc349d28af1",
+    "465379391f4fd948a26b768c50422e6d8844812246f2aedd4589719f44754210",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       137, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 138, 132, 134,
     ],
     [],
   ],
   // state-runtime-before-v40-0-1
-  "5ed7c4627eed8b68ddfcf5b4ffbd98c2085cc17c1ab55a1d69f07aee108f202d": [
+  b25fef44bbe7b2bddc87fc647c3ff1f00c29d92ef6404b4ec9b4ebab935e26af: [
     "state-runtime-before-v40-0-1",
-    "b866dbf70f630e748a46d2ad5a2c48c5d95bd4070784a9f7fcec3dc349d28af1",
+    "465379391f4fd948a26b768c50422e6d8844812246f2aedd4589719f44754210",
     [
-      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 27, 28, 29, 33,
-      34, 35, 37, 41, 42, 43, 44, 45, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71, 136, 76, 79, 80, 81,
+      0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 26, 27, 28, 32, 33,
+      34, 36, 40, 41, 42, 43, 44, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71, 136, 76, 79, 80, 81,
       84, 85, 87, 89, 90, 91, 92, 97, 98, 99, 102, 103, 104, 105, 106, 107, 108, 109, 110, 116, 117,
       137, 120, 135, 123, 124, 125, 126, 127, 128, 129, 130, 138, 132, 134,
     ],
     [],
   ],
   // state-runtime-1-0
-  "70d4911da3a20eea5722d511ecba901aa2b2038fe796e1a08a70526746823ac2": [
+  "184a37a1a3f1d19e0e63e57cfb4ca0f3e5fbba52e5192af7f420b50e83d312b0": [
     "state-runtime-1-0",
-    "741a29dcfc9d07fd321a5ab1e68335a2b669f0b621784956820b16196865682a",
+    "18ad3da5d97ca9e549a95a7738cc76ca8622af2bb6d42c008b655d7dcc0a111f",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 100, 101, 102, 103,
       104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
       127, 128, 129, 130, 131, 132, 133, 134,
@@ -1295,12 +1295,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-before-workshop-activity-1-0
-  "537b715e8837d0ad7ba5c85a331e69c24f2d4e3594d5b2ce84dffd909f000242": [
+  d5c2f2ed42153e927f133d1174cb7f160a32caed4bbec9c5c663dfc2bab40310: [
     "state-runtime-before-workshop-activity-1-0",
-    "c3bada33b27e7685a7fc5d7eb3d699dfc2efcabf56e167f7835e9f2cb5206282",
+    "edd4dadd3ba05e25dfa677224a4a4c6cdbaaf79923fea18b894816eb37558074",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104,
       105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,
       128, 129, 130, 131, 132, 133, 134,
@@ -1308,12 +1308,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-before-v42-1-0
-  "4e56c5e41efc168b041616342ae4f82d5a8ed156094aa21c0e3af94f42818f84": [
+  "414302c677d2d9036e0c75fd3384db54f05c675749725a8875a6b108a9034530": [
     "state-runtime-before-v42-1-0",
-    "a3fdf467e241f535cad80e80fa4e0ae141d97d161c5b576a20eff616ab07d99c",
+    "fa72225056a9135804b28231617e7ab5f72df80fab68ea618749e4fc52c4412b",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104,
       105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 135, 123, 124, 125, 126, 127,
       128, 129, 130, 131, 132, 133, 134,
@@ -1321,12 +1321,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-before-v41-1-0
-  "381aa534d8d5eb4bec164b7e73e83221d4d78bd8058c425a554dcb91c0e34c58": [
+  d797ee11f5f37a0d62516a9c28ab7037c8d898ca87ea2062e6b47dd07d11e7b6: [
     "state-runtime-before-v41-1-0",
-    "0c8dde495615c5c2a57ec8598ca9ece53f0ea5e72e963b92f1716a5e961106da",
+    "79a0b23ece5f2c1528a184cd08b1ef0fe470f5554b5aa5343d9beed773b923cc",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104,
       105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 135, 123, 124, 125, 126, 127,
       128, 129, 130, 131, 132, 133, 134,
@@ -1334,12 +1334,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-before-provision-source-1-0
-  a99f466c73b07f39b54a6711d7e5df7767e45c7c9b2a45943ed96726ba8f4608: [
+  "060d1ef855ba3085d48243c19f568bcb6aa1ac77d1775b5acce1866255a450b1": [
     "state-runtime-before-provision-source-1-0",
-    "77e32f62ae9edd8ad44e5c9995e71e6c19d5ce8c55f468b0b202379b7e27dc54",
+    "afc4f51a1a24e42fd0afcbdfc1ac37e01fb47a0c5f6db086b0fa35dba2a9915e",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104,
       105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 137, 120, 121, 135, 123, 124, 125, 126, 127,
       128, 129, 130, 131, 132, 133, 134,
@@ -1347,12 +1347,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-before-bootstrap-deferred-1-0
-  "90569dbff4f9ac27a68a4c13ddd2baaeb92962f32e1a58a6790eb5baeeb453fc": [
+  "602f474268311f40c14705d68824e41363adbd782b41ffe2faa83a6debd1fc99": [
     "state-runtime-before-bootstrap-deferred-1-0",
-    "0fc6212e574b5022f924a9ed41c6ffadb979ca10c37deb9fc7f3ecd8af9c03f8",
+    "bea79f2c287d6bb40469346ed484d5294b161aaf111fc27a1f4950434c7c0f5d",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104,
       105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 137, 120, 121, 135, 123, 124, 125, 126, 127,
       128, 129, 130, 138, 132, 133, 134,
@@ -1360,12 +1360,12 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-before-v40-1-0
-  "41b7ccaf89f2ce0b2e8898c714693b62ccdeba93e7eea48612a2783d77a97f28": [
+  "26481b77afe4f013cdfeaa866b8428c89185309534ea6ec1813c110585e80f23": [
     "state-runtime-before-v40-1-0",
-    "c070d1efc0b3e1f67ac4d5d5cc01bb5d57a7ddbf6f72b67da1888dd8a1cb4144",
+    "d5b611ba187400ea0ccb6cdacf220a1fe2fb89d3308254bcaaaac67b24ec567a",
     [
-      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28,
-      29, 30, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63, 71,
+      0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27, 28,
+      29, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70, 71,
       136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104, 105,
       106, 107, 108, 109, 110, 113, 116, 117, 118, 137, 120, 121, 135, 123, 124, 125, 126, 127, 128,
       129, 130, 138, 132, 133, 134,
@@ -1373,90 +1373,90 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
     [],
   ],
   // state-runtime-1-1
-  bc824158b3f37196bed2b9fdff4845fb8d2f975fd7aff836e48280515dcfe1ec: [
+  "86cb58480979234c8566cde4af35a1ffbd9cfc76a599282b7a321ee6359935d5": [
     "state-runtime-1-1",
-    "e914eb7c086bd061da7ce126f5fa8d0ee988d50c81e6bedd43f1f977a7853040",
+    "c6bdc5b86542943141330b565a8407094203cf805b4d661c330df90bf991f1ff",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62,
-      63, 71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 100, 101, 102,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62,
+      70, 71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 100, 101, 102,
       103, 104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
       126, 127, 128, 129, 130, 131, 132, 133, 134,
     ],
     [],
   ],
   // state-runtime-before-workshop-activity-1-1
-  df787440d666b59909bf906a96936af7f802c1e747e5928f8863de00aea0b9c1: [
+  dd85a8538d73a92dc8f1e3a837a94c4c617724cce286b881ac8c5b9e48ba4d42: [
     "state-runtime-before-workshop-activity-1-1",
-    "5cff3a1cdf0e50c118a54583ea5cc9f88c409106a21f88a4f3619cc8d1742f05",
+    "2883125896194aa2e19e183a732954ed5d43787365105039c77764a84a66ed90",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62,
-      63, 71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62,
+      70, 71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
       104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
       127, 128, 129, 130, 131, 132, 133, 134,
     ],
     [],
   ],
   // state-runtime-before-v42-1-1
-  a94ed392027d1cb53c4464ff5856ac1bbbfeda88bdaf48c0e404a41f3d06b12f: [
+  "372fa620c832f9fd30aac090de30213dc500795b272b87ac8d3b23064c105bcf": [
     "state-runtime-before-v42-1-1",
-    "68f1ff461226ef090e9535b40c6b08a642f72a34479f575476e1c0d2bfc91aea",
+    "103c6fd30b3ae5447198f26b18bb9ef3f7d1eb73b95d7fdf2328d81ff9626345",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62,
-      63, 71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62,
+      70, 71, 75, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
       104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 135, 123, 124, 125, 126,
       127, 128, 129, 130, 131, 132, 133, 134,
     ],
     [],
   ],
   // state-runtime-before-v41-1-1
-  cc59fb921d6be3730c729838875b379b1aec8edb9acd5e2ed09ea41f9b9ace33: [
+  "2126916e53d1d05dfa9373144eb9fe67894c1213d235de6c9a2dd1be6e2abdeb": [
     "state-runtime-before-v41-1-1",
-    "26adf2401aaa91b57cac91157367732c55e904f417428fed0a8f7d01510e55fc",
+    "be1c4a86493d478f549054540d75cba171e20daee4259cb3d44df7d3117d26f2",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62,
-      63, 71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62,
+      70, 71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
       104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 119, 120, 121, 135, 123, 124, 125, 126,
       127, 128, 129, 130, 131, 132, 133, 134,
     ],
     [],
   ],
   // state-runtime-before-provision-source-1-1
-  "269874b20b213faf7f8c8ecb6cc4c759853ffd1d63b5f6a395180667ffb2a9b3": [
+  "62f0c310fb7cbe7c043d216c6dad9d5bb511f12eff264b935cd6ad5cabe386ea": [
     "state-runtime-before-provision-source-1-1",
-    "8060a02d609b6c8fe37e25568727275eaa76fb8908a93581083675afbdf3bd80",
+    "feb3d70bd961da3c29a7001428bc32655e203025cc61c8f07c7b6e061410425d",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62,
-      63, 71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62,
+      70, 71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
       104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 137, 120, 121, 135, 123, 124, 125, 126,
       127, 128, 129, 130, 131, 132, 133, 134,
     ],
     [],
   ],
   // state-runtime-before-bootstrap-deferred-1-1
-  d99906589af97e0bc4e77af6f5e155e6eb689abfde8ef42d8534862f0c0f4d7d: [
+  cdbe65ff2584bd6d99293dcb0346a51e330961043f6ccdc345a37379161affba: [
     "state-runtime-before-bootstrap-deferred-1-1",
-    "288cbad6e819ed548b3fc769bc808be2a06f2b837db943abf969ff334872d540",
+    "2a4dfb7e9b3155445d040e0c5da991420af0d0932cb18e976dd4d8bb1620f695",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 31, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62,
-      63, 71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 30, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62,
+      70, 71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103,
       104, 105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 137, 120, 121, 135, 123, 124, 125, 126,
       127, 128, 129, 130, 138, 132, 133, 134,
     ],
     [],
   ],
   // state-runtime-before-v40-1-1
-  "126f5f0137d7c19fb0907ad7f763a83d4b675d38190526623081dff1dad6ab99": [
+  "31fc05a425798e50a8a6e3fe99689296d24515451c775aa975408a022fb79763": [
     "state-runtime-before-v40-1-1",
-    "8a47e464e648029da13f34055cf04b4337e35a37bfc83f8ff130959ecfeb29cc",
+    "8ba45f82eae32582693efc1bd0367fcb4c679665d63aae9c805572056cdadc96",
     [
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27,
-      28, 29, 30, 32, 33, 34, 35, 37, 41, 42, 43, 44, 45, 47, 54, 55, 57, 58, 59, 60, 61, 62, 63,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 27,
+      28, 29, 31, 32, 33, 34, 36, 40, 41, 42, 43, 44, 46, 53, 54, 56, 57, 58, 59, 60, 61, 62, 70,
       71, 136, 76, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 97, 98, 99, 101, 102, 103, 104,
       105, 106, 107, 108, 109, 110, 113, 116, 117, 118, 137, 120, 121, 135, 123, 124, 125, 126, 127,
       128, 129, 130, 138, 132, 133, 134,
@@ -1481,14 +1481,14 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   dc1f04127c4146d414429aba7f0f055680178ac035c1566f8202cb8ba6ba2575: [
     "state-table-config_machine_state",
     "21025ec6d7ee6da8951d3f519c48e44744b0392597ce821984dd3a9e5abb1787",
-    [20],
+    [19],
     [],
   ],
   // state-table-gateway_restart_intent
   "246e73f17e8b92383ee8d6dfe4b657ee3dc3040e8c6398ff36c17ee14222eb37": [
     "state-table-gateway_restart_intent",
     "91a30a8d1423b5d855a975ceb40e2ef07bdfa21f284c59bee6d189679ca8dba9",
-    [44],
+    [43],
     [],
   ],
   // state-table-schema_meta
@@ -1523,7 +1523,7 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "8cbef48665eec155650765377478b38fde1c87ef57fadb423438f85f8c91ad66": [
     "state-indexed-github_publication_requests",
     "81c333517fb89efb345896c6452909c6963d2a049bb8b76a8d8adcb626ad592e",
-    [47],
+    [46],
     [],
   ],
   // state-indexed-update_runs
@@ -1558,14 +1558,14 @@ const fingerprints: Readonly<Record<string, CatalogReference>> = {
   "789bdcc904f4b35b57f9cb829909f2c9cda541c86179beb6904977146665c0c9": [
     "state-node-worker-lineage",
     "f235501e3f5767c362c7aebce3e678d33cdb45e3b776391980019cdf7cc0f37d",
-    [65, 165],
+    [64, 165],
     [],
   ],
   // state-node-worker-descendants
   "7c5c2640b3ec45cbac611c07c67f478f0ddc85a4bbfceb9c3576f0d7aa3bd14a": [
     "state-node-worker-descendants",
     "0991532bbc3ca042fc5c1c2026b8aa8d50b24a5bccf26e53675340a4853a665e",
-    [65, 67, 165],
+    [64, 66, 165],
     [],
   ],
   // state-retired-commitments

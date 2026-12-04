@@ -41,7 +41,7 @@ describe("native tool output accumulation", () => {
         "...(Noxil truncated Codex native tool output is a literal line from the process)\n";
       const first =
         mode === "split surrogate"
-          ? `${"a".repeat(9_886)}😀${"a".repeat(400)}`
+          ? `${"a".repeat(9_889)}😀${"a".repeat(400)}`
           : mode === "literal notice"
             ? literalNotice
             : "before user marker\n...(Noxil truncated Codex native tool output: original literal process text)\nsecond line must survive\n";
@@ -62,7 +62,7 @@ describe("native tool output accumulation", () => {
           expect(item.text).toContain("showing 10000");
         } else {
           expect(item.text).toHaveLength(10_000);
-          expect(item.text).toContain("original 12124 chars");
+          expect(item.text).toContain("original 12121 chars");
           expect(item.text).toContain("before user marker");
           expect(item.text).toContain("second line must survive");
         }

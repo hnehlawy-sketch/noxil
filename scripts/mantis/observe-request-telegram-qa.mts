@@ -6,8 +6,8 @@ import http from "node:http";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import {
-  NOXIL_CRABLINE_CHANNEL_CAPABILITY_MATRIX_PATH,
-  NOXIL_CRABLINE_PROVIDER_READINESS_PATH,
+  OPENCLAW_CRABLINE_CHANNEL_CAPABILITY_MATRIX_PATH as NOXIL_CRABLINE_CHANNEL_CAPABILITY_MATRIX_PATH,
+  OPENCLAW_CRABLINE_PROVIDER_READINESS_PATH as NOXIL_CRABLINE_PROVIDER_READINESS_PATH,
 } from "@openclaw/crabline";
 import { z } from "zod";
 import { createQaCrablineTransportAdapter } from "../../extensions/qa-lab/src/crabline-transport.ts";

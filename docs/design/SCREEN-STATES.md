@@ -30,8 +30,8 @@ Density key: card grid gap 14 px, list rows 10 px gap, page max width via `.page
 
 All sample text on screen must be replaced with real data or an honest empty state before a build counts. Nothing fake ships.
 
-## 3. Paywall (the $19 tier)
-Gating is off by default (`GATING.enabled=false`). Locked cards use `.locked` + lock badge, and the upgrade page uses `.lockpage`. Locked set today: autopilot, research, memory, voice, meetings, sandbox, fallback. The backend free/paid split is not final, so any change goes through the manager.
+## 3. Paywall: not in scope
+Per Hani's plan (README and Roadmap in Drive): no payments, no plans, every feature open. The earlier paywall notes here are withdrawn. Locked-card and upgrade styles in the handoff zip stay dormant behind `GATING.enabled=false` and must not be shown.
 
 ## 4. Documented deviation: Research
 Research is deliberately NOT a standalone page. It opens a chat session with the Deep research plugin panel already open, restyled with the designer-2 research frame (styles.css only). This differs from the design frames in app.html (R.research), which show a separate page. The states in section 2 apply to the panel inside the chat.

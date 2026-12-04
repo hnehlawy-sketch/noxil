@@ -74,7 +74,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and the [so
 
 ## Status and support
 
-Noxil is maintained by Hani Nehlawi. Use the [issue chooser](https://github.com/hnehlawy-sketch/noxil/issues/new/choose) for bugs and feature requests, and report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+Noxil is maintained by Noxil contributors. Use the [issue chooser](https://github.com/hnehlawy-sketch/noxil/issues/new/choose) for bugs and feature requests, and report vulnerabilities privately through [SECURITY.md](SECURITY.md).
 
 ## Credits
 

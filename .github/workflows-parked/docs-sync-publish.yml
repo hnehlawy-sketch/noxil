@@ -96,7 +96,7 @@ jobs:
               subprocess.run(["rm", "-rf", publish], check=True)
               try:
                   run_git(workspace, "clone",
-                          f"https://x-access-token:{os.environ['NOXIL_DOCS_SYNC_TOKEN']}@github.com/hnehlawy-sketch/docs.git",
+                          f"https://x-access-token:{os.environ['NOXIL_DOCS_SYNC_TOKEN']}@github.com/openclaw/docs.git",
                           publish, timeout=120)
                   raise SystemExit(0)
               except (GitFailure, FetchTimeout):

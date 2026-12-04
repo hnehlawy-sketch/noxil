@@ -21,19 +21,19 @@ PowerShell installer or WSL2.
 
 Windows Hub is the native WinUI companion app for Windows 10 20H2+ and
 Windows 11, maintained in
-[noxil/noxil-windows-node](https://github.com/hnehlawy-sketch/noxil-windows-node).
+[noxil/noxil-windows-node](https://github.com/openclaw/openclaw-windows-node).
 It installs without administrator privileges and ships signed x64
 and ARM64 installers from its own release page.
 
 Windows Hub publishes independently from the Noxil CLI and Gateway. Download
 the latest stable Hub installer from the
-[Windows Hub releases page](https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest)
+[Windows Hub releases page](https://github.com/openclaw/openclaw-windows-node/releases/latest)
 or directly via `releases/latest/download`:
 
-- [NoxilCompanion-Setup-x64.exe](https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest/download/NoxilCompanion-Setup-x64.exe)
-- [NoxilCompanion-Setup-arm64.exe](https://github.com/hnehlawy-sketch/noxil-windows-node/releases/latest/download/NoxilCompanion-Setup-arm64.exe)
+- [NoxilCompanion-Setup-x64.exe](https://github.com/openclaw/openclaw-windows-node/releases/latest/download/NoxilCompanion-Setup-x64.exe)
+- [NoxilCompanion-Setup-arm64.exe](https://github.com/openclaw/openclaw-windows-node/releases/latest/download/NoxilCompanion-Setup-arm64.exe)
 
-If a link above 404s, visit the [Windows Hub releases page](https://github.com/hnehlawy-sketch/noxil-windows-node/releases)
+If a link above 404s, visit the [Windows Hub releases page](https://github.com/openclaw/openclaw-windows-node/releases)
 and open the newest stable Windows Hub release. Regular Noxil stable releases
 also mirror a pinned, release-validated Windows Hub build; that mirror can lag a
 newer standalone Hub release.

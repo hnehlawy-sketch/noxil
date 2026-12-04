@@ -353,7 +353,7 @@ The pinned build pairs Bun `191755ec115ece3dd642eba3cb0143cecb5e5d7a` with WebKi
 It includes the eMudhra compromised-key blocklist and checks current trust before
 accepting saved TLS sessions. QUIC clients recheck saved-session authorization,
 and QUIC servers defer early application data until current client-certificate
-authorization succeeds ([fork change #213](https://github.com/hnehlawy-sketch/bun/pull/213)).
+authorization succeeds ([fork change #213](https://github.com/openclaw/bun/pull/213)).
 These checks retain rejection when an affected certificate is added as an extra
 or explicit CA. Stock Bun 1.4.4's full-handshake blocklist alone does not provide
 these session and early-data repairs. Native incident/session/product proof is
@@ -361,10 +361,10 @@ macOS ARM64; the other release targets have build and smoke qualification, with
 the shared Windows compatibility selection on x64 and ARM64.
 
 It restores SNI set with `tlsSocket.setServername()` before connecting, including
-with `autoSelectFamily` ([fork change #197](https://github.com/hnehlawy-sketch/bun/pull/197)).
+with `autoSelectFamily` ([fork change #197](https://github.com/openclaw/bun/pull/197)).
 Large single-recipient Worker Buffer messages avoid redundant serialized copies
 while preserving ordinary cloning and multi-recipient behavior
-([fork change #211](https://github.com/hnehlawy-sketch/bun/pull/211)).
+([fork change #211](https://github.com/openclaw/bun/pull/211)).
 
 It includes the upstream Bun sync through `a8fcd319`, including native
 lint/format performance improvements and `--no-script` to bypass package scripts.

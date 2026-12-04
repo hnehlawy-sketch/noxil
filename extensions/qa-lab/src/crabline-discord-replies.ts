@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer, request, type IncomingMessage } from "node:http";
 import { pipeline } from "node:stream/promises";
-import type { StartedNoxilCrablineCorrelatedAdapter } from "@openclaw/crabline";
+import type { StartedOpenClawCrablineCorrelatedAdapter as StartedNoxilCrablineCorrelatedAdapter } from "@openclaw/crabline";
 import type {
   QaBusInboundMessageInput,
   QaBusMessage,

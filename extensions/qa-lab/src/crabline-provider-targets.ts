@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type {
-  NoxilCrablineInbound,
-  NoxilCrablineInboundInput,
-  StartedNoxilCrablineCorrelatedAdapter,
+  OpenClawCrablineInbound as NoxilCrablineInbound,
+  OpenClawCrablineInboundInput as NoxilCrablineInboundInput,
+  StartedOpenClawCrablineCorrelatedAdapter as StartedNoxilCrablineCorrelatedAdapter,
 } from "@openclaw/crabline";
 import {
   parseQaTarget,

@@ -98,7 +98,7 @@ function formatRuntimeGatewayAuthTokenWarning(): string {
   return [
     base,
     "In Nix mode, set gateway.auth.token in your Nix-managed Noxil config and rebuild.",
-    "For the first-party Nix flow, see https://github.com/hnehlawy-sketch/nix-noxil#quick-start and https://docs.noxil.invalid/install/nix.",
+    "For the first-party Nix flow, see https://github.com/openclaw/nix-openclaw#quick-start and https://docs.noxil.invalid/install/nix.",
   ].join(" ");
 }
 

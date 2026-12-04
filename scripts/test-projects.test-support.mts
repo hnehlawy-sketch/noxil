@@ -5897,6 +5897,38 @@ export function buildVitestRunPlans(
   return plans;
 }
 
+// CI lane split for the noxil-ci workflow: the unit shards are the blocking gate and the
+// tooling shard (upstream release/PR script tests, which cannot finish inside a hosted
+// runner's job limit) runs as a separate advisory job. Selection is by shard name from
+// test/vitest/vitest.test-shards.mjs, so shards added later still run by default.
+// NOXIL_TEST_SKIP_SHARDS drops the named shards; NOXIL_TEST_ONLY_SHARDS keeps only the
+// named shards. Unknown names warn instead of failing so a rename cannot silently
+// deselect a lane.
+function parseShardNameListEnv(envName: string): Set<string> | null {
+  const raw = process.env[envName];
+  if (!raw) {
+    return null;
+  }
+  const names = new Set(
+    raw
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter((entry) => entry.length > 0),
+  );
+  if (names.size === 0) {
+    return null;
+  }
+  const known = new Set(fullSuiteVitestShards.map((shard) => shard.name));
+  for (const entry of names) {
+    if (!known.has(entry)) {
+      console.warn(
+        `[test-projects] ${envName} lists unknown shard "${entry}"; known shards: ${[...known].join(", ")}`,
+      );
+    }
+  }
+  return names;
+}
+
 export function buildFullSuiteVitestRunPlans(args: string[], cwd = process.cwd()): VitestRunPlan[] {
   const { forwardedArgs, targetArgs, watchMode } = parseTestProjectsArgs(args, cwd);
   if (watchMode) {
@@ -5917,7 +5949,15 @@ export function buildFullSuiteVitestRunPlans(args: string[], cwd = process.cwd()
     process.env.NOXIL_TEST_PROJECTS_LEAF_SHARDS === "1" ||
     (parallelShardCount !== null && parallelShardCount > 1) ||
     !isCiLikeEnv(process.env);
+  const skipShardNames = parseShardNameListEnv("NOXIL_TEST_SKIP_SHARDS");
+  const onlyShardNames = parseShardNameListEnv("NOXIL_TEST_ONLY_SHARDS");
   return fullSuiteVitestShards.flatMap((shard) => {
+    if (skipShardNames?.has(shard.name) === true) {
+      return [];
+    }
+    if (onlyShardNames !== null && onlyShardNames !== undefined && !onlyShardNames.has(shard.name)) {
+      return [];
+    }
     if (
       process.env.NOXIL_TEST_SKIP_FULL_EXTENSIONS_SHARD === "1" &&
       shard.config === FULL_EXTENSIONS_VITEST_CONFIG

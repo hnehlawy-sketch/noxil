@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Noxil release launcher, written by noxil update. The service runs this file.
+// OpenClaw release launcher, written by openclaw update. The service runs this file.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const prefix = path.dirname(fileURLToPath(import.meta.url));
-const slot = path.join(prefix, "noxil");
+const slot = path.join(prefix, "openclaw");
 const trialFile = path.join(prefix, "releases", ".trial");
 const counts = process.argv.slice(2).includes("gateway");
 
@@ -94,7 +94,7 @@ function retirePlans(stateDir, generation) {
 }
 
 function switchLink(target) {
-  const temporary = path.join(path.dirname(slot), ".noxil.release-link-" + process.pid + "-" + Date.now());
+  const temporary = path.join(path.dirname(slot), ".openclaw.release-link-" + process.pid + "-" + Date.now());
   fs.symlinkSync(target, temporary);
   fs.renameSync(temporary, slot);
 }
@@ -142,7 +142,7 @@ if (trial && counts) {
     }
     switchLink(trial.previous);
     fs.rmSync(trialFile, { force: true });
-    console.error("noxil: release " + trial.target + " failed to start twice; switched back to " + trial.previous);
+    console.error("openclaw: release " + trial.target + " failed to start twice; switched back to " + trial.previous);
   } else {
     writeTrial({ ...trial, attempts: trial.attempts + 1 });
   }

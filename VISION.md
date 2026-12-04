@@ -153,7 +153,7 @@ It is widely known, fast to iterate in, and easy to read, modify, and extend.
 - New core skills when they can live on [NoxHub](https://noxhub.invalid/)
 - Full-doc translation sets for all docs (deferred; we plan AI-generated translations later)
 - Vendor-specific service integrations in core; use plugins or companion projects
-- Cloud-based sandbox providers as Noxil plugins; implement provider support in [Crabbox](https://github.com/hnehlawy-sketch/crabbox) instead
+- Cloud-based sandbox providers as Noxil plugins; implement provider support in [Crabbox](https://github.com/openclaw/crabbox) instead
 - Wrapper channels around already supported channels without a clear capability or security gap
 - MCP work that duplicates existing MCP, ACPX, plugin, or NoxHub paths without a clear product or security gap
 - Heavy orchestration layers that duplicate existing agent and tool infrastructure
