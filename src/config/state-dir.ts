@@ -8,7 +8,7 @@ import { LruCache } from "../infra/lru-cache.js";
 const absoluteStateDirs = new LruCache<string>(64);
 
 export function resolveLegacyStateDirs(homedir: () => string = resolveRequiredHomeDir): string[] {
-  return [path.join(homedir(), ".noxil")];
+  return [path.join(homedir(), ".openclaw")];
 }
 
 export function resolveNewStateDir(homedir: () => string = resolveRequiredHomeDir): string {

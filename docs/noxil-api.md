@@ -293,3 +293,9 @@ KPI numbers come from the gateway, never sample values: `health` + `status` (gat
 
 ### 19.6 Paywall note (split not final)
 The design spec (docs/design/SCREEN-STATES.md section 3) lists a locked set for the $19 tier: autopilot, research, memory, voice, meetings, sandbox, fallback (sandbox was later made FREE by the owner, see 17b). Backend enforcement today covers only `cron.*` (scheduled-tasks) and `computer.invoke` (browser-agents) in `src/noxil/gate.ts` — the methods behind research, voice, meetings, memory, fallback and autopilot (sessions.goal.update) are NOT gated yet, even with `NOXIL_FEATURE_GATING=1`. The free/paid split is an owner decision routed through the manager; until it lands, the UI must not claim a screen is "locked by the backend". Per section 1 the frontend shows locks only while `noxil.license.status` returns `gating:true`; even then, only `cron.*` and `computer.invoke` are actually enforced until the split lands.
+
+## 17e. One-time notices
+
+- `noxil.notices.list` (operator.read) returns `{ notices: [{ id, text }] }` for notices not yet dismissed.
+- `noxil.notices.dismiss` `{ id }` (operator.write) returns `{ ok: true, id }`, or `not_found` for an unknown id. A dismissed notice never comes back.
+- Notices live in `<state dir>/notices.json`. Today there is one: id `legacy-state-copy`, text "We copied your old OpenClaw data. The original is still there.", saved once when the first-run copy of `~/.openclaw` into `~/.noxil` happens. Nothing is saved when `~/.noxil` already exists.

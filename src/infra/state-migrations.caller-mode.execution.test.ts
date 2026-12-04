@@ -106,7 +106,7 @@ function writeAliasedSessionStore(params: {
 
 async function makeStateRootFixture(prefix: string, extraEnv: NodeJS.ProcessEnv = {}) {
   const root = await tempDirs.make(prefix);
-  const legacyStateDir = path.join(root, ".noxil");
+  const legacyStateDir = path.join(root, ".openclaw");
   const stateDir = path.join(root, ".noxil");
   fs.mkdirSync(legacyStateDir, { recursive: true });
   const env: NodeJS.ProcessEnv = { ...process.env, HOME: root, ...extraEnv };
@@ -324,9 +324,11 @@ describe("legacy state migration caller execution", () => {
       id: "state-dir",
       outcome: "completed",
     });
-    expect(fs.existsSync(legacyStateDir)).toBe(false);
-    expect(fs.existsSync(execPath)).toBe(false);
-    expect(fs.existsSync(tuiPath)).toBe(false);
+    // The legacy root is copied, never moved: the original and its sources stay.
+    expect(fs.existsSync(legacyStateDir)).toBe(true);
+    expect(fs.existsSync(execPath)).toBe(true);
+    expect(fs.existsSync(tuiPath)).toBe(true);
+    expect(fs.existsSync(path.join(stateDir, "exec-approvals.json"))).toBe(false);
     expect(fs.existsSync(path.join(stateDir, "tui", "last-session.json"))).toBe(false);
     for (const id of ["exec-approvals", "tui-last-session"]) {
       expect(byId(result.stepReceipts, id)).toMatchObject({
@@ -399,7 +401,7 @@ describe("legacy state migration caller execution", () => {
     const databaseArtifactsBefore = snapshotSqliteArtifacts(databasePath);
     const publish = fsSafeAdvanced.retainEntryForPublication;
     vi.spyOn(fsSafeAdvanced, "retainEntryForPublication").mockImplementation((options) => {
-      if (options.source.basename === ".noxil") {
+      if (options.source.basename.startsWith(".noxil.copying-")) {
         fs.mkdirSync(stateDir);
       }
       return publish(options);
