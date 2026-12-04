@@ -188,7 +188,7 @@ describe("skills verify CLI", () => {
     expect(result.ok).toBe(true);
     expect(result.noxil).toMatchObject({
       verifiedSourceUrl:
-        "https://github.com/hnehlawy-sketch/skills/tree/0123456789abcdef0123456789abcdef01234567/agentreceipt",
+        "https://github.com/noxil/skills/tree/0123456789abcdef0123456789abcdef01234567/agentreceipt",
     });
     expect(result.artifact).toEqual({
       sourceFingerprint: "source-without-card",

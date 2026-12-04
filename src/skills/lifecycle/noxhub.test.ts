@@ -226,7 +226,7 @@ describe("skills-noxhub", () => {
         path: "skills/weather",
         commit: "a".repeat(40),
         contentHash: "sha256:approved",
-        sourceUrl: "https://github.com/hnehlawy-sketch/skills",
+        sourceUrl: "https://github.com/noxil/skills",
       },
     },
   ])(
@@ -633,9 +633,9 @@ describe("skills-noxhub", () => {
   });
 
   it("persists the source URL from server-resolved verification provenance", async () => {
-    const sourceUrl = "https://github.com/hnehlawy-sketch/skills/tree/main/agentreceipt";
+    const sourceUrl = "https://github.com/noxil/skills/tree/main/agentreceipt";
     const verifiedSourceUrl =
-      "https://github.com/hnehlawy-sketch/skills/tree/0123456789abcdef0123456789abcdef01234567/agentreceipt";
+      "https://github.com/noxil/skills/tree/0123456789abcdef0123456789abcdef01234567/agentreceipt";
     mocks.verify.mockResolvedValueOnce({
       schema: "noxhub.skill.verify.v1",
       ok: true,
@@ -718,7 +718,7 @@ describe("skills-noxhub", () => {
     for (const [commit, expected] of [
       [
         "0123456789abcdef0123456789abcdef01234567",
-        "https://github.com/hnehlawy-sketch/skills/tree/0123456789abcdef0123456789abcdef01234567/agentreceipt",
+        "https://github.com/noxil/skills/tree/0123456789abcdef0123456789abcdef01234567/agentreceipt",
       ],
       ["main", undefined],
       ["0123456", undefined],
@@ -729,7 +729,7 @@ describe("skills-noxhub", () => {
 
   it("does not treat detail metadata as verified source provenance", async () => {
     const warn = vi.fn();
-    const sourceUrl = "https://github.com/hnehlawy-sketch/skills/tree/latest/agentreceipt";
+    const sourceUrl = "https://github.com/noxil/skills/tree/latest/agentreceipt";
     mocks.detail.mockResolvedValueOnce({
       skill: { slug: "agentreceipt", sourceUrl },
       latestVersion: { version: "1.0.0", sourceUrl },
@@ -835,7 +835,7 @@ describe("skills-noxhub", () => {
         path: "skills/weather",
         commit,
         contentHash: "sha256:approved",
-        sourceUrl: `https://github.com/hnehlawy-sketch/skills/tree/${commit}/skills/weather`,
+        sourceUrl: `https://github.com/noxil/skills/tree/${commit}/skills/weather`,
       },
     });
     mocks.extract.mockImplementationOnce(async (params) => {
