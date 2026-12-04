@@ -528,7 +528,7 @@ CREATE TABLE IF NOT EXISTS config_health_entries (
   updated_at_ms INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS noxhub_promotions_feed_state (
+CREATE TABLE IF NOT EXISTS clawhub_promotions_feed_state (
   state_key TEXT NOT NULL PRIMARY KEY,
   etag TEXT,
   payload_json TEXT,
@@ -538,7 +538,7 @@ CREATE TABLE IF NOT EXISTS noxhub_promotions_feed_state (
   updated_at_ms INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS noxhub_promotion_claims (
+CREATE TABLE IF NOT EXISTS clawhub_promotion_claims (
   slug TEXT NOT NULL PRIMARY KEY,
   provider TEXT,
   model_keys_json TEXT NOT NULL,

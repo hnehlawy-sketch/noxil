@@ -53,7 +53,7 @@
       "text": "Synthetic upgrade reminder"
     }
   },
-  "cronStorePath": "/home/fixture/.noxil/cron/jobs.json",
+  "cronStorePath": "/home/fixture/.openclaw/cron/jobs.json",
   "controlUi": {
     "userId": "38163a91-15f9-48d2-960d-50f778fb39d2",
     "settings": {

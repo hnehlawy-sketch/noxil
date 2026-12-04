@@ -147,7 +147,7 @@
     "cron": {
       "status": "ok",
       "expected": {
-        "cronStorePath": "/home/fixture/.noxil/cron/jobs.json",
+        "cronStorePath": "/home/fixture/.openclaw/cron/jobs.json",
         "jobs": [
           {
             "id": "corpus-enabled-job",
