@@ -132,7 +132,7 @@ export function ElitePage() {
                   {(id, i) => (
                     <li
                       class={["el-row", { "el-row--gone": unknown().includes(id) }]}
-                      draggable={true}
+                      draggable="true"
                       onDragStart={() => setDragFrom(i())}
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={() => {
