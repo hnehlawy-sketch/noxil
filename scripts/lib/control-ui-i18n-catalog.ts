@@ -86,6 +86,7 @@ import { registerOverviewEnglish } from "../../ui/src/i18n/locales/en-overview.t
 import { registerBrowserAgentEnglish } from "../../ui/src/i18n/locales/en-browser-agent.ts";
 import { registerFallbacksEnglish } from "../../ui/src/i18n/locales/en-fallbacks.ts";
 import { registerEliteEnglish } from "../../ui/src/i18n/locales/en-elite.ts";
+import { registerSandboxEnglish } from "../../ui/src/i18n/locales/en-sandbox.ts";
 import { registerPaymentsEnglish } from "../../ui/src/i18n/locales/en-payments.ts";
 import { registerVoiceEnglish } from "../../ui/src/i18n/locales/en-voice.ts";
 import { registerPortalsEnglish } from "../../ui/src/i18n/locales/en-portals.ts";
@@ -246,6 +247,7 @@ const sourceFiles = [
   "en-voice.ts",
   "en-fallbacks.ts",
   "en-elite.ts",
+  "en-sandbox.ts",
   "en-payments.ts",
   "en-model-store.ts",
   "en-metering.ts",
@@ -816,6 +818,7 @@ export function loadControlUiSourceCatalog(): TranslationMap {
     registerVoiceEnglish.catalog,
     registerFallbacksEnglish.catalog,
     registerEliteEnglish.catalog,
+    registerSandboxEnglish.catalog,
     registerPaymentsEnglish.catalog,
     registerModelStoreEnglish.catalog,
     registerMeteringEnglish.catalog,

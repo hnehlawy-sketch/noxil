@@ -55,6 +55,7 @@ const APP_ROUTE_DEFINITIONS = {
   "browser-agent": { path: "/browser" },
   fallbacks: { path: "/fallbacks" },
   elite: { path: "/elite" },
+  sandbox: { path: "/sandbox" },
   metering: { path: "/metering" },
   "model-store": { path: "/models" },
   engine: { path: "/engine" },

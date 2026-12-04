@@ -9,6 +9,7 @@ declare module "@solidjs/web" {
       "noxil-voice-page": HTMLAttributes<HTMLElement>;
       "noxil-fallbacks-page": HTMLAttributes<HTMLElement>;
       "noxil-elite-page": HTMLAttributes<HTMLElement>;
+      "noxil-sandbox-page": HTMLAttributes<HTMLElement>;
     }
   }
 }

@@ -42,6 +42,7 @@ type EnglishCatalog = TranslationMap & {
   voiceSettings: TranslationMap;
   fallbacks: TranslationMap;
   elite: TranslationMap;
+  sandbox: TranslationMap;
   payments: TranslationMap;
   browserAgent: TranslationMap;
   metering: TranslationMap;
@@ -522,6 +523,7 @@ const startupEnglish = {
   voiceSettings: {},
   fallbacks: {},
   elite: {},
+  sandbox: {},
   payments: {},
   browserAgent: {},
   metering: {},
@@ -1064,6 +1066,7 @@ const startupEnglish = {
     voiceSettings: "Voice",
     fallbacks: "Model backups",
     elite: "ELITE AI",
+    sandbox: "Sandbox",
     browserAgent: "Browser",
     metering: "Usage and cost",
     chat: "Chat",

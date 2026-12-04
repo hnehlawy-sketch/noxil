@@ -2824,6 +2824,13 @@ async function createChatPickerScenario(
       "noxil.fallbacks.set": { agentId: "main", primary: "anthropic/claude-sonnet-4-6", fallbacks: ["openai/gpt-5.2", "google/gemini-3-pro"] },
       "noxil.fallbacks.test": { results: [{ id: "anthropic/claude-sonnet-4-6", ok: true, ms: 640 }, { id: "openai/gpt-5.2", ok: false, error: "Token was rejected" }, { id: "google/gemini-3-pro", ok: true, ms: 910 }] },
       "noxil.keys.list": { keys: [] },
+      "noxil.sandbox.status": (() => {
+        const v = process.env.NOXIL_MOCK_SANDBOX ?? "active";
+        const docker = v === "missing" ? { state: "not-installed" } : v === "down" ? { state: "daemon-down" } : { state: "ready", version: "27.3.1" };
+        const mode = v === "off" ? "off" : "non-main";
+        const state = docker.state !== "ready" ? "unavailable" : mode === "off" ? "off" : "active";
+        return { available: docker.state === "ready", docker, config: { mode, backend: "docker", workspaceAccess: "ro" }, state };
+      })(),
       "noxil.notices.list": { notices: [{ id: "legacy-state-copy", text: "We copied your old OpenClaw data. The original is still there." }] },
       "noxil.notices.dismiss": { ok: true },
       "noxil.payments.pending": { pending: [{ id: "pay-1", signal: "purchase-button", sample: "Place your order", createdAt: baseTime - 90_000 }, { id: "pay-2", signal: "card-number", sample: "4242 4242 4242 4242", createdAt: baseTime - 30_000 }] },
