@@ -144,6 +144,8 @@ export const CORE_GATEWAY_METHOD_SPECS_APPENDED = [
   ["noxil.payments.pending", "noxil", "operator.read", "2026.12"],
   ["noxil.payments.approve", "noxil", "operator.admin", "2026.12"],
   ["noxil.payments.deny", "noxil", "operator.admin", "2026.12"],
+  ["noxil.notices.list", "noxil", "operator.read", "2026.12"],
+  ["noxil.notices.dismiss", "noxil", "operator.write", "2026.12"],
   ["noxil.elite.get", "noxil", "operator.read", "2026.12"],
   ["noxil.elite.set", "noxil", "operator.admin", "2026.12"],
   ["noxil.fallbacks.get", "noxil", "operator.read", "2026.12"],

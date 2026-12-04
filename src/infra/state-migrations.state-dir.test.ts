@@ -179,3 +179,27 @@ it("does nothing when both state dirs exist", () =>
     expect(read(path.join(legacyDir, "marker.txt"))).toBe("old");
     expect(read(path.join(targetDir, "marker.txt"))).toBe("new");
   }));
+
+it("saves a one-time notice in the new state dir only when a copy happened", () =>
+  withStateDirFixture(async ({ legacyDir, targetDir, write, migrate }) => {
+    write(path.join(legacyDir, "marker.txt"), "old");
+    await migrate();
+    const { openNoxilNotices } = await import("../noxil/notices/notices.js");
+    const notices = openNoxilNotices(targetDir);
+    expect(notices.list()).toEqual([
+      {
+        id: "legacy-state-copy",
+        text: "We copied your old OpenClaw data. The original is still there.",
+      },
+    ]);
+    notices.dismiss("legacy-state-copy");
+    expect(openNoxilNotices(targetDir).list()).toEqual([]);
+  }));
+
+it("saves no notice when both state dirs exist", () =>
+  withStateDirFixture(async ({ legacyDir, targetDir, write, migrate }) => {
+    write(path.join(legacyDir, "marker.txt"), "old");
+    write(path.join(targetDir, "marker.txt"), "new");
+    await migrate();
+    expect(fs.existsSync(path.join(targetDir, "notices.json"))).toBe(false);
+  }));

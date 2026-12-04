@@ -52,6 +52,7 @@ import { NoxilPairingError, pairingQrPayload } from "../../noxil/pairing/store.j
 import { getNoxilChannelsStore } from "../../noxil/channels/service.js";
 import { eliteOrder, parseEliteConfig, NoxilEliteError } from "../../noxil/elite/elite.js";
 import { getNoxilEliteStore } from "../../noxil/elite/service.js";
+import { getNoxilNotices } from "../../noxil/notices/service.js";
 import { getNoxilPaymentApprovals } from "../../noxil/payments/service.js";
 import { buildSandboxStatus, probeDocker } from "../../noxil/sandbox/status.js";
 import { mutateConfigFileWithRetry } from "../../config/config.js";
@@ -612,6 +613,15 @@ export const noxilHandlers: GatewayRequestHandlers = {
     const rec = id ? getNoxilPaymentApprovals().decide(id, "denied") : null;
     if (!rec) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "no pending payment approval with that id (it may have expired)", { details: { code: "not_found" } }));
     respond(true, { ok: true, id: rec.id });
+  },
+  // One-time notices (e.g. "We copied your old OpenClaw data."). Shown once; dismissed stays dismissed.
+  "noxil.notices.list": async ({ respond }) => {
+    respond(true, { notices: getNoxilNotices().list() });
+  },
+  "noxil.notices.dismiss": async ({ params, respond }) => {
+    const id = str(params, "id");
+    if (!id || !getNoxilNotices().dismiss(id)) return respond(false, undefined, errorShape(ErrorCodes.INVALID_REQUEST, "no notice with that id", { details: { code: "not_found" } }));
+    respond(true, { ok: true, id });
   },
   // ELITE AI (free): best-model routing over the user's own keys, with an on/off toggle and an editable priority list.
   "noxil.elite.get": async ({ respond }) => {

@@ -18,6 +18,7 @@ import { resolveRequiredOsHomeDir, resolveUserPath } from "./home-dir.js";
 import { resolveIdentityPathViaExistingAncestorSync } from "./path-existence.js";
 import { resolveLegacyProfileMigrationExceptions } from "./state-migrations.profile-scope.js";
 
+import { LEGACY_STATE_COPY_NOTICE_ID, openNoxilNotices } from "../noxil/notices/notices.js";
 let autoMigrateStateDirChecked = false;
 
 type StateDirMigrationResult = {
@@ -344,6 +345,11 @@ function migrateLegacyStateDirRoot(params: StateDirMigrationParams): StateDirMig
   clearPluginMetadataLifecycleCaches();
   changes.push(`State dir: copied ${source} → ${target} (original left in place)`);
   notices.push(LEGACY_STATE_COPY_NOTICE);
+  try {
+    openNoxilNotices(target).add(LEGACY_STATE_COPY_NOTICE_ID, LEGACY_STATE_COPY_NOTICE);
+  } catch (error) {
+    warnings.push(`Copied the old state but could not save the one-time notice: ${String(error)}`);
+  }
   // Configured absolute/tilde locators are not rewritten by the directory owner.
   // Keep their preserved credential bytes recoverable without restoring a legacy alias.
   const movedOAuthDirs = new Set(
