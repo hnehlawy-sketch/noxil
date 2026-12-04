@@ -95,7 +95,7 @@
       "database": "state",
       "status": "completed",
       "targetVersion": 12,
-      "table": "noxhub_promotions_feed_state",
+      "table": "clawhub_promotions_feed_state",
       "indexes": [],
       "note": "Folded into config_machine_state key noxhub.promotionsFeed."
     },

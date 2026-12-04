@@ -338,7 +338,7 @@ CREATE TABLE claw_workspace_files (
   PRIMARY KEY (agent_id, target_path)
 ) STRICT;
 
-CREATE TABLE noxhub_promotion_claims (
+CREATE TABLE clawhub_promotion_claims (
   slug TEXT NOT NULL PRIMARY KEY,
   provider TEXT,
   model_keys_json TEXT NOT NULL,

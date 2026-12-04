@@ -575,7 +575,7 @@ SQLite and PostgreSQL Git exports apply the same `--exclude-secrets` policy. Pos
 - `apns_registrations`
 - `channel_ingress_events`
 - `channel_pairing_requests`
-- `noxhub_promotion_claims`
+- `clawhub_promotion_claims`
 - `config_revision_keys`
 - `device_auth_tokens`
 - `device_bootstrap_tokens`

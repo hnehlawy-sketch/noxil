@@ -39,6 +39,8 @@ export type NoxilRouterDeps = {
   registry: NoxilProviderRegistry;
   /** Resolve a provider's API key from the key manager. Null = no key (only valid for local drivers). */
   resolveKey: (keyProvider: string) => Promise<string | null>;
+  /** Optional reordering of text candidates (ELITE AI: user priority, then strongest-first). Default keeps cheapest-first. */
+  order?: (candidates: NoxilRouteCandidate[]) => NoxilRouteCandidate[];
   /** Test seam: override the actual provider call. */
   callChat?: (provider: NoxilProviderRecord, apiKey: string | null, model: string, messages: readonly NoxilChatMessage[]) => Promise<NoxilDriverResult>;
 };
@@ -53,7 +55,8 @@ export async function completeWithFallback(
   if (!request.messages.length || request.messages.some((m) => typeof m.content !== "string" || !m.content)) {
     throw new NoxilRouterError("invalid_params", "messages must be a non-empty array of {role, content}");
   }
-  const candidates = routeCandidates(deps.registry, "text", { ...(request.provider ? { provider: request.provider } : {}), ...(request.maxCostTier !== undefined ? { maxCostTier: request.maxCostTier } : {}) });
+  const base = routeCandidates(deps.registry, "text", { ...(request.provider ? { provider: request.provider } : {}), ...(request.maxCostTier !== undefined ? { maxCostTier: request.maxCostTier } : {}) });
+  const candidates = deps.order ? deps.order(base) : base;
   if (candidates.length === 0) {
     throw new NoxilRouterError("no_capable_provider", request.provider ? `provider "${request.provider}" has no enabled text model` : "no enabled provider has a text model");
   }

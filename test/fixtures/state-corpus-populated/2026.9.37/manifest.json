@@ -150,7 +150,7 @@
     "cron": {
       "status": "ok",
       "expected": {
-        "cronStorePath": "/home/fixture/.noxil/cron/jobs.json",
+        "cronStorePath": "/home/fixture/.openclaw/cron/jobs.json",
         "jobs": [
           {
             "id": "corpus-enabled-job",
@@ -190,7 +190,7 @@
       "status": "ok",
       "expected": {
         "key": "cron.store",
-        "value": "/home/fixture/.noxil/cron/jobs.json"
+        "value": "/home/fixture/.openclaw/cron/jobs.json"
       }
     },
     "controlUi": {
@@ -302,7 +302,7 @@
     "cronRunHistory": {
       "status": "ok",
       "expected": {
-        "storeKey": "/home/fixture/.noxil/cron/jobs.json",
+        "storeKey": "/home/fixture/.openclaw/cron/jobs.json",
         "jobId": "corpus-enabled-job",
         "runId": "corpus-cron-run-1",
         "startedAt": 1794579168427,
