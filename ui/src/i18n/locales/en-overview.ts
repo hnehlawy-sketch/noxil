@@ -27,6 +27,8 @@ const enOverview = {
     activityEmptyHint: "Usage appears here after Noxil calls a provider.",
     activityTotals: "{requests} requests so far, {tokens} tokens.",
     error: "Could not load: {error}",
+    noticeLegacyCopy: "We copied your old OpenClaw data. The original is still there.",
+    noticeDismiss: "Got it",
   },
 } satisfies TranslationMap;
 
